@@ -325,9 +325,16 @@
   function resolveHomeHref() {
     var a = document.querySelector(".nb-brand");
     if (a && a.getAttribute("href")) return a.getAttribute("href");
-    if (location.pathname.indexOf("/notebooks/") !== -1) return "../notebooks.html";
+    /* локальный staging: тетради-app/notebooks/*.html → список рядом */
+    if (location.pathname.indexOf("/тетради-app/notebooks/") !== -1) {
+      return "../notebooks.html";
+    }
+    /* GitHub Pages: /notebooks/algebra-theory.html → /notebooks/ (index) */
     if (location.hostname.indexOf("github.io") !== -1) {
-      return "/notebooks/notebooks.html";
+      return "./index.html";
+    }
+    if (location.pathname.indexOf("/notebooks/") !== -1) {
+      return "../notebooks.html";
     }
     return "../";
   }
