@@ -6,40 +6,43 @@
 <title>Алгебра · экзамен</title>
 <style>
 :root {
-  --bg: #f4f1ea; --card: #fff; --ink: #1a1a18; --muted: #6a655c;
-  --line: #e0dbd0; --acc: #1f5c4d; --acc2: #8a4b1f; --soft: #e7f2ee;
+  --bg: #f7f7f5; --card: #fff; --ink: #1a1a18; --muted: #6a655c;
+  --line: #e4e0d8; --acc: #1f5c4d; --acc2: #8a4b1f; --soft: #e7f2ee;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body {
   margin: 0;
-  font: 16px/1.55 "Segoe UI", "Cambria Math", "Segoe UI Symbol", system-ui, sans-serif;
+  font: 17px/1.65 "Segoe UI", "Cambria Math", "Segoe UI Symbol", system-ui, sans-serif;
   color: var(--ink); background: var(--bg);
 }
 header {
-  max-width: 48rem; margin: 0 auto; padding: 1.25rem 1.25rem 0.5rem;
+  max-width: 42rem; margin: 0 auto; padding: 1.75rem 1.25rem 0.35rem;
 }
-h1 { font-size: 1.4rem; margin: 0 0 0.35rem; }
-.note { color: var(--muted); font-size: 0.92rem; margin: 0 0 0.75rem; }
-main { max-width: 48rem; margin: 0 auto 3rem; padding: 0 1.25rem; }
+h1 {
+  font-size: 1.85rem; font-weight: 700; letter-spacing: -0.02em;
+  line-height: 1.25; margin: 0 0 0.4rem;
+}
+.note { color: var(--muted); font-size: 0.95rem; margin: 0 0 0.85rem; }
+main { max-width: 42rem; margin: 0 auto 3rem; padding: 0 1.25rem; }
 .card {
-  background: var(--card); border: 1px solid var(--line);
-  border-radius: 12px; padding: 1rem 1.15rem 1.25rem; margin-bottom: 0.9rem;
-  border-top: 3px solid var(--acc);
+  background: transparent; border: none; border-radius: 0;
+  padding: 0.15rem 0 1.5rem; margin: 0 0 0.35rem;
 }
-.prose h1 { font-size: 1.35rem; margin: 0.2rem 0 0.8rem; }
+.prose h1 { font-size: 1.65rem; letter-spacing: -0.02em; margin: 0.15rem 0 0.9rem; }
 .prose h2 {
-  font-size: 1.15rem; margin: 1.6rem 0 0.55rem; padding-bottom: 0.25rem;
-  border-bottom: 1px solid var(--line); color: var(--acc);
+  font-size: 1.28rem; font-weight: 700; letter-spacing: -0.015em;
+  margin: 2rem 0 0.65rem; padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--line); color: var(--ink);
 }
-.prose h3 { font-size: 1.02rem; margin: 1.2rem 0 0.4rem; }
-.prose p { margin: 0.55rem 0; }
-.prose ul, .prose ol { margin: 0.4rem 0 0.55rem 1.2rem; padding: 0; }
-.prose li { margin: 0.2rem 0; }
-.prose hr { border: none; border-top: 1px solid var(--line); margin: 1.4rem 0; }
+.prose h3 { font-size: 1.08rem; margin: 1.35rem 0 0.45rem; }
+.prose p { margin: 0.65rem 0; }
+.prose ul, .prose ol { margin: 0.45rem 0 0.65rem 1.25rem; padding: 0; }
+.prose li { margin: 0.28rem 0; }
+.prose hr { border: none; border-top: 1px solid var(--line); margin: 1.75rem 0; }
 .prose blockquote {
-  margin: 0.75rem 0; padding: 0.55rem 0.85rem; background: #f7f5f0;
-  border-left: 3px solid var(--line); color: var(--muted);
+  margin: 0.9rem 0; padding: 0.55rem 0 0.55rem 0.95rem;
+  background: transparent; border-left: 3px solid var(--acc); color: var(--muted);
 }
 .prose a { color: var(--acc); }
 table {
@@ -58,21 +61,22 @@ pre {
   overflow: auto; border-radius: 8px; font-size: 0.88rem;
 }
 .formula-box {
-  margin: 0.9rem 0; padding: 0.85rem 1rem 0.95rem; border-radius: 10px;
-  border: 1px solid color-mix(in srgb, var(--acc) 35%, var(--line));
-  background: linear-gradient(180deg, color-mix(in srgb, var(--acc) 8%, var(--card)), var(--card));
+  margin: 1rem 0; padding: 0.75rem 0.95rem 0.85rem; border-radius: 6px;
+  border: 1px solid color-mix(in srgb, var(--acc) 22%, var(--line));
+  border-left: 3px solid var(--acc);
+  background: color-mix(in srgb, var(--acc) 5%, var(--bg));
 }
 .formula-box-label {
-  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em;
-  text-transform: uppercase; color: var(--acc); margin-bottom: 0.35rem;
+  font-size: 0.7rem; font-weight: 700; letter-spacing: 0.07em;
+  text-transform: uppercase; color: var(--acc); margin-bottom: 0.3rem;
 }
 .formula-box-body {
   font-family: "Cambria Math", "Segoe UI Symbol", "Segoe UI", serif;
   font-size: 1.12rem; line-height: 1.45;
 }
 .fig {
-  margin: 0.85rem 0; padding: 0.65rem; background: #faf9f6;
-  border: 1px dashed var(--line); border-radius: 10px;
+  margin: 1rem 0; padding: 0.65rem; background: #faf9f6;
+  border: 1px solid var(--line); border-radius: 6px;
   overflow-x: auto; text-align: center;
 }
 .fig figcaption {
@@ -82,13 +86,13 @@ pre {
 @media (min-width: 640px) { .figs.two { grid-template-columns: 1fr 1fr; } }
 .prose svg { display: block; max-width: 100%; height: auto; margin: 0 auto; }
 html[data-theme="dark"] {
-  --bg: #0d1117; --card: #161b22; --ink: #e6edf3; --muted: #8b949e; --line: #30363d;
+  --bg: #0d1117; --card: #0d1117; --ink: #e6edf3; --muted: #8b949e; --line: #30363d;
 }
 html[data-theme="dark"] .fig { background: #12171e; }
-.katex-display { margin: 0.75rem 0; overflow-x: auto; overflow-y: hidden; }
+.katex-display { margin: 0.85rem 0; overflow-x: auto; overflow-y: hidden; }
 </style>
-<link rel="stylesheet" href="./общее/тетрадь.css?v=f7721170">
-<script src="./общее/тетрадь.js?v=f7721170" defer></script>
+<link rel="stylesheet" href="./общее/тетрадь.css?v=d0ac5307">
+<script src="./общее/тетрадь.js?v=d0ac5307" defer></script>
 
 <link rel="stylesheet" href="./vendor/katex/katex.min.css">
 <script defer src="./vendor/katex/katex.min.js"></script>
@@ -177,6 +181,7 @@ html[data-theme="dark"] .fig { background: #12171e; }
 <li><a href="тетрадь-теория.md">Алгебра · теория</a> — разбор своими словами (<code>АТ-§3</code>…<code>АТ-§7</code>).</li>
 <li><a href="коллоквиум-билеты.md">Коллоквиум · билеты 1–22</a> — пересечения (группы, кольца, перестановки, делимость).</li>
 <li><a href="кр2-комплексные.md">КР-2 · комплексные</a> — практика по комплексным числам.</li>
+<li><a href="кр3-многочлены.md">КР-3 · многочлены</a> — комплексы с нуля, разложение, кратность, остатки, рациональные корни.</li>
 </ul>
 <hr>
 <h2 id="1-построение-поля-комплексных-чисел-алгебраическая-форма-зап">§1. Построение поля комплексных чисел. Алгебраическая форма записи</h2>
