@@ -17,14 +17,14 @@ body {
   color: var(--ink); background: var(--bg);
 }
 header {
-  max-width: 42rem; margin: 0 auto; padding: 1.75rem 1.25rem 0.35rem;
+  max-width: var(--nb-col, 42rem); margin: 0 auto; padding: 1.75rem 1.25rem 0.35rem;
 }
 h1 {
   font-size: 1.85rem; font-weight: 700; letter-spacing: -0.02em;
   line-height: 1.25; margin: 0 0 0.4rem;
 }
 .note { color: var(--muted); font-size: 0.95rem; margin: 0 0 0.85rem; }
-main { max-width: 42rem; margin: 0 auto 3rem; padding: 0 1.25rem; }
+main { max-width: var(--nb-col, 42rem); margin: 0 auto 3rem; padding: 0 1.25rem; }
 .card {
   background: transparent; border: none; border-radius: 0;
   padding: 0.15rem 0 1.5rem; margin: 0 0 0.35rem;
@@ -99,10 +99,6 @@ html[data-theme="dark"] .fig { background: #12171e; }
 <script defer src="./vendor/katex/contrib/auto-render.min.js"
   onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false});"></script>
 
-
-<link rel="stylesheet" href="./_viz/viz.css?v=540713b7">
-<script src="./_viz/matan-tickets.js?v=540713b7" defer></script>
-<script src="./_viz/viz.js?v=540713b7" defer></script>
 
   <meta name="theme-color" content="#0d1117">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -251,63 +247,6 @@ $$</p>
 <h2 id="2-геометрическое-изображение-комплексных-чисел-тригонометрич">§2. Геометрическое изображение комплексных чисел. Тригонометрическая форма записи</h2>
 <!-- enrich:§2 -->
 <p><em>Своими словами.</em> Число \(a+bi\) — точка «\(a\) вправо, \(b\) вверх» или стрелка из нуля. Тригонометрическая форма — та же точка в полярных координатах: модуль = длина стрелки, аргумент = угол с положительной вещественной осью.</p>
-<figure class="fig">
-<svg viewBox="0 0 420 270" width="420" height="270" role="img" aria-label="Модуль и аргумент: x = 3+2i">
-  <defs>
-    <marker id="ex-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f5c4d"/></marker>
-  </defs>
-  <line x1="30" y1="200" x2="400" y2="200" stroke="#c9c3b8"/><line x1="80" y1="250" x2="80" y2="20" stroke="#c9c3b8"/>
-  <text x="395" y="216" text-anchor="end" font-size="12" fill="#6b665c">Re</text>
-  <text x="88" y="32" font-size="12" fill="#6b665c">Im</text>
-  <circle cx="80" cy="200" r="90" fill="none" stroke="#d9d3c7" stroke-dasharray="4 3"/>
-  <line x1="80" y1="200" x2="230" y2="100" stroke="#1f5c4d" stroke-width="2.5" marker-end="url(#ex-ar)"/>
-  <path d="M170,200 A90,90 0 0 0 170.5,140" fill="none" stroke="#c45c26" stroke-width="2"/>
-  <text x="175" y="175" font-size="13" fill="#c45c26">arg x</text>
-  <text x="200" y="88" font-size="14" fill="#1f5c4d" font-weight="600">x = 3 + 2i</text>
-  <text x="155" y="155" font-size="13" fill="#2b6cb0">|x|</text>
-  <circle cx="230" cy="100" r="4" fill="#1f5c4d"/>
-</svg>
-</figure>
-
-<div class="lab" data-lab="cplxmul"></div>
-<script>
-(window.VizLabs = window.VizLabs || {}).cplxmul = function (box, V) {
-  V.head(box, 'Умножение на комплексное: модули перемножаются, аргументы складываются');
-  var holder = V.el('div'); box.appendChild(holder);
-  var msg = V.el('div', 'sa-msg'); box.appendChild(msg);
-  var ctr = V.el('div', 'sa-controls'); box.appendChild(ctr);
-  var steps = [
-    {z: [2, 0], w: [0, 1], tip: 'Старт: z = 2 (на вещественной оси), w = i (поворот на 90°).'},
-    {z: [2, 0], w: [0, 1], prod: true, tip: 'z·w = 2i: модуль 2·1 = 2, аргумент 0° + 90° = 90° — поворот z на arg w.'},
-    {z: [1, 1], w: [1, 1], tip: 'Теперь z = w = 1+i: |z| = √2, arg ≈ 45°.'},
-    {z: [1, 1], w: [1, 1], prod: true, tip: 'z·w = 2i: |z|·|w| = 2, arg 45°+45° = 90°. Умножение = растяжение и поворот.'}
-  ];
-  function draw(p) {
-    var o = steps[p], W = 360, H = 280, cx = 180, cy = 150, sc = 40;
-    function P(a) { return [cx + a[0]*sc, cy - a[1]*sc]; }
-    var s = '<svg viewBox="0 0 '+W+' '+H+'" xmlns="http://www.w3.org/2000/svg">';
-    s += '<line x1="20" y1="'+cy+'" x2="'+(W-20)+'" y2="'+cy+'" stroke="#c9c3b8"/>';
-    s += '<line x1="'+cx+'" y1="20" x2="'+cx+'" y2="'+(H-20)+'" stroke="#c9c3b8"/>';
-    var zz = P(o.z), ww = P(o.w);
-    s += '<line x1="'+cx+'" y1="'+cy+'" x2="'+zz[0]+'" y2="'+zz[1]+'" stroke="#1f5c4d" stroke-width="2.5"/>';
-    s += '<line x1="'+cx+'" y1="'+cy+'" x2="'+ww[0]+'" y2="'+ww[1]+'" stroke="#2b6cb0" stroke-width="2"/>';
-    s += V.txt(zz[0]+6, zz[1]-4, 'z', ' fill="#1f5c4d" font-size="14"');
-    s += V.txt(ww[0]+6, ww[1]-4, 'w', ' fill="#2b6cb0" font-size="14"');
-    if (o.prod) {
-      var pr = [o.z[0]*o.w[0]-o.z[1]*o.w[1], o.z[0]*o.w[1]+o.z[1]*o.w[0]];
-      var pp = P(pr);
-      s += '<line x1="'+cx+'" y1="'+cy+'" x2="'+pp[0]+'" y2="'+pp[1]+'" stroke="#c45c26" stroke-width="3"/>';
-      s += V.txt(pp[0]+6, pp[1]-4, 'z·w', ' fill="#c45c26" font-size="14" font-weight="600"');
-    }
-    s += '</svg>';
-    holder.innerHTML = s;
-    msg.textContent = o.tip;
-  }
-  V.stepper(ctr, { count: function () { return steps.length; }, render: draw, delay: 1400 }).reset();
-  box.appendChild(V.el('div', 'sa-legend', '<i style="background:#1f5c4d"></i>z <i style="background:#2b6cb0"></i>w <i style="background:#c45c26"></i>произведение z·w'));
-};
-</script>
-
 <p>Алгебраическая форма комплексного числа $z = a + bi$ ($a, b \in \mathbb{R}$) устанавливает взаимно однозначное соответствие между множеством $\mathbb{C}$ и вещественной плоскостью $\mathbb{R}^{2}$</p>
 <p>$$
 z= a + bi \leftarrow \to (a, b) \in \mathbb{R}^{2}.
@@ -512,9 +451,6 @@ $$</p>
 w^{n}= \rho^{n}\Big( \mathrm{cos}(n\theta ) + i \mathrm{sin}(n\theta )\Big) = r(\mathrm{cos} \varphi + i \mathrm{sin} \varphi ).
 $$</p>
 <p>Приравнивая модули и аргументы в равенстве $w^{n} = z$, получаем</p>
-<p>$$
-\begin{cases}  \end{cases}
-$$</p>
 <p>$$\rho^{n} = r \implies \rho = \sqrt[n]{r}$$ (арифметический корень),</p>
 <p>$$
 n\theta = \varphi + 2\pi k\implies \theta_{k}=\dfrac{\varphi + 2\pi k}{n},k\in \mathbb{Z}.
@@ -524,7 +460,9 @@ $$</p>
 w_{k}= w_{k'}\iff \theta_{k}\equiv \theta_{k'}\pmod{2\pi}
 $$</p>
 <p>$$
-\begin{gathered} \iff \dfrac{\varphi 2\pi + 2(nk -\pi kk'-)}{n}= 2\pi s\iff k -k'= sn\iff k\equiv k'\pmod{n}. \\ \iff \\ \varphi + 2n\pi k' \\ = 2\pi s \\ (s \in \\ \mathbb{Z}) \end{gathered}
+\iff \dfrac{\varphi + 2\pi k}{n} \equiv \dfrac{\varphi + 2\pi k'}{n}\pmod{2\pi}
+\iff k - k' = sn \iff k\equiv k'\pmod{n}
+\quad (s\in\mathbb{Z}).
 $$</p>
 <p>Следовательно, числа $w_{k}$ и $w_{k'}$ совпадают тогда и только тогда, когда индексы $k$ и $k'$</p>
 <p>сравнимы по модулю $n$. Выбирая ровно по одному представителю из каждого класса вычетов по модулю $n$ (например, $k \in \{0, 1, \ldots , n-1\}$), получаем ровно $n$ попарно различных комплексных корней.</p>
@@ -532,11 +470,7 @@ $$</p>
 <p>$$
 \varepsilon_{k}= \mathrm{cos} \dfrac{2\pi k}{n}+ i \mathrm{sin} \dfrac{2\pi k}{n},k= 0, 1, \ldots , n -1.
 $$</p>
-<p>По формуле Муавра все они являются степенями корня $\varepsilon_{1} = \mathrm{cos}^{2\pi}$</p>
-<p>$$
-_{n}+i \mathrm{sin}^{2_{\pi}}_{n} \text{ , то есть } \varepsilon_{k}= \varepsilon^{k}
-$$</p>
-<p>. $1$ Все корни из единицы имеют единичный модуль $|\varepsilon_{k}| = 1$, то есть лежат на единичной окружности $|z| = 1$ с центром в начале координат и делят её на $n$ равных частей. Поскольку все корни степени $n$ из $1$ являются решениями уравнения $z^{n}-1 = 0$, это уравнение называют <em>уравнением деления круга</em>, а при $n \ge 3$ точки $\varepsilon_{0}, \ldots , \varepsilon_{n-1}$ образуют вершины правильного $n$-угольника, вписанного в единичную окружность.</p>
+<p>По формуле Муавра все они являются степенями корня $\varepsilon_{1} = \mathrm{cos}\dfrac{2\pi}{n}+ i \mathrm{sin}\dfrac{2\pi}{n}$, то есть $\varepsilon_{k}= \varepsilon_{1}^{k}$. Все корни из единицы имеют единичный модуль $|\varepsilon_{k}| = 1$, то есть лежат на единичной окружности $|z| = 1$ с центром в начале координат и делят её на $n$ равных частей. Поскольку все корни степени $n$ из $1$ являются решениями уравнения $z^{n}-1 = 0$, это уравнение называют <em>уравнением деления круга</em>, а при $n \ge 3$ точки $\varepsilon_{0}, \ldots , \varepsilon_{n-1}$ образуют вершины правильного $n$-угольника, вписанного в единичную окружность.</p>
 <p>$$
 \mathrm{Re}
 $$</p>
@@ -561,81 +495,6 @@ $$</p>
 <p><em>Своими словами.</em> \(U_n\) — все комплексные решения \(z^n=1\). Умножение двух таких снова даёт корень из 1, единица — \(1\), обратный к \(\varepsilon\) — \(\overline{\varepsilon}\). Это ровно определение <strong>группы</strong> (см. коллоквиум, билет 7): ассоциативность есть, нейтральный есть, обратные есть. К тому же группа <strong>циклическая</strong>: все элементы — степени одного \(\varepsilon_1=\cos\frac{2\pi}{n}+i\sin\frac{2\pi}{n}\).</p>
 <p><strong>Напоминание (группа).</strong> Алгебра \((G,\ast)\) — группа, если операция ассоциативна, есть нейтральный \(e\), и у каждого есть обратный. Если ещё \(\ast\) коммутативна — группа абелева. Порядок группы — \(|G|\).</p>
 <p><strong>Пример.</strong> \(U_4=\{1,i,-1,-i\}\). Таблица: \(i\cdot i=-1\), \(i^3=-i\), \(i^4=1\). Обратный к \(i\) — \(-i\).</p>
-<div class="lab" data-lab="rootsun"></div>
-<script>
-(window.VizLabs = window.VizLabs || {}).rootsun = function (box, V) {
-  V.head(box, 'Корни степени n из 1: степени одного корня обходят окружность');
-  var holder = V.el('div'); box.appendChild(holder);
-  var msg = V.el('div', 'sa-msg'); box.appendChild(msg);
-  var stats = V.el('div', 'sa-stats'); box.appendChild(stats);
-  var ctrN = V.el('div', 'sa-controls'); box.appendChild(ctrN);
-  var ctr = V.el('div', 'sa-controls'); ctr.style.marginTop = '0.35rem'; box.appendChild(ctr);
-  var n = 6, g = 1, S = [], nBtns = {};
-  var SUB = '₀₁₂₃₄₅₆₇₈₉', SUP = '⁰¹²³⁴⁵⁶⁷⁸⁹';
-  function sb(k) { return String(k).split('').map(function (c) { return SUB[+c]; }).join(''); }
-  function sp(k) { return String(k).split('').map(function (c) { return SUP[+c]; }).join(''); }
-  function gcd(a, b) { while (b) { var t = a % b; a = b; b = t; } return a; }
-  function deg(k) { return Math.round(3600 * k / n) / 10; }
-  function roots(k) { var m10 = k % 10, m100 = k % 100; return k + (m10 === 1 && m100 !== 11 ? ' корень' : (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14) ? ' корня' : ' корней')); }
-  function build() {
-    S = []; var seen = [0], cur = 0, d = gcd(g, n), per = n / d;
-    S.push({ seen: [0], cur: 0, prev: -1, msg: 'Старт: ε' + sb(0) + ' = 1. Серые точки — все корни степени ' + n + ' из 1. Умножаем на ε' + sb(g) + '.' });
-    for (var s = 1; s <= per; s++) {
-      var prev = cur; cur = (cur + g) % n;
-      if (cur !== 0) seen.push(cur);
-      var m = 'Шаг ' + s + ': (ε' + sb(g) + ')' + sp(s) + ' = ε' + sb(cur) + '. Поворот на ' + deg(g) + '°.';
-      if (cur === 0) m = 'Шаг ' + s + ': вернулись в 1 — дальше степени повторяются.';
-      S.push({ seen: seen.slice(), cur: cur, prev: prev, msg: m });
-    }
-    var fin = d === 1
-      ? 'Итог: ε' + sb(g) + ' первообразный (НОД(' + g + ',' + n + ')=1), обошли все ' + roots(n) + '.'
-      : 'Итог: ε' + sb(g) + ' не первообразный (НОД=' + d + '), только ' + roots(per) + ' из ' + n + '.';
-    S.push({ seen: seen.slice(), cur: 0, prev: -1, fin: true, msg: fin });
-  }
-  function draw(p) {
-    var o = S[p], W = 360, H = 300, cx = 180, cy = 150, R = 105;
-    function P(k) { var a = 2 * Math.PI * k / n; return [cx + R * Math.cos(a), cy - R * Math.sin(a)]; }
-    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" xmlns="http://www.w3.org/2000/svg">';
-    s += '<line x1="20" y1="' + cy + '" x2="' + (W - 20) + '" y2="' + cy + '" stroke="#c9c3b8"/>';
-    s += '<line x1="' + cx + '" y1="15" x2="' + cx + '" y2="' + (H - 15) + '" stroke="#c9c3b8"/>';
-    s += '<circle cx="' + cx + '" cy="' + cy + '" r="' + R + '" fill="none" stroke="#9a948a" stroke-dasharray="3 3"/>';
-    if (o.seen.length > 1) {
-      var pts = o.seen.map(function (k) { return P(k).join(','); });
-      if (o.fin || o.cur === 0) pts.push(P(0).join(','));
-      s += '<polyline points="' + pts.join(' ') + '" fill="' + (o.fin ? '#e8f1ee' : 'none') + '" stroke="#7fb8a4" stroke-width="1.5"/>';
-    }
-    if (o.prev >= 0) {
-      var a = P(o.prev), b = P(o.cur), large = (2 * g > n) ? 1 : 0;
-      s += '<path d="M' + a.join(',') + ' A' + R + ',' + R + ' 0 ' + large + ' 0 ' + b.join(',') + '" fill="none" stroke="#c45c26" stroke-width="3"/>';
-    }
-    for (var k = 0; k < n; k++) {
-      var q = P(k), ang = 2 * Math.PI * k / n, lx = cx + (R + 18) * Math.cos(ang), ly = cy - (R + 18) * Math.sin(ang) + 4;
-      var on = o.seen.indexOf(k) >= 0;
-      s += '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="' + (on ? 6 : 4) + '" fill="' + (on ? '#1f5c4d' : '#c9c3b8') + '"/>';
-      s += V.txt(lx, ly, 'ε' + sb(k), ' text-anchor="middle" font-size="12" fill="' + (on ? '#1f5c4d' : '#9a948a') + '"');
-    }
-    if (!o.fin) { var c = P(o.cur); s += '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="9" fill="none" stroke="#c45c26" stroke-width="2.5"/>'; }
-    s += '</svg>';
-    holder.innerHTML = s; msg.textContent = o.msg;
-    stats.textContent = 'n = ' + n + ' · умножаем на ε' + sb(g) + ' · получено: ' + o.seen.length + ' из ' + n;
-  }
-  var lab1 = V.el('span', '', 'n ='); lab1.style.fontSize = '0.84rem'; ctrN.appendChild(lab1);
-  [3, 4, 5, 6, 8, 12].forEach(function (v) { nBtns[v] = V.btn(ctrN, String(v), function () { n = v; if (g >= n) g = 1; fillSel(); restart(); }); });
-  var lab2 = V.el('span', '', 'умножаем на:'); lab2.style.fontSize = '0.84rem'; lab2.style.marginLeft = '0.6rem'; ctrN.appendChild(lab2);
-  var sel = V.el('select'); ctrN.appendChild(sel);
-  sel.addEventListener('change', function () { g = +sel.value; restart(); });
-  function fillSel() {
-    sel.innerHTML = '';
-    for (var k = 1; k < n; k++) { var op = V.el('option', '', 'ε' + sb(k)); op.value = String(k); if (k === g) op.selected = true; sel.appendChild(op); }
-    for (var v in nBtns) nBtns[v].classList.toggle('on', +v === n);
-  }
-  var st = V.stepper(ctr, { count: function () { return S.length; }, render: draw, delay: 1300 });
-  function restart() { build(); st.reset(); }
-  box.appendChild(V.el('div', 'sa-legend', '<i style="background:#1f5c4d"></i>полученные степени <i style="background:#c45c26"></i>текущий поворот <i style="background:#c9c3b8"></i>остальные корни'));
-  fillSel(); build(); draw(0);
-};
-</script>
-
 <p>Поскольку $|1| = 1$ и $\mathrm{arg} 1 = 0$, все $n$ корней $n$-й степени из единицы определяются формулой</p>
 <p>$$
 \varepsilon_{k}= \mathrm{cos} \dfrac{2\pi k}{n}+ i \mathrm{sin} \dfrac{2\pi k}{n},k= 0, 1, \ldots , n -1.
@@ -684,7 +543,7 @@ $$</p>
 <p><strong>Напоминание (кольцо).</strong> Коммутативное кольцо с \(1\): сложение — абелева группа, умножение ассоциативно и коммутативно, есть \(1\), дистрибутивность (коллоквиум, билет 8).</p>
 <p>Пусть $R$— коммутативное ассоциативное кольцо с единицей $1$, $A$— его надкольцо с той же единицей ($R \le A$), и элемент $\xi \in A$ коммутирует со всеми элементами кольца $R$: $\forall \alpha \in R\alpha \xi = \xi \alpha$. Рассмотрим подмножество</p>
 <p>$$
-\begin{gathered} R[\xi ] :=\dfrac{\Bigg\{ \sum}{i\in \mathbb{N}_{0}}\alpha_{i}\xi^{i}i \in \mathbb{N}_{0}\alpha_{i}\in R \wedge \text{ почти } \text{ все } \alpha_{i}= 0\Bigg\} \subseteq A, \\ \forall \end{gathered}
+R[\xi ] :=\left\{ \sum_{i\in \mathbb{N}_{0}}\alpha_{i}\xi^{i}\ \middle|\ \alpha_{i}\in R,\ \text{почти все } \alpha_{i}= 0\right\} \subseteq A,
 $$</p>
 <p>где условие «почти все $\alpha_{i} = 0$» означает равенство нулю всех коэффициентов, кроме, быть может, конечного числа (при этом $\xi^{0} := 1$).</p>
 <p>Множество $R[\xi ]$ замкнуто относительно операций сложения и умножения и само образует коммутативное кольцо с единицей $1$, причём $R \le R[\xi ] \le A$. Кольцо $R[\xi ]$ называется <em>подкольцом, порождённым элементом</em> $\xi$ <em>над</em> $R$, или кольцом, <em>полученным присоединением</em> $\xi$ <em>к</em> $R$.</p>
@@ -742,11 +601,14 @@ x := (0, 1, 0, \ldots , 0, \ldots ).
 $$</p>
 <p>По правилу умножения III получаем</p>
 <p>$$
-\begin{gathered} x^{2}= (0, 0, 1, 0, \ldots ),\ldots ,x^{k}= (0, \ldots , 0, 1, 0, \ldots ). \\ | \\ {z_{k} \\ } \end{gathered}
+x^{2}= (0, 0, 1, 0, \ldots ),\quad \ldots,\quad
+x^{k}= (0, \ldots , 0, 1, 0, \ldots )
+\quad\text{($1$ на месте с номером $k$)}.
 $$</p>
 <p>Отсюда всякая финитная последовательность однозначно разлагается по степеням $x$</p>
 <p>$$
-\begin{gathered} (a_{0}, a_{1}, a_{2}, \ldots , a_{n}, 0, \ldots ) = (a_{0}, 0, \ldots ) + (0, a_{1}, 0, \ldots ) + \cdot \cdot \cdot + (0, \ldots , 0, a_{n}, 0, \ldots ) \\ = a_{0} + a_{1}x + a_{2}x^{2} \\ + \cdot \cdot \cdot + a_{n}x^{n}. \end{gathered}
+(a_{0}, a_{1}, a_{2}, \ldots , a_{n}, 0, \ldots )
+= a_{0} + a_{1}x + a_{2}x^{2} + \cdot \cdot \cdot + a_{n}x^{n}.
 $$</p>
 <p>Следовательно, элемент $x$ является переменной над $R$, а $R^{\infty}= R[x]$— искомым кольцом многочленов.</p>
 <p><strong>Теорема 7.1</strong> (Единственность кольца многочленов). <em>Кольцо многочленов от одной переменной над</em> $R$ <em>определено однозначно с точностью до</em> $R$<em>-изоморфизма: для любых двух</em> <em>переменных</em> $t$ <em>и</em> $u$ <em>над</em> $R$ <em>кольца</em> $R[t]$ <em>и</em> $R[u]$ <em>изоморфны относительно канонического</em> <em>соответствия</em></p>
@@ -849,7 +711,7 @@ $$</p>
 <p><em>Доказательство.</em> По теореме Безу остаток от деления равен $r = f(\alpha )$. Делимость на двучлен $t -\alpha$ без остатка равносильна условию $r = 0 \iff f(\alpha ) = 0$.</p>
 <p><strong>Теорема 9.2</strong> (О числе корней многочлена). <em>Пусть</em> $f(x) = a_{0}x^{n} + a_{1}x^{n-1} + \cdot \cdot \cdot + a_{n} \in R[x]$— <em>ненулевой многочлен степени</em> $n$ ($a_{0} \ne 0$<em>), где</em> $R$<em>— область целостности. Тогда число</em> <em>попарно различных корней многочлена</em> $f(x)$ <em>в кольце</em> $R$ <em>не превосходит его степени</em> $n$</p>
 <p>$$
-\begin{gathered} \{c \in R | f(c) = 0\}n. \\ \le \end{gathered}
+\big|\{c \in R \mid f(c) = 0\}\big| \le n.
 $$</p>
 <p><em>Доказательство.</em> Применим метод математической индукции по степени многочлена $n =$ $\mathrm{deg} f$.</p>
 <p><strong>База индукции (</strong> $n = 0$). Многочлен нулевой степени есть ненулевая константа $f(x) =$ $a_{0} \ne 0$. Уравнение $a_{0} = 0$ не имеет решений в $R$, поэтому число корней равно $0 \le 0$.</p>
@@ -903,7 +765,7 @@ $$</p>
 <p><em>Доказательство.</em> Если $\varphi | f_{1}$, утверждение доказано. Если же $f_{1}$ не делится на $\varphi$, то по предложению 10.1 НОД$(f_{1}, \varphi ) = 1$. Тогда по предложению 10.2 получаем $\varphi | f_{2}$.</p>
 <p><strong>Следствие 10.1.</strong> <em>Если произведение конечного числа сомножителей делится на неприводимый многочлен</em> $\varphi$</p>
 <p>$$
-\begin{gathered} f1f2 \ldots fk\varphi , \\ \text{ ... } \end{gathered}
+\varphi \mid f_{1}f_{2}\ldots f_{k},
 $$</p>
 <p><em>то существует индекс</em> $i \in \{1, \ldots , k\}$ <em>такой, что</em> $f_{i}\vdots \varphi$.</p>
 <p><em>Доказательство.</em> Утверждение вытекает из предложения 10.3 по индукции по числу сомножителей $k$.</p>
@@ -988,7 +850,7 @@ $$</p>
 $$</p>
 <p><em>Доказательство.</em> Пусть $f \in \mathrm{Aut}(\mathbb{Q})$. По определению $f(1) = 1$. По индукции для любого $n \in \mathbb{N}$</p>
 <p>$$
-\begin{gathered} f(n) = f(1 + \cdot \cdot \cdot + 1) = f(1) + \cdot \cdot \cdot + f(1)= n. \\ | \\ {z_{n} \\ } \\ | \\ {z_{n} \\ } \end{gathered}
+f(n) = f(\underbrace{1 + \cdot \cdot \cdot + 1}_{n}) = \underbrace{f(1) + \cdot \cdot \cdot + f(1)}_{n}= n\cdot f(1).
 $$</p>
 <p>Так как $f(0) = 0$ и $f(-n) = -f(n) = -n$, равенство $f(n) = n$ верно для всех $n \in \mathbb{Z}$.</p>
 <p>Далее, для любой дроби $\tfrac{p}{q} \in \mathbb{Q}$ ($p \in \mathbb{Z}$, $q \in \mathbb{N}$)</p>
@@ -1320,49 +1182,12 @@ $$</p>
 $$</p>
 <p>4) Освобождаем многочлен $f(x)$ от кратных корней делением на найденный НОД</p>
 <p>$$
-\begin{gathered} f_{red}(x) =\dfrac{10x^{3} -20x^{2} -15x -}{x+ 3x+ 3x + 1}_{32}= x^{2}-3x -4. \\ x^{5} - \\ 4 \end{gathered}
+f_{red}(x) =\dfrac{x^{5}-10x^{3}-20x^{2}-15x-4}{x^{3}+3x^{2}+3x+1}= x^{2}-3x -4.
 $$</p>
 <p>Корнями многочлена $x^{2} -3x -4 = (x -4)(x + 1)$ являются числа $4$ и $-1$. Таким образом, исходный многочлен имел корень $-1$ кратности $4$ и простой корень $4$ кратности $1$: $f(x) =$ $(x + 1)^{4}(x -4)$. Многочлен $x^{2} -3x -4$ содержит те же корни, но без кратностей.</p>
 <h2 id="18-интерполяционный-многочлен-лагранжа">§18. Интерполяционный многочлен Лагранжа</h2>
 <!-- enrich:§18 -->
 <p><em>Своими словами.</em> Лагранж строит многочлен, который в заданных узлах \(x_0,\ldots,x_n\) принимает заданные значения \(y_i\): каждый базисный \(l_i\) равен \(1\) в \(x_i\) и \(0\) в остальных узлах.</p>
-<div class="lab" data-lab="lagrange"></div>
-<script>
-(window.VizLabs = window.VizLabs || {}).lagrange = function (box, V) {
-  V.head(box, 'Лагранж: сумма yᵢ·lᵢ(x), где lᵢ = 1 в xᵢ и 0 в других узлах');
-  var holder = V.el('div'); box.appendChild(holder);
-  var msg = V.el('div', 'sa-msg'); box.appendChild(msg);
-  var ctr = V.el('div', 'sa-controls'); box.appendChild(ctr);
-  var pts = [{x:0,y:1},{x:1,y:2},{x:2,y:0}];
-  var steps = [
-    {i:-1, tip: 'Узлы: (0,1), (1,2), (2,0). Ищем многочлен степени ≤ 2, проходящий через них.'},
-    {i:0, tip: 'l₀(x) = ((x−1)(x−2))/((0−1)(0−2)) = (x−1)(x−2)/2. В x=0 даёт 1, в 1 и 2 — нули.'},
-    {i:1, tip: 'l₁(x) = ((x−0)(x−2))/((1−0)(1−2)) = x(x−2)/(−1). В x=1 даёт 1.'},
-    {i:2, tip: 'l₂(x) = ((x−0)(x−1))/((2−0)(2−1)) = x(x−1)/2.'},
-    {i:3, tip: 'P(x) = 1·l₀ + 2·l₁ + 0·l₂. Проверка: P(0)=1, P(1)=2, P(2)=0.'}
-  ];
-  function draw(p) {
-    var o = steps[p], W = 380, H = 240, ox = 50, oy = 180, sx = 90, sy = 40;
-    function X(x){return ox+x*sx;} function Y(y){return oy-y*sy;}
-    var s = '<svg viewBox="0 0 '+W+' '+H+'" xmlns="http://www.w3.org/2000/svg">';
-    s += '<line x1="20" y1="'+oy+'" x2="360" y2="'+oy+'" stroke="#c9c3b8"/><line x1="'+ox+'" y1="20" x2="'+ox+'" y2="220" stroke="#c9c3b8"/>';
-    for (var t=0;t<=2;t+=0.05) {
-      var x=t, l0=((x-1)*(x-2))/2, l1=x*(x-2)/(-1), l2=x*(x-1)/2, y=1*l0+2*l1+0*l2;
-      if (t===0) s += '<path d="M'+X(x)+','+Y(y); else s += ' L'+X(x)+','+Y(y);
-    }
-    s += '" fill="none" stroke="#1f5c4d" stroke-width="2"/>';
-    pts.forEach(function(pt,i){
-      var hot = o.i===i || o.i===3;
-      s += '<circle cx="'+X(pt.x)+'" cy="'+Y(pt.y)+'" r="'+(hot?7:5)+'" fill="'+(hot?'#c45c26':'#2b6cb0')+'"/>';
-      s += V.txt(X(pt.x)+8, Y(pt.y)-8, '('+pt.x+','+pt.y+')', ' font-size="12" fill="#6b665c"');
-    });
-    s += '</svg>';
-    holder.innerHTML = s; msg.textContent = o.tip;
-  }
-  V.stepper(ctr, { count: function(){return steps.length;}, render: draw, delay: 1500 }).reset();
-};
-</script>
-
 <p><strong>Определение 18.1.</strong> Пусть $K$— поле, и $K[t]$— кольцо многочленов над ним. <em>Задачей</em> <em>точной интерполяции</em> называется задача нахождения многочлена по его значениям в заданных точках.</p>
 <p>А именно, пусть задано конечное семейство пар$(x_{i}, y_{i}) \in K^{2}$ ($i = 1, \ldots , n$), где узлы интерполяции $x_{1}, \ldots , x_{n}$ попарно различны</p>
 <p>$$
@@ -1558,7 +1383,7 @@ $$</p>
 <p>Поскольку $R$— область целостности и $b \ne 0, d \ne 0$, знаменатель $bd \ne 0$, и операции определены всюду на $K$.</p>
 <p>Проверим корректность этих операций, то есть независимость результата от выбора представителей. Пусть $^{a}$</p>
 <p>$$
-\begin{gathered} _{b}=\tfrac{a}{b'} \text{ и } _{d}^{c}=^{c} \\ ' \\ ' \end{gathered}
+\dfrac{a}{b}=\dfrac{a'}{b'}\quad\text{и}\quad\dfrac{c}{d}=\dfrac{c'}{d'},
 $$</p>
 <p>$_{d'}$, то есть $ab' = ba'$ и $cd' = dc'$. Тогда для сложения</p>
 <p>$$
@@ -1569,7 +1394,7 @@ $$</p>
 $$</p>
 <p>следовательно, $^{ad+bc}$</p>
 <p>$$
-\begin{gathered} _{bd}=^{ad+bc} \\ ' \\ ' \\ ' \\ ' \end{gathered}
+\dfrac{ad+bc}{bd}=\dfrac{a'd'+b'c'}{b'd'}.
 $$</p>
 <p>$_{b'd'}$. Для умножения аналогично</p>
 <p>$$
@@ -1577,30 +1402,22 @@ $$</p>
 $$</p>
 <p>откуда $^{ac}$</p>
 <p>$$
-\begin{gathered} _{bd}=^{ac} \\ ' \\ ' \end{gathered}
+\dfrac{ac}{bd}=\dfrac{a'c'}{b'd'}.
 $$</p>
-<p>. $'$ $'$ $b$ $d$ Проверим выполнение аксиом поля. Ассоциативность и коммутативность обеих операций, а также дистрибутивность умножения относительно сложения непосредственно следуют из соответствующих свойств кольца $R$ раскрытием скобок.</p>
-<p>Так как $R \ne \{0\}$, существует хотя бы один ненулевой элемент $d \in R \setminus \{0\}$. Элемент $0_{K} :=_{d}^{0} \in K$ является нулем поля $K$, поскольку</p>
+<p>Проверим выполнение аксиом поля. Ассоциативность и коммутативность обеих операций, а также дистрибутивность умножения относительно сложения непосредственно следуют из соответствующих свойств кольца $R$ раскрытием скобок.</p>
+<p>Так как $R \ne \{0\}$, существует хотя бы один ненулевой элемент $d \in R \setminus \{0\}$. Элемент $0_{K} :=\dfrac{0}{d} \in K$ является нулем поля $K$, поскольку</p>
 <p>$$
 \dfrac{a}{b}+\dfrac{0}{d}=\dfrac{ad+b\cdot 0}{bd}=\dfrac{ad}{bd}=\dfrac{a}{b}.
 $$</p>
-<p>При этом для любого $b \in R \setminus \{0\}$ выполнено $^{0}$</p>
-<p>$$
-_{b}=_{d}^{0}=0_{K} \text{ , } \text{ а } \text{ условие } ^{a}
-$$</p>
-<p>$= 0_{K}$ равносильно $b$ $a \ne 0$. Противоположным элементом к $\tfrac{a}{b}$ является $-^{a}$</p>
-<p>$$
-_{b}:=^{-a}
-$$</p>
-<p>. $b$ Единичным элементом поля $K$ служит $1_{K} :=\tfrac{d}{d}$, так как</p>
+<p>При этом для любого $b \in R \setminus \{0\}$ выполнено $\dfrac{0}{b}=\dfrac{0}{d}=0_{K}$, а условие $\dfrac{a}{b}= 0_{K}$ равносильно $a = 0$. Противоположным элементом к $\dfrac{a}{b}$ является $\dfrac{-a}{b}$. Единичным элементом поля $K$ служит $1_{K} :=\dfrac{d}{d}$, так как</p>
 <p>$$
 \dfrac{a}{b}\cdot\dfrac{d}{d}=\dfrac{ad}{bd}=\dfrac{a}{b}.
 $$</p>
-<p>Наконец, для каждого ненулевого элемента $u =\tfrac{a}{b} \in K \setminus \{0_{K}\}$ имеем $a \ne 0$ и $b \ne 0$, поэтому корректно определен элемент $_{a}^{b} \in K$, для которого</p>
+<p>Наконец, для каждого ненулевого элемента $u =\dfrac{a}{b} \in K \setminus \{0_{K}\}$ имеем $a \ne 0$ и $b \ne 0$, поэтому корректно определён элемент $\dfrac{b}{a} \in K$, для которого</p>
 <p>$$
 u \cdot \dfrac{b}{a}=\dfrac{a}{b}\cdot \dfrac{b}{a}=\dfrac{ab}{ba}= 1_{K},
 $$</p>
-<p>то есть $u^{-1} =_{a}^{b}$. Таким образом, $K$ является полем. Зафиксировав произвольный элемент $d \in R \setminus \{0\}$, определим отображение $\varphi : R \to K$ формулой</p>
+<p>то есть $u^{-1} =\dfrac{b}{a}$. Таким образом, $K$ является полем. Зафиксировав произвольный элемент $d \in R \setminus \{0\}$, определим отображение $\varphi : R \to K$ формулой</p>
 <p>$$
 \varphi (x) :=\dfrac{xd}{d}.
 $$</p>
@@ -1610,7 +1427,8 @@ $$</p>
 $$</p>
 <p>Отображение $\varphi$ инъективно, так как</p>
 <p>$$
-\begin{gathered} \varphi (x) = \varphi (x')\implies \dfrac{xd}{d}=\dfrac{x'd}{d}\implies (x -x')d^{2}= 0\implies x = x'. \\ d\ne 0 \end{gathered}
+\varphi (x) = \varphi (x')\implies \dfrac{xd}{d}=\dfrac{x'd}{d}\implies (x -x')d^{2}= 0\implies x = x'
+\quad (d\ne 0).
 $$</p>
 <p>Кроме того, $\varphi$ сохраняет операции кольца</p>
 <p>$$
@@ -1622,7 +1440,8 @@ $$</p>
 <p>Следовательно, $\varphi$— мономорфизм (вложение) колец. Отождествляя элемент $x \in R$ с его образом $\varphi (x) =\tfrac{xd}{d} \in K$, можно считать, что $R \subseteq K$ и $a =\tfrac{ad}{d}$ для всех $a \in R$.</p>
 <p>Вычислим частное двух элементов кольца $R$ в поле $K$. Для любых $a, b \in R$ ($b \ne 0$)</p>
 <p>$$
-\begin{gathered} a \cdot b^{-1}=\dfrac{ad}{d}\cdot \Bigg( \dfrac{bd}{d}\Bigg) =\dfrac{ad}{d}\cdot \dfrac{d}{bd}=\dfrac{ad^{2}}{bd}_{2}=\dfrac{a}{b}. \\ -1 \end{gathered}
+a \cdot b^{-1}=\dfrac{ad}{d}\cdot \left( \dfrac{bd}{d}\right)^{-1}
+=\dfrac{ad}{d}\cdot \dfrac{d}{bd}=\dfrac{ad^{2}}{bd^{2}}=\dfrac{a}{b}.
 $$</p>
 <p>Отсюда следуют два фундаментальных вывода: во-первых, формальная черта дроби в обозначении класса $\tfrac{a}{b}$ в точности совпадает с операцией деления в поле $K$; во-вторых, каждый элемент поля $K$ представляется в виде частного двух элементов исходного кольца $R$.</p>
 <p>Из этого представления немедленно вытекает минимальность поля $K$: если $K'$— любое подполе поля $K$, содержащее $R$, то $K'$ обязано содержать все элементы $a \in R$ и все элементы $b^{-1}$ для $b \in R \setminus \{0\}$, а в силу замкнутости поля относительно умножения — и все их произведения $a \cdot b^{-1} =\tfrac{a}{b}$. Следовательно, $K' = K$, и $K = \mathrm{Frac}(R)$ является искомым полем частных кольца $R$.</p>
@@ -1672,7 +1491,7 @@ $$</p>
 <p>произведение $u_{1}u_{2}$ также является правильной дробью.</p>
 <p><strong>Теорема 21.1</strong> (Выделение целой части). <em>Всякая дробь</em> $u \in K(t)$ <em>однозначно представима</em> <em>в виде суммы многочлена (целой части) и правильной рациональной дроби</em></p>
 <p>$$
-\begin{gathered} u = q + \\ r \end{gathered}
+u = q + \dfrac{r}{g}.
 $$</p>
 <p>$r$ $,$ <em>где</em> $q \in K[t],$<em>— правильная дробь</em> $.$ $gg$</p>
 <p><em>Доказательство.</em> Пусть $u =\tfrac{f}{g} \in K(t)$. Разделим многочлен $f$ на $g$ с остатком в кольце многочленов $K[t]$</p>
@@ -1683,7 +1502,7 @@ u =\dfrac{gq + r}{g}= q +\dfrac{r}{g},
 $$</p>
 <p>где дробь $\dfrac{r}{g}$ правильна по определению остатка. Существование доказано. Докажем единственность. Пусть имеются два таких представления</p>
 <p>$$
-u = q +\dfrac{r}{g}= q_{1} +\dfrac{r}{g_{1}}^{1},
+u = q +\dfrac{r}{g}= q_{1} +\dfrac{r_{1}}{g_{1}},
 $$</p>
 <p>где $q, q_{1} \in K[t]$, а дроби $\dfrac{r}{g}$ и $\dfrac{r_{1}}{g_{1}}$ правильны. Перенесем слагаемые</p>
 <p>$$
@@ -1706,10 +1525,7 @@ $$</p>
 <p>$$
 u = \dfrac{f(g_{1}h_{1} + g_{2}h_{2})}{g_{1}g_{2}} = \dfrac{fh_{1}}{g_{2}} + \dfrac{fh_{2}}{g_{1}}.
 $$</p>
-<p>Выделим по теореме 21.1 целую часть у дроби $\tfrac{fh}{g_{1}}^{2}$</p>
-<p>$$
-fh_{2}
-$$</p>
+<p>Выделим по теореме 21.1 целую часть у дроби $\dfrac{fh_{2}}{g_{1}}$:</p>
 <p>$$
 \dfrac{fh_{2}}{g_{1}} = q +\dfrac{r_{1}}{g_{1}}, \text{ где } q\in K[t],\ \dfrac{r_{1}}{g_{1}} \text{ — правильная дробь}.
 $$</p>
@@ -1730,26 +1546,9 @@ $$</p>
 <h2 id="22-разложение-правильной-дроби-на-простейшие">§22. Разложение правильной дроби на простейшие</h2>
 <!-- enrich:§22 -->
 <p><em>Своими словами.</em> Правильную рациональную дробь \(f/g\) (степень числителя меньше знаменателя) над \(\mathbb{C}\) или \(\mathbb{R}\) раскладывают в сумму «простейших»: для каждого линейного/квадратичного множителя знаменателя — своя цепочка дробей со степенями в знаменателе.</p>
-<figure class="fig">
-<svg viewBox="0 0 520 120" width="520" height="120" role="img" aria-label="Схема разложения на простейшие">
-  <defs><marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#9a948a"/></marker></defs>
-  <rect x="10" y="35" width="90" height="40" rx="8" fill="#e7f2ee" stroke="#1f5c4d"/>
-  <text x="55" y="60" text-anchor="middle" font-size="13" fill="#1f5c4d">f/g</text>
-  <path d="M105,55 L145,55" stroke="#9a948a" stroke-width="2" marker-end="url(#a)"/>
-  <text x="200" y="28" text-anchor="middle" font-size="12" fill="#6b665c">разложение знаменателя</text>
-  <rect x="150" y="35" width="130" height="40" rx="8" fill="#f4f1ea" stroke="#9a948a"/>
-  <text x="215" y="60" text-anchor="middle" font-size="12" fill="#1c1b19">∏ pᵢᵏⁱ</text>
-  <path d="M285,55 L325,55" stroke="#9a948a" stroke-width="2"/>
-  <rect x="330" y="20" width="170" height="30" rx="6" fill="#e3edf8" stroke="#2b6cb0"/>
-  <text x="415" y="40" text-anchor="middle" font-size="11" fill="#2b6cb0">A/(x−a) + B/(x−a)² + …</text>
-  <rect x="330" y="60" width="170" height="30" rx="6" fill="#fbe9dd" stroke="#c45c26"/>
-  <text x="415" y="80" text-anchor="middle" font-size="11" fill="#c45c26">(Cx+D)/(x²+…)</text>
-</svg>
-</figure>
-
 <p><strong>Определение 22.1.</strong> Дробь $u \in K(t)$ называется <em>простейшей дробью над полем</em> $K$, если она ненулевая и ее каноническая запись имеет вид</p>
 <p>$$
-\begin{gathered} f(t) \\ u = \\ p(t)^{k} , \end{gathered}
+u = \dfrac{f(t)}{p(t)^{k}},
 $$</p>
 <p>где $k \in \mathbb{N}$, $p(t) \in K[t]$— неприводимый над $K$ многочлен, и степень числителя строго меньше степени $p(t)$</p>
 <p>$$
@@ -1781,7 +1580,7 @@ g= p^{k_{1}}_{1}p^{k_{2}}_{2}\ldots p^{k_{m}}_{m},k_{j}\ge 1,
 $$</p>
 <p>где многочлены $p_{j}$ попарно различны и неприводимы над $K$. Степени $p^{k_{1}}_{1}, \ldots , p^{k_{m}}_{m}$ попарно взаимно просты. По следствию 21.1 дробь $u$ раскладывается в сумму правильных дробей</p>
 <p>$$
-\begin{gathered} u =\sum_{j=1}^{m}\dfrac{f_{j}}{p_{j}}_{k_{j}}, \text{ где } \mathrm{deg} f_{j}&lt; \mathrm{deg}(p_{j}^{j}) = k_{j} \mathrm{deg} p_{j}. \\ k \end{gathered}
+u =\sum_{j=1}^{m}\dfrac{f_{j}}{p_{j}^{k_{j}}}, \text{ где } \mathrm{deg} f_{j}&lt; \mathrm{deg}(p_{j}^{k_{j}}) = k_{j} \mathrm{deg} p_{j}.
 $$</p>
 <p>Тем самым задача сведена к разложению правильной дроби вида $\dfrac{f}{p^{k}}$ , где $p$— неприводимый многочлен над $K$ и $\mathrm{deg} f &lt; k \mathrm{deg} p$. Докажем возможность ее разложения в сумму простейших дробей индукцией по показателю степени $k \in \mathbb{N}$.</p>
 <p><strong>База индукции (</strong> $k = 1$). По условию $\mathrm{deg} f &lt; 1 \cdot \mathrm{deg} p = \mathrm{deg} p$, следовательно, дробь $\tfrac{f}{p}$ уже является простейшей по определению.</p>
@@ -1789,7 +1588,7 @@ $$</p>
 <p>$f = pq + r,$ где либо $r = 0,$ либо $\mathrm{deg} r &lt; \mathrm{deg} p.$</p>
 <p>Так как исходная дробь $\dfrac{f}{p^{k}}$ несократима, $p ∤f$, откуда $r \ne 0$. Тогда</p>
 <p>$$
-\begin{gathered} fpq + rqr \\ p^{k} \\ = \\ p^{k} \\ = \\ p^{k-1} \\ + \\ p^{k}\vdots \end{gathered}
+\dfrac{f}{p^{k}} = \dfrac{pq + r}{p^{k}} = \dfrac{q}{p^{k-1}} + \dfrac{r}{p^{k}}.
 $$</p>
 <p>Слагаемое $\dfrac{r}{p^{k}}$ является простейшей дробью, поскольку $r \ne 0$ и $\mathrm{deg} r &lt; \mathrm{deg} p$. Дробь $\dfrac{q}{p^{k-1}} = \dfrac{f}{p^{k}} - \dfrac{r}{p^{k}}$ правильна как разность двух правильных дробей (или в силу оценки $\mathrm{deg} q = \mathrm{deg} f -\mathrm{deg} p &lt; k \mathrm{deg} p -\mathrm{deg} p = (k -1) \mathrm{deg} p$). По предположению индукции дробь $\dfrac{q}{p^{k-1}}$ со знаменателем $p^{k-1}$ раскладывается в сумму простейших дробей. Добавляя к ней слагаемое $\dfrac{r}{p^{k}}$ , получаем требуемое разложение для $\dfrac{f}{p^{k}}$ . Существование разложения полностью доказано. Единственность разложения вытекает из единственности представления целой части и остатка от деления многочленов и единственности разложения в прямую сумму соответствующих подпространств.</p>
 <p>Рассмотрим важный частный случай, когда знаменатель правильной дроби полностью раскладывается над полем $K$ на простые линейные множители</p>
@@ -1823,72 +1622,6 @@ $$</p>
 <h2 id="23-матрицы-и-действия-над-ними">§23. Матрицы и действия над ними</h2>
 <!-- enrich:§23 -->
 <p><em>Своими словами.</em> Матрица — прямоугольная таблица элементов кольца/поля. Сложение — поэлементно; умножение — «строка на столбец». Произведение \(AB\) определено, только если число столбцов \(A\) равно числу строк \(B\).</p>
-<div class="lab" data-lab="matmul"></div>
-<script>
-(window.VizLabs = window.VizLabs || {}).matmul = function (box, V) {
-  V.head(box, 'Умножение матриц: i-я строка A на k-й столбец B даёт cᵢₖ');
-  var holder = V.el('div'); box.appendChild(holder);
-  var msg = V.el('div', 'sa-msg'); box.appendChild(msg);
-  var stats = V.el('div', 'sa-stats'); box.appendChild(stats);
-  var ctrP = V.el('div', 'sa-controls'); box.appendChild(ctrP);
-  var ctr = V.el('div', 'sa-controls'); ctr.style.marginTop = '0.35rem'; box.appendChild(ctr);
-  var P = [
-    { name: '(2×3)·(3×2)', A: [[1, 2, 0], [-1, 3, 1]], B: [[2, 1], [0, -1], [4, 2]] },
-    { name: 'AB для 2×2', A: [[1, 2], [3, 4]], B: [[0, 1], [1, 0]] }
-  ];
-  var cur = 0, S = [], pb = [];
-  var SUB = '₀₁₂₃₄₅₆₇₈₉';
-  function sb(i, k) { return SUB[i + 1] + SUB[k + 1]; }
-  function num(x) { return x < 0 ? '−' + (-x) : String(x); }
-  function f(x) { return x < 0 ? '(' + num(x) + ')' : num(x); }
-  function build() {
-    var A = P[cur].A, B = P[cur].B, m = A.length, n = B.length, p = B[0].length, C = [], cnt = 0;
-    for (var i = 0; i < m; i++) { C.push([]); for (var k = 0; k < p; k++) C[i].push(null); }
-    S = [{ i: -1, k: -1, j: -1, C: C.map(function (r) { return r.slice(); }), cnt: 0, msg: 'A: ' + m + '×' + n + ', B: ' + n + '×' + p + ' → AB размера ' + m + '×' + p + '.' }];
-    for (i = 0; i < m; i++) for (k = 0; k < p; k++) {
-      var sum = 0, terms = [];
-      for (var j = 0; j < n; j++) {
-        var pr = A[i][j] * B[j][k]; sum += pr; cnt++; terms.push(f(A[i][j]) + '·' + f(B[j][k]));
-        var last = j === n - 1; if (last) C[i][k] = sum;
-        S.push({ i: i, k: k, j: j, part: last ? null : sum, cnt: cnt, C: C.map(function (r) { return r.slice(); }),
-          msg: 'c' + sb(i, k) + ': слагаемое ' + (j + 1) + ' = ' + f(A[i][j]) + '·' + f(B[j][k]) + (last ? ' → сумма ' + num(sum) : ' (пока ' + num(sum) + ')') });
-      }
-    }
-    S.push({ i: -1, k: -1, j: -1, fin: true, cnt: cnt, C: C, msg: 'Готово. Умножений чисел: ' + cnt + '.' });
-  }
-  function draw(pos) {
-    var o = S[pos], A = P[cur].A, B = P[cur].B, m = A.length, n = B.length, p = B[0].length;
-    var cs = 44, gap = 22, L = 34, T = 14;
-    var bx = L + n * cs + gap, by = T, ax = L, ay = T + n * cs + gap, W = bx + p * cs + 16, H = ay + m * cs + 30;
-    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" xmlns="http://www.w3.org/2000/svg">';
-    function cell(x, y, val, bg, hot, color) {
-      s += '<rect x="' + x + '" y="' + y + '" width="' + (cs - 4) + '" height="' + (cs - 4) + '" rx="5" fill="' + bg + '" stroke="' + (hot ? '#c45c26' : '#d9d3c7') + '" stroke-width="' + (hot ? 3 : 1) + '"/>';
-      if (val !== '') s += V.txt(x + (cs - 4) / 2, y + cs / 2 + 3, val, ' text-anchor="middle" font-size="16" font-weight="600" fill="' + color + '"');
-    }
-    for (var i = 0; i < m; i++) for (var j = 0; j < n; j++)
-      cell(ax + j * cs, ay + i * cs, num(A[i][j]), o.i === i ? '#e7f2ee' : '#fff', o.i === i && o.j === j, '#1c1b19');
-    for (j = 0; j < n; j++) for (var k = 0; k < p; k++)
-      cell(bx + k * cs, by + j * cs, num(B[j][k]), o.k === k ? '#e3edf8' : '#fff', o.k === k && o.j === j, '#1c1b19');
-    for (i = 0; i < m; i++) for (k = 0; k < p; k++) {
-      var here = o.i === i && o.k === k, v = o.C[i][k];
-      if (v !== null) cell(bx + k * cs, ay + i * cs, num(v), here ? '#fbe9dd' : '#f4f1ea', here, '#1f5c4d');
-      else if (here && o.part != null) cell(bx + k * cs, ay + i * cs, num(o.part), '#fbe9dd', true, '#9a948a');
-      else cell(bx + k * cs, ay + i * cs, '', '#f4f1ea', false, '#1c1b19');
-    }
-    s += V.txt(ax - 8, ay + m * cs / 2 + 4, 'A', ' text-anchor="end" font-size="15" font-weight="700" fill="#1f5c4d"');
-    s += V.txt(bx - 8, by + n * cs / 2 + 4, 'B', ' text-anchor="end" font-size="15" font-weight="700" fill="#2b6cb0"');
-    s += '</svg>';
-    holder.innerHTML = s; msg.textContent = o.msg;
-    stats.textContent = 'умножений: ' + o.cnt + ' / ' + (m * n * p);
-  }
-  P.forEach(function (q, idx) { pb.push(V.btn(ctrP, q.name, function () { cur = idx; mark(); restart(); })); });
-  function mark() { pb.forEach(function (b, idx) { b.classList.toggle('on', idx === cur); }); }
-  var st = V.stepper(ctr, { count: function () { return S.length; }, render: draw, delay: 1200 });
-  function restart() { build(); st.reset(); }
-  mark(); build(); draw(0);
-};
-</script>
-
 <p><strong>Определение 23.1.</strong> Пусть $I$ и $J$— произвольные непустые множества индексов, а M — некоторое непустое множество (элементы которого обычно называют <em>скалярами</em>).</p>
 <p><em>Матрицей</em> строения $I \times J$ над множеством M называется семейство элементов из M, индексированное элементами декартова произведения $I \times J$</p>
 <p>$$
@@ -1898,9 +1631,6 @@ $$</p>
 <p>Если индексные множества конечны и состоят из $m$ и $n$ элементов ($|I| = m$, $|J| = n$), то говорят, что матрица $A$ имеет <em>размер</em> $m \times n$. В случае $I = \{1, 2, \ldots , m\}$ и $J = \{1, 2, \ldots , n\}$ говорят о <em>натуральной индексации</em>, а матрицу записывают в виде таблицы</p>
 <p>$$
 A =
-$$</p>
-<p>$$
-\begin{cases} . \end{cases}
 $$</p>
 <p>Множество таких матриц размера $m \times n$ над M обозначают M $^{m\times n}$ или $M_{m\times n}($ M $)$.</p>
 <p><strong>Определение 23.2.</strong>1) Матрица называется <em>квадратной порядка</em> $n$, если $m = n$ ($I = J$, $|I| = n$). Множество элементов$(a_{ii})_{i\in I}$ образует её <em>главную диагональ</em>.</p>
@@ -1992,61 +1722,6 @@ $$</p>
 <!-- enrich:§24 -->
 <p><em>Своими словами.</em> Инверсия в перестановке \((\alpha_1,\ldots,\alpha_n)\) — пара позиций \(i&lt;j\) с \(\alpha_i&gt;\alpha_j\) («больший стоит левее меньшего»). Знак подстановки \(\sigma\) можно считать и через число транспозиций в разложении, и через число инверсий в ряду \((\sigma(1),\ldots,\sigma(n))\) — это одно и то же \(\pm1\) (коллоквиум: билеты 6–7 про циклы, транспозиции и \(A_n\)).</p>
 <p><strong>Пример.</strong> В \((3,1,4,2)\): инверсии \((3,1)\), \((3,2)\), \((4,2)\) — три штуки, перестановка нечётная.</p>
-<div class="lab" data-lab="adjswap"></div>
-<script>
-(window.VizLabs = window.VizLabs || {}).adjswap = function (box, V) {
-  V.head(box, 'Обмен двух элементов = нечётное число обменов соседей');
-  var holder = V.el('div'); box.appendChild(holder);
-  var msg = V.el('div', 'sa-msg'); box.appendChild(msg);
-  var stats = V.el('div', 'sa-stats'); box.appendChild(stats);
-  var ctrP = V.el('div', 'sa-controls'); box.appendChild(ctrP);
-  var ctr = V.el('div', 'sa-controls'); ctr.style.marginTop = '0.35rem'; box.appendChild(ctr);
-  var P = [
-    { name: '(3, 1, 4, 2): 3↔2', a: [3, 1, 4, 2], c: 0, h: 3 },
-    { name: '(1, 2, 3, 4, 5, 6): 2↔6', a: [1, 2, 3, 4, 5, 6], c: 1, h: 5 }
-  ];
-  var cur = 0, S = [], pb = [];
-  function inv(a) { var s = 0; for (var i = 0; i < a.length; i++) for (var j = i + 1; j < a.length; j++) if (a[i] > a[j]) s++; return s; }
-  function tup(a) { return '(' + a.join(', ') + ')'; }
-  function build() {
-    var p = P[cur], a = p.a.slice(), cv = a[p.c], hv = a[p.h], m = p.h - p.c - 1, n0 = inv(a);
-    S = [{ a: a.slice(), sw: [], k: 0, msg: 'Старт: ' + tup(a) + ', инверсий ' + n0 + '. Меняем ' + cv + ' и ' + hv + ' (между ними m = ' + m + ').' }];
-    var k = 0;
-    function swap(t, why) {
-      var before = inv(a), x = a[t], y = a[t + 1];
-      a[t] = y; a[t + 1] = x; k++;
-      S.push({ a: a.slice(), sw: [t, t + 1], k: k, msg: 'Шаг ' + k + ' (' + why + '): ' + x + '↔' + y + '. Инверсий ' + before + ' → ' + inv(a) + '.' });
-    }
-    for (var t = p.c; t < p.h - 1; t++) swap(t, cv + ' вправо');
-    swap(p.h - 1, 'обмен');
-    for (t = p.h - 1; t > p.c; t--) swap(t - 1, hv + ' влево');
-    S.push({ a: a.slice(), sw: [], k: k, fin: true, msg: 'Итог: ' + tup(a) + '. Соседних обменов ' + k + ' = 2m+1 (нечётно) → чётность сменилась.' });
-    P[cur].cv = cv; P[cur].hv = hv;
-  }
-  function draw(pos) {
-    var o = S[pos], a = o.a, n = a.length, bw = 46, gap = 10, L = 20, T = 30, W = L * 2 + n * bw + (n - 1) * gap;
-    function cx(i) { return L + i * (bw + gap) + bw / 2; }
-    var s = '<svg viewBox="0 0 ' + W + ' 175" xmlns="http://www.w3.org/2000/svg">';
-    for (var i = 0; i < n; i++) for (var j = i + 1; j < n; j++) if (a[i] > a[j]) {
-      var x1 = cx(i), x2 = cx(j), d = T + bw + 10 + 13 * (j - i);
-      s += '<path d="M' + x1 + ',' + (T + bw + 2) + ' Q' + ((x1 + x2) / 2) + ',' + d + ' ' + x2 + ',' + (T + bw + 2) + '" fill="none" stroke="#c45c26" stroke-width="1.4" opacity="0.75"/>';
-    }
-    for (i = 0; i < n; i++) {
-      var x = L + i * (bw + gap), on = o.sw.indexOf(i) >= 0;
-      s += '<rect x="' + x + '" y="' + T + '" width="' + bw + '" height="' + bw + '" rx="6" fill="#fff" stroke="' + (on ? '#c45c26' : '#9a948a') + '" stroke-width="' + (on ? 3 : 1.2) + '"/>';
-      s += V.txt(x + bw / 2, T + bw / 2 + 7, a[i], ' text-anchor="middle" font-size="20" font-weight="600"');
-    }
-    s += '</svg>';
-    holder.innerHTML = s; msg.textContent = o.msg; stats.textContent = 'инверсий: ' + inv(o.a);
-  }
-  P.forEach(function (q, idx) { pb.push(V.btn(ctrP, q.name, function () { cur = idx; mark(); restart(); })); });
-  function mark() { pb.forEach(function (b, idx) { b.classList.toggle('on', idx === cur); }); }
-  var st = V.stepper(ctr, { count: function () { return S.length; }, render: draw, delay: 1100 });
-  function restart() { build(); st.reset(); }
-  mark(); build(); draw(0);
-};
-</script>
-
 <p><strong>Определение 24.1.</strong> <em>Подстановкой</em> множества M называется любая биекция $\sigma :$ M $\to$ M. Множество всех подстановок множества M образует группу относительно операции композиции отображений, обозначаемую $S_{M}$ (или $S_{n}$, если M $= \{1, 2, \ldots , n\}$).</p>
 <p><strong>Определение 24.2.</strong> Подстановка $\tau \in S_{M}$ называется <em>транспозицией</em>, если она меняет местами ровно два элемента, а все остальные оставляет неподвижными</p>
 <p>$$
@@ -2070,12 +1745,12 @@ $$</p>
 <p>$$
 \mathrm{inv}(\alpha') = \mathrm{inv}(\alpha ) \pm 1.
 $$</p>
-<p><em>Доказательство.</em> Пусть в исходной перестановке два соседних элемента $d$ и $e$ меняются местами</p>
+<p><em>Доказательство.</em> Пусть в исходной перестановке два соседних элемента $d$ и меняются местами</p>
 <p>$$
 \alpha = (\ldots , c, d, e, f, \ldots )-\to \alpha'= (\ldots , c, e, d, f, \ldots ).
 $$</p>
 <p>Разобьем все неупорядоченные пары элементов перестановки на три группы.</p>
-<p>В парах, не содержащих ни $d$, ни $e$, взаимное расположение элементов не изменилось, поэтому число инверсий среди них сохранилось: $i'_{1} = i_{1}$. В парах, содержащих ровно один из элементов $d$ или $e$ и некоторый третий элемент $x$, взаимный порядок также не изменился: поскольку элементы $d$ и $e$ стоят рядом, элемент $x$ расположен либо левее обоих, либо правее обоих. Следовательно, взаимное расположение $x$ с $d$ и $x$ с $e$ в перестановке $\alpha'$ точно такое же, как в $\alpha$, откуда $i'_{2} = i_{2}$. Наконец, в паре $\{d, e\}$ взаимный порядок изменился на противоположный: если в $\alpha$ инверсии не было, то в $\alpha'$ она появилась, и наоборот. Таким образом, $i'_{3} -i_{3} = \pm 1$. Суммарное число инверсий равно $\mathrm{inv}(\alpha ) = i_{1} + i_{2} + i_{3}$ и $\mathrm{inv}(\alpha') = i'_{1} + i'_{2} + i'_{3}$. Отсюда</p>
+<p>В парах, не содержащих ни $d$, ни , взаимное расположение элементов не изменилось, поэтому число инверсий среди них сохранилось: $i'_{1} = i_{1}$. В парах, содержащих ровно один из элементов $d$ или и некоторый третий элемент $x$, взаимный порядок также не изменился: поскольку элементы $d$ и стоят рядом, элемент $x$ расположен либо левее обоих, либо правее обоих. Следовательно, взаимное расположение $x$ с $d$ и $x$ с в перестановке $\alpha'$ точно такое же, как в $\alpha$, откуда $i'_{2} = i_{2}$. Наконец, в паре $\{d, e\}$ взаимный порядок изменился на противоположный: если в $\alpha$ инверсии не было, то в $\alpha'$ она появилась, и наоборот. Таким образом, $i'_{3} -i_{3} = \pm 1$. Суммарное число инверсий равно $\mathrm{inv}(\alpha ) = i_{1} + i_{2} + i_{3}$ и $\mathrm{inv}(\alpha') = i'_{1} + i'_{2} + i'_{3}$. Отсюда</p>
 <p>$$
 \mathrm{inv}(\alpha') -\mathrm{inv}(\alpha ) = i'_{3}-i_{3}= \pm 1.
 $$</p>
@@ -2187,9 +1862,6 @@ $$</p>
 <p>$$
 \mathrm{det}
 $$</p>
-<p>$$
-\begin{cases} . \end{cases}
-$$</p>
 <p><em>Доказательство.</em> Запишем определитель с упорядочением по строкам</p>
 <p>$$
 \mathrm{det} A =\sum_{\sigma \in S_{n}}\varepsilon (\sigma )a1,\sigma (1) \ldots ai,\sigma (i) \ldots an,\sigma (n).
@@ -2207,7 +1879,8 @@ $$</p>
 \mathrm{det} A =\sum_{\sigma \in S_{n}}\varepsilon (\sigma )a_{1,\sigma (1)} \ldots (a'_{i,\sigma (i)}+ a''_{i,\sigma (i)}) \ldots a_{n,\sigma (n)}=
 $$</p>
 <p>$$
-\begin{gathered} =\sum_{= \mathrm{det}^{\sigma \in S_{n}} A'}\varepsilon (\sigma )a_{1,\sigma (1)} \ldots a'_{i,\sigma (i)}\ldots a_{n,\sigma (n)}+\sum_{\sigma \in S_{n}}\varepsilon (\sigma )a_{1,\sigma (1)} \ldots a''_{i,\sigma (i)}\ldots a_{n,\sigma (n)}= \\ + \mathrm{det} A''. \end{gathered}
+\mathrm{det} A
+= \mathrm{det} A' + \mathrm{det} A''.
 $$</p>
 <p><strong>Теорема 26.2</strong> (Кососимметричность). <em>Если квадратная матрица</em> $A$ <em>содержит две одинаковые строки (</em> $A_{k} = A_{l}$ <em>при</em> $k \ne l$<em>), то её определитель равен нулю</em></p>
 <p>$$
@@ -2247,9 +1920,6 @@ $$</p>
 <p>$$
 \mathrm{det}
 $$</p>
-<p>$$
-\begin{cases} . \end{cases}
-$$</p>
 <p><em>Доказательство.</em> Рассмотрим вспомогательную матрицу, у которой на $k$-м и $l$-м местах стоит сумма строк $A_{k} + A_{l}$. По теореме 26.2 её определитель равен нулю. Раскладывая его по свойству аддитивности</p>
 <p>$$
 0 = \mathrm{det}
@@ -2279,9 +1949,6 @@ $$</p>
 <p>$$
 \mathrm{det}
 $$</p>
-<p>$$
-\begin{cases} . \end{cases}
-$$</p>
 <p>Во втором определителе $i$-я и $j$-я строки совпадают (обе равны $A_{j}$), поэтому он равен нулю. Следовательно, определитель равен $\mathrm{det} A$.</p>
 <h2 id="27-разложение-определителя-по-строке-столбцу">§27. Разложение определителя по строке (столбцу)</h2>
 <!-- enrich:§27 -->
@@ -2308,9 +1975,9 @@ $$</p>
 <p>$'$ $\sigma$ $\in$ $S$ $n$ $-$ $1$ Поскольку$(-1)^{n+n} = (-1)^{2n} = 1$, получаем $\mathrm{det} A = (-1)^{n+n}a_{nn}M_{nn} = a_{nn}A_{nn}$.</p>
 <p><strong>Случай 2 (произвольные</strong> $k$ <strong>и</strong> $l$). Переставим $k$-ю строку последовательно со следующими за ней строками, пока она не займет последнее $n$-е место. Для этого потребуется ровно $n -k$ транспозиций соседних строк. Затем переставим $l$-й столбец последовательно</p>
 <p>со следующими за ним столбцами на последнее $n$-е место ($n -l$ транспозиций соседних столбцов).</p>
-<p>$e$ В результате получим матрицу $A$, у которой элемент $a_{kl}$ занимает позицию$(n, n)$, а в последней строке все остальные элементы равны нулю. При этом взаимный порядок остальных строк и столбцов не изменился, поэтому подматрица, полученная вычерки- $e$ ванием последней строки и последнего столбца матрицы $A$, совпадает с подматрицей, полученной вычеркиванием $k$-й строки и $l$-го столбца исходной матрицы $A$. Следовательно, $f$ дополнительный минор $M_{nn} = M_{kl}$. Суммарно выполнено$(n -k) + (n -l)$ транспозиций, каждая из которых меняет знак определителя на противоположный. По доказанному случаю 1</p>
+<p>В результате получим матрицу $A$, у которой элемент $a_{kl}$ занимает позицию$(n, n)$, а в последней строке все остальные элементы равны нулю. При этом взаимный порядок остальных строк и столбцов не изменился, поэтому подматрица, полученная вычерки- ванием последней строки и последнего столбца матрицы $A$, совпадает с подматрицей, полученной вычеркиванием $k$-й строки и $l$-го столбца исходной матрицы $A$. Следовательно, $f$ дополнительный минор $M_{nn} = M_{kl}$. Суммарно выполнено$(n -k) + (n -l)$ транспозиций, каждая из которых меняет знак определителя на противоположный. По доказанному случаю 1</p>
 <p>$$
-\begin{gathered} \mathrm{det} A = (-1)^{(n-k)+(n-l)}\mathrm{det}\dfrac{e}{= (-1)^{k+l}a_{kl}M_{kl}}A = (-1)^{2n-(k+l}\dfrac{f}{= a_{kl}A_{kl}.}^{)}a_{kl}M_{nn}= \\ = (-1)^{-(k+l)}a_{kl}M_{kl} \end{gathered}
+\mathrm{det} A = (-1)^{k+l}a_{kl}M_{kl} = a_{kl}A_{kl}.
 $$</p>
 <p><strong>Теорема 27.1</strong> (Разложение по строке и по столбцу). <em>Для любой квадратной матрицы</em> $A = (a_{ij}) \in R^{n\times n}$ <em>справедливы формулы:</em></p>
 <p><em>1) Определитель равен сумме произведений элементов любой строки на их алгебраические дополнения (разложение по</em> $i$<em>-й строке)</em></p>
@@ -2323,7 +1990,9 @@ $$</p>
 $$</p>
 <p><em>Доказательство.</em> Представим $i$-ю строку матрицы $A$ в виде суммы строк, содержащих лишь один ненулевой элемент</p>
 <p>$$
-\begin{gathered} A_{i}= (a_{i1}, a_{i2}, \ldots , a_{in}) =\sum_{j=1}^{n}(0, \ldots , 0,a_{ij}, 0, \ldots , 0). \\ _{j-я}|{z}_{позиция} \end{gathered}
+A_{i}= (a_{i1}, a_{i2}, \ldots , a_{in})
+=\sum_{j=1}^{n}(0, \ldots , 0,a_{ij}, 0, \ldots , 0)
+\quad\text{($a_{ij}$ на $j$-й позиции)}.
 $$</p>
 <p>По свойству аддитивности определителя</p>
 <p>$$
@@ -2440,11 +2109,11 @@ $$</p>
 <p><strong>Способ 2.</strong> В исходной матрице $M$ переставим первые $n$ столбцов на место последних $n$ столбцов. Чтобы перенести $n$ столбцов через $n$ столбцов, требуется ровно $n \cdot n = n^{2}$</p>
 <p>транспозиций соседних столбцов. Каждая транспозиция меняет знак определителя на противоположный. Получаем матрицу</p>
 <p>$$
-\begin{gathered} M=\dfrac{B}{0}\dfrac{E}{-A}^{n}\Bigg) . \\ f \end{gathered}
+M=\begin{pmatrix} B &amp; E_{n} \\ 0 &amp; -A \end{pmatrix}.
 $$</p>
 <p>$^{n^{2}} f^{n} f$ При этом $\mathrm{det} M = (-1)\mathrm{det}M = (-1)\mathrm{det}M$. $f$ Матрица $M$ блочно-треугольная, поэтому по теореме 28.1</p>
 <p>$$
-\begin{gathered} \mathrm{det}M= \mathrm{det} B \cdot \mathrm{det}(-A). \\ f \end{gathered}
+\mathrm{det} M= \mathrm{det} B \cdot \mathrm{det}(-A).
 $$</p>
 <p>Вынося множитель$(-1)$ из каждой из $n$ строк блока $-A$, имеем $\mathrm{det}(-A) = (-1)^{n} \mathrm{det} A$. Следовательно</p>
 <p>$$
@@ -2503,9 +2172,6 @@ $$</p>
 <p>$$
 W_{n}= W(x_{1}, x_{2}, \ldots , x_{n}) =
 $$</p>
-<p>$$
-\begin{cases} . \end{cases}
-$$</p>
 <p>Её определитель называется <em>определителем Вандермонда</em>.</p>
 <p><strong>Теорема 29.2</strong> (Формула определителя Вандермонда). <em>Определитель Вандермонда равен</em> <em>произведению всех возможных разностей</em> $(x_{j} -x_{i})$ <em>при</em> $1 \le i &lt; j \le n$</p>
 <p>$$
@@ -2514,7 +2180,7 @@ $$</p>
 <p><em>Доказательство.</em> Проведем доказательство индукцией по порядку $n$.</p>
 <p><strong>База индукции.</strong> При $n = 1$ матрица состоит из одного элемента$(1)$, её определитель равен $1$, что совпадает со значением пустого произведения. При $n = 2$</p>
 <p>$$
-\begin{gathered} \mathrm{det} W_{2}=\dfrac{1}{x_{1}}\dfrac{1}{x_{2}} x_{2} -x_{1}. \\ = \end{gathered}
+\mathrm{det} W_{2}=\begin{vmatrix} 1 &amp; 1 \\ x_{1} &amp; x_{2} \end{vmatrix}= x_{2} -x_{1}.
 $$</p>
 <p><strong>Индукционный переход (</strong> $n -1 \implies n$). Применим к строкам определителя $\mathrm{det} W_{n}$ серию элементарных преобразований I типа. Будем двигаться снизу вверх: из последней $n$-й строки вычтем$(n -1)$-ю строку, умноженную на $x_{1}$</p>
 <p>$$
@@ -2608,10 +2274,12 @@ $$</p>
 <p>Так как произведение равно единице поля, сомножитель $\mathrm{det} A \ne 0$.</p>
 <p><strong>Достаточность (</strong> $\impliedby$). Пусть $\mathrm{det} A \ne 0$. Так как $K$— поле, существует обратный скаляр $(\mathrm{det} A)^{-1} = \dfrac{1}{\mathrm{det} A} \in K$. Умножим равенство из предложения 30.1 на$(\mathrm{det} A)^{-1}$</p>
 <p>$$
-\begin{gathered} A \cdot \Bigg( \dfrac{1}{\mathrm{det} A}A\Bigg) ^{e}=\dfrac{1}{\mathrm{det} A}(A \cdot A) =\dfrac{1}{\mathrm{det} A}(\mathrm{det} A \cdot E_{n}) = E_{n}, \\ e \end{gathered}
+A \cdot \left( \dfrac{1}{\mathrm{det} A}\widetilde{A}\right)
+=\dfrac{1}{\mathrm{det} A}(A \cdot \widetilde{A})
+=\dfrac{1}{\mathrm{det} A}(\mathrm{det} A \cdot E_{n}) = E_{n},
 $$</p>
 <p>$$
-\Bigg( \dfrac{1}{\mathrm{det} A}A\Bigg) ^{e}\cdot A =\dfrac{1}{\mathrm{det} A}(A e \cdot A) =\dfrac{1}{\mathrm{det} A}(\mathrm{det} A \cdot E_{n}) = E_{n}.
+\Bigg( \dfrac{1}{\mathrm{det} A}A\Bigg)\cdot A =\dfrac{1}{\mathrm{det} A}(A e \cdot A) =\dfrac{1}{\mathrm{det} A}(\mathrm{det} A \cdot E_{n}) = E_{n}.
 $$</p>
 <p>Следовательно, матрица $A^{-1} = \dfrac{1}{\mathrm{det} A}\widetilde{A}$ удовлетворяет определению обратной матрицы.</p>
 <p><em>Замечание</em> 30.1 (Односторонняя обратимость в $M_{n}(K)$). Для квадратных матриц над полем из равенства $AB = E_{n}$ (или $BA = E_{n}$) уже следует, что $B = A^{-1}$. Действительно</p>
@@ -2637,14 +2305,8 @@ $$</p>
 <p>Введем обозначения:</p>
 <p>• $A = (a_{ij}) \in M_{n}(K)$— основная матрица системы;</p>
 <p>• $X =$</p>
-<p>$$
-\begin{cases}  \end{cases}
-$$</p>
 <p>$\in K^{n\times 1}$— столбец неизвестных;</p>
 <p>• $B =$</p>
-<p>$$
-\begin{cases}  \end{cases}
-$$</p>
 <p>$\in K^{n\times 1}$— столбец свободных членов.</p>
 <p>В матричной форме система уравнений принимает компактный вид</p>
 <p>$$
@@ -2669,9 +2331,6 @@ $$</p>
 <p>Используем явную формулу для обратной матрицы $A^{-1} = \dfrac{1}{∆}\widetilde{A}$, где $\widetilde{A} = (A_{ji})_{i,j=1}^{n}$ — присоединённая матрица</p>
 <p>$$
 X=\dfrac{1}{∆}
-$$</p>
-<p>$$
-\begin{cases} . \end{cases}
 $$</p>
 <p>По правилу умножения матриц $j$-я координата столбца неизвестных $X$ равна</p>
 <p>$$
@@ -2766,19 +2425,6 @@ $$</p>
 <h2 id="33-линейная-зависимость-и-независимость-векторов-свойства">§33. Линейная зависимость и независимость векторов. Свойства</h2>
 <!-- enrich:§33 -->
 <p><em>Своими словами.</em> Векторы линейно зависимы, если один из них — комбинация остальных (есть нетривиальная линейная комбинация \(=0\)). Независимы — «ни один лишний»: единственная комбинация, дающая ноль, — все коэффициенты нули.</p>
-<figure class="fig">
-<svg viewBox="0 0 420 200" width="420" height="200" role="img" aria-label="Зависимость и независимость на плоскости">
-  <line x1="30" y1="100" x2="200" y2="100" stroke="#c9c3b8"/><line x1="110" y1="180" x2="110" y2="20" stroke="#c9c3b8"/>
-  <line x1="110" y1="100" x2="180" y2="50" stroke="#1f5c4d" stroke-width="2.5"/>
-  <line x1="110" y1="100" x2="170" y2="140" stroke="#2b6cb0" stroke-width="2.5"/>
-  <text x="100" y="18" text-anchor="middle" font-size="13" fill="#1f5c4d">независимы</text>
-  <line x1="250" y1="100" x2="400" y2="100" stroke="#c9c3b8"/><line x1="320" y1="180" x2="320" y2="20" stroke="#c9c3b8"/>
-  <line x1="320" y1="100" x2="380" y2="55" stroke="#1f5c4d" stroke-width="2.5"/>
-  <line x1="320" y1="100" x2="365" y2="70" stroke="#c45c26" stroke-width="2.5" stroke-dasharray="5 3"/>
-  <text x="325" y="18" text-anchor="middle" font-size="13" fill="#c45c26">зависимы (коллинеарны)</text>
-</svg>
-</figure>
-
 <p>Пусть $V$— векторное пространство над полем $K$.</p>
 <p><strong>Определение 33.1.</strong> Пусть $v_{1}, v_{2}, \ldots , v_{n}\in V$— конечное семейство векторов, и $\alpha_{1}, \alpha_{2}, \ldots , \alpha_{n} \in K$— скаляры. Вектор</p>
 <p>$$
@@ -2788,7 +2434,8 @@ $$</p>
 <p>Линейная комбинация называется <em>тривиальной</em>, если все её коэффициенты равны нулю: $\alpha_{1} = \alpha_{2} = \cdot \cdot \cdot = \alpha_{n} = 0$. Тривиальная линейная комбинация всегда равна нулевому вектору $0$. Если же хотя бы один коэффициент отличен от нуля ($\exists i: \alpha_{i} \ne 0$), то линейная комбинация называется <em>нетривиальной</em>.</p>
 <p><strong>Определение 33.2.</strong> Множество всех возможных линейных комбинаций векторов $v_{1}, \ldots , v_{n}$ называется их <em>линейной оболочкой</em> и обозначается $\mathrm{Lin}(v_{1}, \ldots , v_{n})$ или $⟨v_{1}, \ldots , v_{n}⟩$</p>
 <p>$$
-\begin{gathered} \mathrm{Lin}(v_{1}, \ldots , v_{n}) =\Bigg\{ \sum_{i=1}^{n}\alpha_{i}v_{ii}\in K\Bigg\} . \\ \alpha \end{gathered}
+\mathrm{Lin}(v_{1}, \ldots , v_{n})
+=\left\{ \sum_{i=1}^{n}\alpha_{i}v_{i}\ \middle|\ \alpha_{i}\in K\right\}.
 $$</p>
 <p><strong>Определение 33.3.</strong> Система векторов $v_{1}, v_{2}, \ldots , v_{n} \in V$ называется <em>линейно зависимой</em>, если существует нетривиальная линейная комбинация этих векторов, равная нулевому вектору</p>
 <p>$$
@@ -2826,9 +2473,7 @@ $$</p>
 $$</p>
 <p>где среди коэффициентов есть ненулевые. Следовательно, вся система линейно зависима.</p>
 <p><strong>5)</strong> Утверждение является логическим отрицанием свойства 4: если бы некоторая подсистема была линейно зависимой, то по свойству 4 и вся система была бы линейно зависимой, что противоречит условию.</p>
-<p>$$
-\begin{gathered} \text{ Достаточность } \text{ ( } \impliedby \text{ ). } \text{ Пусть } v\in \mathrm{Lin}(v_{1}, \ldots , v_{n}) \text{ , } \text{ то } \text{ есть } v=\sum^{n} \\ \text{ 6) } \\ \text{ Докажем } \\ \text{ эквивалентность. } \end{gathered}
-$$</p>
+<p><strong>Достаточность</strong> ($\impliedby$). Пусть $v\in \mathrm{Lin}(v_{1}, \ldots , v_{n})$, то есть $v=\sum_{i=1}^{n}\alpha_{i}v_{i}$.</p>
 <p>$_{i=1} \alpha_{i}v_{i}$. Перенося $v$ в правую часть, получаем</p>
 <p>$$
 \sum_{i=1}^{n}\alpha_{i}v_{i} + (-1) \cdot v= 0.
@@ -2896,7 +2541,7 @@ $$</p>
 $$</p>
 <p><em>Доказательство.</em> Включение $\mathrm{Lin}(v_{1}, \ldots , vb_{j}, \ldots , v_{n}) \subseteq \mathrm{Lin}(v_{1}, \ldots , v_{n})$ очевидно. Обратно, пусть $x \in \mathrm{Lin}(v_{1}, \ldots , v_{n})$, то есть $x = \sum^{n}$</p>
 <p>$$
-\begin{gathered} \sum_{i=1}\beta_{i}v_{i}= \beta_{j}v_{j} + \sum_{i\ne j}\beta_{i}v_{i} \text{ . } \text{ По } \text{ условию } \\ v_{j} \\ = \end{gathered}
+v_{j}=\sum_{i=1}^{n}\beta_{i}v_{i}= \beta_{j}v_{j} + \sum_{i\ne j}\beta_{i}v_{i}.
 $$</p>
 <p>$_{i\ne j} \alpha_{i}v_{i}$. Подставляя это выражение для $v_{j}$, получаем</p>
 <p>$$
@@ -3164,17 +2809,6 @@ $$</p>
 <h2 id="40-размерности-суммы-и-пересечения-подпространств-формула-гр">§40. Размерности суммы и пересечения подпространств (Формула Грассмана)</h2>
 <!-- enrich:§40 -->
 <p><em>Своими словами.</em> Формула Грассмана: \(\dim(U+W)=\dim U+\dim W-\dim(U\cap W)\). «Сумма размерностей минус пересечение» — как в принципе включения-исключения для мощностей.</p>
-<figure class="fig">
-<svg viewBox="0 0 420 180" width="420" height="180" role="img" aria-label="Схема суммы и пересечения подпространств">
-  <ellipse cx="160" cy="90" rx="100" ry="60" fill="#e7f2ee" stroke="#1f5c4d" stroke-width="2"/>
-  <ellipse cx="260" cy="90" rx="100" ry="60" fill="#e3edf8" stroke="#2b6cb0" stroke-width="2" fill-opacity="0.7"/>
-  <text x="115" y="90" text-anchor="middle" font-size="16" fill="#1f5c4d" font-weight="600">U</text>
-  <text x="305" y="90" text-anchor="middle" font-size="16" fill="#2b6cb0" font-weight="600">W</text>
-  <text x="210" y="95" text-anchor="middle" font-size="14" fill="#c45c26" font-weight="600">U∩W</text>
-  <text x="210" y="165" text-anchor="middle" font-size="13" fill="#6b665c">U+W — «объединение» направлений</text>
-</svg>
-</figure>
-
 <p><strong>Пример.</strong> В \(\mathbb{R}^3\): плоскость \(U\) (\(\dim=2\)) и плоскость \(W\) (\(\dim=2\)) с пересечением по прямой (\(\dim=1\)) дают \(\dim(U+W)=2+2-1=3\) — всё пространство.</p>
 <p>Пусть $V$— векторное пространство над полем $K$.</p>
 <p><strong>Определение 40.1</strong> (Сумма и пересечение подпространств). Пусть $W_{1}, \ldots , W_{k} \subseteq V$— подпространства.</p>
@@ -3199,9 +2833,7 @@ $$</p>
 \alpha u + \beta v=\sum_{i=1}^{k}(\alpha u_{i} + \beta v_{i}).
 $$</p>
 <p>Так как каждое $W_{i}$— подпространство, $\alpha u_{i} + \beta v_{i} \in W_{i}$, откуда $\alpha u + \beta v \in W_{1} + \cdot \cdot \cdot + W_{k}$.</p>
-<p>$$
-\begin{gathered} u, v\dfrac{\text{ Пересечение } \text{ подпространств. }}{\alpha u + \beta v\in^{k}_{i=1}W_{i} \text{ . }}\in \bigcap^{k}_{i=1}\bigcap W_{i} \text{ , } \text{ то } \text{ для } \text{ всех } i\in \{1, \ldots , k\} \text{ выполнено } u, v\in W_{i}\implies \alpha u + \beta v\bigcap \in W_{i} \text{ , } \text{ откуда } \\ \text{ Вектор } \\ 0 \in \\ W_{i} \\ \text{ для } \\ \text{ всех } \\ i \text{ , } \\ \text{ поэтому } \\ 0 \in \\ ^{k}i=1 \\ W_{i} \text{ . } \\ \text{ Если } \end{gathered}
-$$</p>
+<p>Если $u, v\in \bigcap_{i=1}^{k}W_{i}$, то для всех $i\in \{1, \ldots , k\}$ выполнено $u, v\in W_{i}$, откуда $\alpha u + \beta v\in W_{i}$ и значит $\alpha u + \beta v\in \bigcap_{i=1}^{k}W_{i}$.</p>
 <p>Равенство $W_{1}+\cdot \cdot \cdot +W_{k} = \mathrm{Lin}(W_{1}\cup \cdot \cdot \cdot \cup W_{k})$ непосредственно следует из того, что любая линейная комбинация элементов $\bigcup^{k}_{i=1} W_{i}$ группируется в сумму элементов подпространств $W_{i}$, и наоборот.</p>
 <p><strong>Теорема 40.1</strong> (Формула Грассмана). <em>Пусть</em> $P$ <em>и</em> $Q$<em>— конечномерные подпространства</em> <em>векторного пространства</em> $V$ <em>. Тогда подпространство</em> $P +Q$ <em>также конечномерно, и имеет</em> <em>место соотношение</em></p>
 <p>$$
@@ -3305,7 +2937,7 @@ $$</p>
 <p><em>Своими словами.</em> Прямая сумма \(U\oplus W\): каждый вектор из \(U+W\) единственным образом пишется как \(u+w\). Эквивалентно: \(U+W\) и \(U\cap W=\{0\}\).</p>
 <p><strong>Пример.</strong> В \(\mathbb{R}^2\): \(\mathrm{span}\{(1,0)\}\oplus\mathrm{span}\{(0,1)\}=\mathbb{R}^2\). Непример: две совпадающие прямые — сумма не прямая (пересечение ненулевое).</p>
 <p>Пусть $V$— векторное пространство над полем $K$.</p>
-<p><strong>Определение 41.1</strong> (Прямая сумма подпространств). Векторное пространство $V$ называется <em>прямой суммой</em> своих подпространств $W_{1}, \ldots , W_{k}$ (обозначается $V = W_{1} ⊕\cdot \cdot \cdot ⊕W_{k}$ $L_{k}$ или $V =_{i=1} W_{i}$), если выполнены два условия:</p>
+<p><strong>Определение 41.1</strong> (Прямая сумма подпространств). Векторное пространство $V$ называется <em>прямой суммой</em> своих подпространств $W_{1}, \ldots , W_{k}$ (обозначается $V = W_{1} \oplus\cdot \cdot \cdot \oplus W_{k}$ или $V =\bigoplus_{i=1}^{k} W_{i}$), если выполнены два условия:</p>
 <p>1) $V$ является суммой подпространств: $V = W_{1} + \cdot \cdot \cdot + W_{k}$;</p>
 <p>2) каждый вектор $v \in V$ раскладывается в сумму элементов подпространств $W_{i}$ <em>единственным образом</em></p>
 <p>$$
@@ -3330,9 +2962,9 @@ $$</p>
 $$</p>
 <p>Следовательно, разложение любого вектора $v \in V$ единственно.</p>
 <p><strong>Теорема 41.1</strong> (Критерий прямой суммы двух подпространств). <em>Пусть</em> $W_{1}, W_{2} \subseteq V$— <em>подпространства, и</em> $V = W_{1} + W_{2}$<em>. Следующие условия эквивалентны:</em></p>
-<p><em>1)</em> $V = W_{1} ⊕W_{2}$;</p>
+<p><em>1)</em> $V = W_{1} \\oplus W_{2}$;</p>
 <p><em>2)</em> $W_{1} \cap W_{2} = \{0\}$.</p>
-<p><em>Доказательство.</em> <strong>Необходимость (</strong> $1 \implies 2$). Пусть $V = W_{1}⊕W_{2}$. Возьмем произвольный вектор $w \in W_{1} \cap W_{2}$. Его можно записать двумя способами в виде суммы элементов $W_{1}$ и $W_{2}$</p>
+<p><em>Доказательство.</em> <strong>Необходимость (</strong> $1 \implies 2$). Пусть $V = W_{1}\\oplus W_{2}$. Возьмем произвольный вектор $w \in W_{1} \cap W_{2}$. Его можно записать двумя способами в виде суммы элементов $W_{1}$ и $W_{2}$</p>
 <p>$$
 w = w + 0 = 0 + w,\qquad w\in W_{1},\ 0\in W_{2}\quad\text{и}\quad 0\in W_{1},\ w\in W_{2}.
 $$</p>
@@ -3345,9 +2977,9 @@ $$</p>
 <p>$$
 w_{1}\in W_{1} \cap W_{2}= \{0\}\implies w_{1}= 0\implies w_{2}= 0.
 $$</p>
-<p>Значит, разложение единственно, то есть $V = W_{1} ⊕W_{2}$.</p>
+<p>Значит, разложение единственно, то есть $V = W_{1} \\oplus W_{2}$.</p>
 <p><strong>Теорема 41.2</strong> (Эквивалентные определения прямой суммы нескольких подпространств). <em>Пусть</em> $W_{1}, \ldots , W_{k} \subseteq V$<em>— подпространства, и</em> $V = W_{1}+\cdot \cdot \cdot +W_{k}$<em>. Следующие утверждения</em> <em>эквивалентны:</em></p>
-<p><em>1)</em> $V = W_{1} ⊕\cdot \cdot \cdot ⊕W_{k}$;</p>
+<p><em>1)</em> $V = W_{1} \\oplus \cdot \cdot \cdot \\oplus W_{k}$;</p>
 <p><em>2) Для каждого</em> $i \in \{1, \ldots , k\}$ <em>подпространство</em> $W_{i}$ <em>имеет тривиальное пересечение с</em> <em>суммой остальных подпространств</em></p>
 <p>$$
 \forall i \in \{1, \ldots , k\}:W_{i} \cap \sum_{j\ne i}W_{j}\Bigg) = \{0\};
@@ -3356,7 +2988,7 @@ $$</p>
 <p>$$
 \forall i \in \{2, \ldots , k\}:W_{i} \cap \sum_{j=1}^{i-1}W_{j}\Bigg) = \{0\}.
 $$</p>
-<p>$L_{k}$ <em>Доказательство.</em> <strong>Доказательство</strong> $1 \implies 2$. Пусть $V =_{j=1} W_{j}$, и пусть для некоторого $i$</p>
+<p><em>Доказательство.</em> <strong>Доказательство</strong> $1 \implies 2$. Пусть $V =\bigoplus_{j=1}^{k} W_{j}$, и пусть для некоторого $i$</p>
 <p>$$
 w\in W_{i} \cap \sum_{j\ne i}W_{j}\Bigg) .
 $$</p>
@@ -3378,14 +3010,14 @@ $$</p>
 <p>Тогда $\sum^{k_{-1}}_{j=1} w_{j} = 0$. Повторяя рассуждение для $i = k -1, \ldots , 2$, последовательно получаем $w_{k-1} = 0, \ldots , w_{2} = 0$, откуда и $w_{1} = 0$. По предложению 41.1 сумма является прямой.</p>
 <p><strong>Следствие 41.1</strong> (Критерий через размерности). <em>Пусть</em> $V$<em>— конечномерное пространство,</em> $W_{1}, W_{2} \subseteq V$ <em>, и</em> $V = W_{1} + W_{2}$<em>. Тогда</em></p>
 <p>$$
-V= W_{1} ⊕W_{2}\iff \mathrm{dim} V= \mathrm{dim} W_{1} + \mathrm{dim} W_{2}.
+V= W_{1} \\oplus W_{2}\iff \mathrm{dim} V= \mathrm{dim} W_{1} + \mathrm{dim} W_{2}.
 $$</p>
 <p><em>Доказательство.</em> По формуле Грассмана (теорема 40.1)</p>
 <p>$$
 \mathrm{dim} V= \mathrm{dim}(W_{1} + W_{2}) = \mathrm{dim} W_{1} + \mathrm{dim} W_{2} -\mathrm{dim}(W_{1} \cap W_{2}).
 $$</p>
 <p>Следовательно</p>
-<p>$\mathrm{dim} V = \mathrm{dim} W_{1} +\mathrm{dim} W_{2} \iff \mathrm{dim}(W_{1} \cap W_{2}) = 0 \iff W_{1} \cap W_{2} = \{0\} \iff V = W_{1} ⊕W_{2}.$</p>
+<p>$\mathrm{dim} V = \mathrm{dim} W_{1} +\mathrm{dim} W_{2} \iff \mathrm{dim}(W_{1} \cap W_{2}) = 0 \iff W_{1} \cap W_{2} = \{0\} \iff V = W_{1} \\oplus W_{2}.$</p>
 <p><em>Замечание</em> 41.1 (Существенность условия для $k \ge 3$). Для $k \ge 3$ условия попарного тривиального пересечения $W_{i} \cap W_{j} = \{0\}$ ($\forall i \ne j$) <strong>недостаточно</strong> для того, чтобы сумма была прямой.</p>
 <p><strong>Контрпример.</strong> На плоскости $V = \mathbb{R}^{2}$ рассмотрим три попарно непараллельные прямые $W_{1} = \mathrm{Lin}((1, 0))$, $W_{2} = \mathrm{Lin}((0, 1))$, $W_{3} = \mathrm{Lin}((1, 1))$. Для любой пары $i \ne j$ имеем $W_{i} \cap W_{j} =$ $\{0\}$, однако сумма $W_{1} + W_{2} + W_{3} = \mathbb{R}^{2}$ не является прямой, так как вектор$(1, 1) \in$ $W_{3} \cap (W_{1} + W_{2}) \ne \{0\}$, и нулевой вектор имеет нетривиальное разложение</p>
 <p>$$
@@ -3400,10 +3032,10 @@ $$</p>
 <p><em>Тогда следующие утверждения эквивалентны:</em></p>
 <p><em>1) Пространство</em> $V$ <em>раскладывается в прямую сумму подпространств</em></p>
 <p>$$
-V= W1 ⊕\cdot \cdot \cdot ⊕Wk;
+V= W_{1} \oplus\cdot \cdot \cdot \oplus W_{k};
 $$</p>
 <p><em>2) Система</em> $B$ <em>является базисом векторного пространства</em> $V$ .</p>
-<p>$L_{k}$ <em>Доказательство.</em> <strong>Необходимость (</strong> $1 \implies 2$). Пусть $V =_{i=1} W_{i}$. <strong>Полнота системы</strong> $B$. Так как $V = W_{1} + \cdot \cdot \cdot + W_{k}$, любой вектор $v \in V$ представим в виде</p>
+<p><em>Доказательство.</em> <strong>Необходимость (</strong> $1 \implies 2$). Пусть $V =\bigoplus_{i=1}^{k} W_{i}$. <strong>Полнота системы</strong> $B$. Так как $V = W_{1} + \cdot \cdot \cdot + W_{k}$, любой вектор $v \in V$ представим в виде</p>
 <p>$$
 v=\sum_{i=1}^{k}w_{i},w_{i}\in W_{i}.
 $$</p>
@@ -3422,9 +3054,9 @@ $$</p>
 $$</p>
 <p>Сгруппируем слагаемые, относящиеся к каждому подпространству $W_{i}$</p>
 <p>$$
-\sum_{i=1}^{k}w_{i}= 0, \text{ где } w_{i}:=\sum_{j=1}^{^{n_{i}}}\alpha_{ij}e_{ij}\in W_{i}.
+\sum_{i=1}^{k}w_{i}= 0, \text{ где } w_{i}:=\sum_{j=1}^{n_{i}}\alpha_{ij}e_{ij}\in W_{i}.
 $$</p>
-<p>$L_{k}$ Поскольку сумма $V =_{i=1} W_{i}$ прямая, по критерию единственности разложения нуля (предложение 41.1) все компоненты $w_{i}$ обязаны быть нулевыми</p>
+<p>Поскольку сумма $V =\bigoplus_{i=1}^{k} W_{i}$ прямая, по критерию единственности разложения нуля (предложение 41.1) все компоненты $w_{i}$ обязаны быть нулевыми</p>
 <p>$$
 \forall i \in \{1, \ldots , k\}:w_{i}=\sum_{j=1}^{n_{i}}\alpha_{ij}e_{ij}= 0.
 $$</p>
@@ -3435,10 +3067,10 @@ $$</p>
 <p>Следовательно, система $B$ линейно независима. Будучи порождающей и линейно независимой, $B$ является базисом пространства $V$ .</p>
 <p><strong>Достаточность (</strong> $2 \implies 1$). Пусть $B$— базис пространства $V$ . Любой вектор $v \in V$ однозначно раскладывается по базису $B$</p>
 <p>$$
-v=\sum_{i=1}^{k}\sum_{j=1}^{^{n_{i}}}\alpha_{ij}e_{ij}=\sum_{i=1}^{k}\sum_{j=1}^{^{n_{i}}}\alpha_{ij}e_{ij}\Bigg)
+v=\sum_{i=1}^{k}\sum_{j=1}^{n_{i}}\alpha_{ij}e_{ij}=\sum_{i=1}^{k}\sum_{j=1}^{n_{i}}\alpha_{ij}e_{ij}\Bigg)
 $$</p>
 <p>$$
-\begin{gathered} |{z} \\ \in W_{i} \end{gathered}
+w_{i}\in W_{i}.
 $$</p>
 <p>$$
 \in W_{1} + \cdot \cdot \cdot + W_{k}.
@@ -3450,7 +3082,7 @@ v=\sum_{i=1}^{k}w_{i}=\sum_{i=1}^{k}w_{i}',w_{i}, w_{i}'\in W_{i}.
 $$</p>
 <p>Разложим каждый $w_{i}$ и $w_{i}'$ по базису $B_{i}$</p>
 <p>$$
-w_{i}=\sum_{j=1}^{^{n_{i}}}\alpha_{ij}e_{ij},w_{i}'=\sum_{j=1}^{^{n_{i}}}\beta_{ij}e_{ij}.
+w_{i}=\sum_{j=1}^{n_{i}}\alpha_{ij}e_{ij},w_{i}'=\sum_{j=1}^{n_{i}}\beta_{ij}e_{ij}.
 $$</p>
 <p>Тогда</p>
 <p>$$
@@ -3460,8 +3092,8 @@ $$</p>
 <p>$$
 \forall i, j :\alpha_{ij}= \beta_{ij}\implies w_{i}= w_{i}'\ \forall i \in \{1, \ldots , k\}.
 $$</p>
-<p>Следовательно, разложение единственно, и $V = W_{1} ⊕\cdot \cdot \cdot ⊕W_{k}$.</p>
-<p><strong>Следствие 42.1</strong> (Размерность прямой суммы). <em>Пусть конечномерное векторное пространство</em> $V$ <em>раскладывается в прямую сумму подпространств:</em> $V = W_{1} ⊕\cdot \cdot \cdot ⊕W_{k}$. <em>Тогда</em></p>
+<p>Следовательно, разложение единственно, и $V = W_{1} \\oplus \cdot \cdot \cdot \\oplus W_{k}$.</p>
+<p><strong>Следствие 42.1</strong> (Размерность прямой суммы). <em>Пусть конечномерное векторное пространство</em> $V$ <em>раскладывается в прямую сумму подпространств:</em> $V = W_{1} \\oplus \cdot \cdot \cdot \\oplus W_{k}$. <em>Тогда</em></p>
 <p>$$
 \mathrm{dim} V=\sum_{i=1}^{k}\mathrm{dim} W_{i}.
 $$</p>
@@ -3512,9 +3144,6 @@ $$</p>
 <p>$$
 M_{E\to F}:=\bigg( [f_{1}]_{E}[f_{2}]_{E}\ldots [f_{n}]_{E}\bigg) =
 $$</p>
-<p>$$
-\begin{cases} . \end{cases}
-$$</p>
 <p><strong>Теорема 43.1</strong> (Матричная связь базисов). <em>Пусть</em> $E = (e_{1}, \ldots , e_{n})$ <em>и</em> $F = (f_{1}, \ldots , f_{n})$— <em>базисы пространства</em> $V$ <em>. Тогда</em></p>
 <p>$$
 F= E\cdot M_{E\to F}.
@@ -3536,14 +3165,14 @@ $$</p>
 f_{1}= 1 = 1 \cdot 1 + 0 \cdot x + 0 \cdot x^{2},
 $$</p>
 <p>$$
-\begin{gathered} f_{2}= x -1 = -1 \cdot 1 + 1 \cdot x + 0 \cdot x^{2}, \\ f_{3} \\ = (x - \\ 1)^{2} \\ = 1 \cdot 1 - \\ 2 \cdot x + 1 \cdot x^{2}, \end{gathered}
+\begin{aligned}
+f_{2}&amp;= x -1 = -1 \cdot 1 + 1 \cdot x + 0 \cdot x^{2}, \\
+f_{3}&amp;= (x - 1)^{2} = 1 \cdot 1 - 2 \cdot x + 1 \cdot x^{2}.
+\end{aligned}
 $$</p>
 <p>матрица перехода от $E$ к $F$ имеет вид</p>
 <p>$$
 M_{E\to F}=
-$$</p>
-<p>$$
-\begin{cases} . \end{cases}
 $$</p>
 <h2 id="44-обратимая-матрица-как-матрица-перехода-между-базисами">§44. Обратимая матрица как матрица перехода между базисами</h2>
 <p>Пусть $V$—$n$-мерное векторное пространство над полем $K$.</p>
@@ -3627,51 +3256,14 @@ $$</p>
 <h2 id="45-изменение-координат-при-замене-базиса">§45. Изменение координат при замене базиса</h2>
 <!-- enrich:§45 -->
 <p><em>Своими словами.</em> Если \(P\) — матрица перехода от базиса \(E\) к базису \(F\) (столбцы — координаты новых базисных векторов в старом базисе), то координатные столбцы связаны так: \([x]_E=P[x]_F\) (или в обратную сторону через \(P^{-1}\) — смотри точную договорённость в билете; важно не перепутать порядок).</p>
-<div class="lab" data-lab="basischg"></div>
-<script>
-(window.VizLabs = window.VizLabs || {}).basischg = function (box, V) {
-  V.head(box, 'Смена базиса на плоскости: одни и те же стрелки — разные координаты');
-  var holder = V.el('div'); box.appendChild(holder);
-  var msg = V.el('div', 'sa-msg'); box.appendChild(msg);
-  var ctr = V.el('div', 'sa-controls'); box.appendChild(ctr);
-  var steps = [
-    {tip: 'Стандартный базис e₁=(1,0), e₂=(0,1). Вектор v=(3,2) имеет координаты (3,2).'},
-    {tip: 'Новый базис f₁=(1,1), f₂=(−1,1). Те же оси «повернём».'},
-    {tip: 'v = 2.5·f₁ + (−0.5)·f₂: в новом базисе координаты (2.5, −0.5). Матрица перехода связывает столбцы координат.'}
-  ];
-  function draw(p) {
-    var W=360,H=280,cx=160,cy=160,sc=35;
-    function P(x,y){return [cx+x*sc, cy-y*sc];}
-    var s='<svg viewBox="0 0 '+W+' '+H+'" xmlns="http://www.w3.org/2000/svg">';
-    s+='<line x1="20" y1="'+cy+'" x2="300" y2="'+cy+'" stroke="#c9c3b8"/><line x1="'+cx+'" y1="40" x2="'+cx+'" y2="250" stroke="#c9c3b8"/>';
-    var v=P(3,2);
-    s+='<line x1="'+cx+'" y1="'+cy+'" x2="'+v[0]+'" y2="'+v[1]+'" stroke="#c45c26" stroke-width="3"/>';
-    s+=V.txt(v[0]+6,v[1],'v',' fill="#c45c26" font-size="14"');
-    if (p===0) {
-      var e1=P(1,0), e2=P(0,1);
-      s+='<line x1="'+cx+'" y1="'+cy+'" x2="'+e1[0]+'" y2="'+e1[1]+'" stroke="#1f5c4d" stroke-width="2"/>';
-      s+='<line x1="'+cx+'" y1="'+cy+'" x2="'+e2[0]+'" y2="'+e2[1]+'" stroke="#2b6cb0" stroke-width="2"/>';
-      s+=V.txt(e1[0]+4,e1[1]+14,'e₁',' fill="#1f5c4d"');
-      s+=V.txt(e2[0]+8,e2[1],'e₂',' fill="#2b6cb0"');
-    } else {
-      var f1=P(1,1), f2=P(-1,1);
-      s+='<line x1="'+cx+'" y1="'+cy+'" x2="'+f1[0]+'" y2="'+f1[1]+'" stroke="#1f5c4d" stroke-width="2"/>';
-      s+='<line x1="'+cx+'" y1="'+cy+'" x2="'+f2[0]+'" y2="'+f2[1]+'" stroke="#2b6cb0" stroke-width="2"/>';
-      s+=V.txt(f1[0]+4,f1[1]-4,'f₁',' fill="#1f5c4d"');
-      s+=V.txt(f2[0]-20,f2[1]-4,'f₂',' fill="#2b6cb0"');
-    }
-    s+='</svg>';
-    holder.innerHTML=s; msg.textContent=steps[p].tip;
-  }
-  V.stepper(ctr,{count:function(){return steps.length;},render:draw,delay:1600}).reset();
-};
-</script>
-
 <p>Пусть $V$— конечномерное векторное пространство над полем $K$, $\mathrm{dim} V = n$.</p>
 <p>Пусть $E = (e_{1}, \ldots , e_{n})$ — старый базис пространства $V$ , а $F = (f_{1}, \ldots , f_{n})$ — новый базис пространства $V$ , и пусть $C = M_{E\to F} \in \mathrm{GL}_{n}(K)$— матрица перехода от базиса $E$ к базису $F$.</p>
 <p><strong>Теорема 45.1</strong> (Формулы изменения координат). <em>Для любого вектора</em> $v \in V$ <em>связь между</em> <em>его старым координатным столбцом</em> $[v]_{E}$ <em>и новым координатным столбцом</em> $[v]_{F}$ <em>задается</em> <em>соотношениями</em></p>
 <p>$$
-\begin{gathered} [v]_{F}= (M_{E\to F})^{-1}[v]_{E}= M_{F\to E}[v]_{E}= C^{-1}[v]_{E}. \text{ (45.2) } \\ [v]_{E} \\ = M_{E\to F} \\ [v]_{F} \\ = C[v]_{F} \\ , \\ \text{ (45.1) } \end{gathered}
+\begin{aligned}
+[v]_{E} &amp;= M_{E\to F}[v]_{F} = C[v]_{F}, \\
+[v]_{F} &amp;= (M_{E\to F})^{-1}[v]_{E}= M_{F\to E}[v]_{E}= C^{-1}[v]_{E}.
+\end{aligned}
 $$</p>
 <p><em>Доказательство.</em> По определению координатных столбцов вектора $v$ в базисах $E$ и $F$</p>
 <p>$$
@@ -3720,7 +3312,14 @@ C^{-1} = M_{F\to E} = \begin{pmatrix} \cos\varphi &amp; \sin\varphi \\ -\sin\var
 $$</p>
 <p>Формулы преобразования координат</p>
 <p>$$
-\begin{gathered} x_{1}\Bigg) \mathrm{cos} \varphi -\mathrm{sin} \varphi \Bigg) x'_{1}\Bigg) _{,}x'_{1}\Bigg) \mathrm{cos} \varphi \mathrm{sin} \varphi \Bigg) x_{1}\Bigg) . \\ x_{2} \\ = \\ \mathrm{sin} \varphi \\ \mathrm{cos} \varphi \\ x'_{2} \\ x'_{2} \\ = \\ - \\ \mathrm{sin} \varphi \\ \mathrm{cos} \varphi \\ x_{2} \end{gathered}
+\begin{pmatrix} x_{1} \\ x_{2} \end{pmatrix}
+=
+\begin{pmatrix} \cos\varphi &amp; -\sin\varphi \\ \sin\varphi &amp; \cos\varphi \end{pmatrix}
+\begin{pmatrix} x'_{1} \\ x'_{2} \end{pmatrix},\qquad
+\begin{pmatrix} x'_{1} \\ x'_{2} \end{pmatrix}
+=
+\begin{pmatrix} \cos\varphi &amp; \sin\varphi \\ -\sin\varphi &amp; \cos\varphi \end{pmatrix}
+\begin{pmatrix} x_{1} \\ x_{2} \end{pmatrix}.
 $$</p>
     </div>
   </div>
