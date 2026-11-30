@@ -12,6 +12,14 @@
   --code: #efece4;
   --fig-bg: #faf9f6;
   --nb-chrome-h: 3.1rem;
+  --nb-col: 42rem;
+}
+
+@media (min-width: 900px) {
+  :root { --nb-col: 52rem; }
+}
+@media (min-width: 1200px) {
+  :root { --nb-col: 60rem; }
 }
 
 html[data-theme="dark"] {
@@ -57,7 +65,7 @@ body {
 
 header {
   position: static !important;
-  max-width: 42rem;
+  max-width: var(--nb-col);
   margin: 0 auto;
   padding: 1.75rem 1.25rem 0.35rem;
   background: transparent !important;
@@ -85,7 +93,7 @@ nav.toc {
 }
 
 main {
-  max-width: 42rem;
+  max-width: var(--nb-col);
   margin: 0 auto 3rem;
   padding: 0 1.25rem;
 }
@@ -538,7 +546,7 @@ html[data-theme="dark"] .nb-menu-close img {
 }
 .nb-lightbox-inner .sort-anim,
 .nb-lightbox-inner .lab {
-  max-width: min(96vw, 42rem);
+  max-width: min(96vw, var(--nb-col));
   max-height: 82vh;
   overflow: auto;
   background: #faf9f6;
