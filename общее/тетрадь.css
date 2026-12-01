@@ -566,3 +566,37 @@ html[data-theme="dark"] .nb-menu-close img {
 .nb-zoomable { cursor: zoom-in; }
 .sort-anim.nb-zoomable,
 .lab.nb-zoomable { cursor: zoom-in; }
+
+/* —— Маркер ключевых слов (группы цветов) —— */
+mark.nb-kw {
+  color: inherit;
+  font-weight: inherit;
+  padding: 0.05em 0.18em;
+  border-radius: 0.2em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+mark.nb-kw-thm {
+  background: color-mix(in srgb, #f5c542 72%, transparent);
+}
+mark.nb-kw-def {
+  background: color-mix(in srgb, #6fcf97 70%, transparent);
+}
+mark.nb-kw-ex {
+  background: color-mix(in srgb, #7ec8e3 68%, transparent);
+}
+mark.nb-kw-pf {
+  background: color-mix(in srgb, #c9a0dc 65%, transparent);
+}
+html[data-theme="dark"] mark.nb-kw-thm {
+  background: color-mix(in srgb, #d4a017 45%, transparent);
+}
+html[data-theme="dark"] mark.nb-kw-def {
+  background: color-mix(in srgb, #3fb950 40%, transparent);
+}
+html[data-theme="dark"] mark.nb-kw-ex {
+  background: color-mix(in srgb, #58a6ff 38%, transparent);
+}
+html[data-theme="dark"] mark.nb-kw-pf {
+  background: color-mix(in srgb, #a371f7 38%, transparent);
+}

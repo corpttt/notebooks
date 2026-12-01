@@ -668,6 +668,138 @@
     });
   }
 
+  /* ——— Маркер ключевых слов ——— */
+  /* Несколько слов → один цвет. Список можно расширять. */
+  var KW_GROUPS = [
+    {
+      cls: "nb-kw-thm",
+      words: [
+        "Теорема",
+        "Лемма",
+        "Предложение",
+        "Следствие",
+        "Утверждение",
+        "Corollary",
+        "Theorem",
+        "Lemma",
+      ],
+    },
+    {
+      cls: "nb-kw-def",
+      words: [
+        "Определение",
+        "Критерий",
+        "Аксиома",
+        "Definition",
+        "Axiom",
+      ],
+    },
+    {
+      cls: "nb-kw-ex",
+      words: [
+        "Пример",
+        "Контрпример",
+        "Замечание",
+        "Example",
+        "Remark",
+        "Note",
+      ],
+    },
+    {
+      cls: "nb-kw-pf",
+      words: [
+        "Доказательство",
+        "Своими словами",
+        "Идея",
+        "Proof",
+      ],
+    },
+  ];
+
+  var KW_SKIP =
+    "SCRIPT,STYLE,NOSCRIPT,TEXTAREA,CODE,PRE,KBD,SAMP,.katex,.katex-display,.nb-chrome,.nb-menu-panel,.nb-lightbox,mark.nb-kw,.sa-controls,.lab button";
+
+  function kwEscape(s) {
+    return String(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  }
+
+  function buildKwMatcher() {
+    var items = [];
+    KW_GROUPS.forEach(function (g) {
+      g.words.forEach(function (w) {
+        items.push({ word: w, cls: g.cls });
+      });
+    });
+    items.sort(function (a, b) {
+      return b.word.length - a.word.length;
+    });
+    var clsByLower = {};
+    items.forEach(function (it) {
+      var k = it.word.toLowerCase();
+      if (!clsByLower[k]) clsByLower[k] = it.cls;
+    });
+    var alt = items
+      .map(function (it) {
+        return kwEscape(it.word);
+      })
+      .join("|");
+    /* границы «слова» для кириллицы/латиницы */
+    var re = new RegExp(
+      "(?<![\\p{L}\\p{N}_])(" + alt + ")(?![\\p{L}\\p{N}_])",
+      "giu"
+    );
+    return { re: re, clsByLower: clsByLower };
+  }
+
+  function shouldSkipKwNode(node) {
+    if (!node || node.nodeType !== 1) return false;
+    if (node.matches && node.matches(KW_SKIP)) return true;
+    if (node.closest && node.closest(KW_SKIP)) return true;
+    return false;
+  }
+
+  function highlightKeywords(root) {
+    if (!root) return;
+    var m = buildKwMatcher();
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (node) {
+        if (!node.nodeValue || !node.nodeValue.trim()) {
+          return NodeFilter.FILTER_REJECT;
+        }
+        var p = node.parentElement;
+        if (shouldSkipKwNode(p)) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      },
+    });
+    var nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+
+    nodes.forEach(function (textNode) {
+      var text = textNode.nodeValue;
+      m.re.lastIndex = 0;
+      if (!m.re.test(text)) return;
+      m.re.lastIndex = 0;
+      var frag = document.createDocumentFragment();
+      var last = 0;
+      var match;
+      while ((match = m.re.exec(text))) {
+        if (match.index > last) {
+          frag.appendChild(document.createTextNode(text.slice(last, match.index)));
+        }
+        var mark = document.createElement("mark");
+        var cls = m.clsByLower[match[1].toLowerCase()] || "nb-kw-thm";
+        mark.className = "nb-kw " + cls;
+        mark.textContent = match[1];
+        frag.appendChild(mark);
+        last = match.index + match[1].length;
+      }
+      if (last < text.length) {
+        frag.appendChild(document.createTextNode(text.slice(last)));
+      }
+      textNode.parentNode.replaceChild(frag, textNode);
+    });
+  }
+
   ready(function () {
     var pref = getPref();
     buildChrome();
@@ -681,5 +813,6 @@
 
     wrapTables();
     wireZoomables();
+    highlightKeywords(document.querySelector("main") || document.body);
   });
 })();
