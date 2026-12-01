@@ -26,7 +26,6 @@ const SHELL = [
 
 /* Replaced at publish with the full asset list. */
 const PRECACHE = [
-  "./_viz/discrete-tickets.js",
   "./_viz/matan-tickets.js",
   "./_viz/viz.css",
   "./_viz/viz.js",
