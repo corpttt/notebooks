@@ -1,6 +1,6 @@
 {
   "version": 4,
-  "start": "2026-11-27",
+  "start": "2026-12-01",
   "firstPassEnd": "2027-01-10",
   "holidayStart": "2026-12-30",
   "holidayEnd": "2027-01-08",
@@ -48,7 +48,7 @@
   ],
   "days": [
     {
-      "date": "2026-11-27",
+      "date": "2026-12-01",
       "minutes": 120,
       "mode": "first_pass",
       "label": "Смешанный проход",
@@ -69,6 +69,11 @@
           "n": 1
         },
         {
+          "id": "discrete:1",
+          "subject": "discrete",
+          "n": 1
+        },
+        {
           "id": "matan:2",
           "subject": "matan",
           "n": 2
@@ -79,10 +84,10 @@
       "holiday": false
     },
     {
-      "date": "2026-11-28",
+      "date": "2026-12-02",
       "minutes": 120,
       "mode": "first_pass",
-      "label": "Смешанный проход",
+      "label": "Алгебра + Матанализ",
       "new": [
         {
           "id": "matan:3",
@@ -95,30 +100,9 @@
           "n": 2
         },
         {
-          "id": "discrete:1",
-          "subject": "discrete",
-          "n": 1
-        },
-        {
           "id": "matan:4",
           "subject": "matan",
           "n": 4
-        }
-      ],
-      "focus": [],
-      "focusKind": "general",
-      "holiday": false
-    },
-    {
-      "date": "2026-11-29",
-      "minutes": 120,
-      "mode": "first_pass",
-      "label": "Смешанный проход",
-      "new": [
-        {
-          "id": "matan:5",
-          "subject": "matan",
-          "n": 5
         },
         {
           "id": "algebra:3",
@@ -126,122 +110,9 @@
           "n": 3
         },
         {
-          "id": "geometry:2",
-          "subject": "geometry",
-          "n": 2
-        },
-        {
-          "id": "matan:6",
+          "id": "matan:5",
           "subject": "matan",
-          "n": 6
-        },
-        {
-          "id": "algebra:4",
-          "subject": "algebra",
-          "n": 4
-        }
-      ],
-      "focus": [],
-      "focusKind": "general",
-      "holiday": false
-    },
-    {
-      "date": "2026-11-30",
-      "minutes": 120,
-      "mode": "first_pass",
-      "label": "Смешанный проход",
-      "new": [
-        {
-          "id": "matan:7",
-          "subject": "matan",
-          "n": 7
-        },
-        {
-          "id": "algebra:5",
-          "subject": "algebra",
           "n": 5
-        },
-        {
-          "id": "geometry:3",
-          "subject": "geometry",
-          "n": 3
-        },
-        {
-          "id": "discrete:2",
-          "subject": "discrete",
-          "n": 2
-        },
-        {
-          "id": "matan:8",
-          "subject": "matan",
-          "n": 8
-        },
-        {
-          "id": "matan:9",
-          "subject": "matan",
-          "n": 9
-        }
-      ],
-      "focus": [],
-      "focusKind": "general",
-      "holiday": false
-    },
-    {
-      "date": "2026-12-01",
-      "minutes": 120,
-      "mode": "first_pass",
-      "label": "Алгебра + Матанализ",
-      "new": [
-        {
-          "id": "matan:10",
-          "subject": "matan",
-          "n": 10
-        },
-        {
-          "id": "algebra:6",
-          "subject": "algebra",
-          "n": 6
-        },
-        {
-          "id": "matan:11",
-          "subject": "matan",
-          "n": 11
-        }
-      ],
-      "focus": [],
-      "focusKind": "general",
-      "holiday": false
-    },
-    {
-      "date": "2026-12-02",
-      "minutes": 120,
-      "mode": "first_pass",
-      "label": "Смешанный проход",
-      "new": [
-        {
-          "id": "matan:12",
-          "subject": "matan",
-          "n": 12
-        },
-        {
-          "id": "algebra:7",
-          "subject": "algebra",
-          "n": 7
-        },
-        {
-          "id": "geometry:4",
-          "subject": "geometry",
-          "n": 4
-        },
-        {
-          "id": "discrete:3",
-          "subject": "discrete",
-          "n": 3
-        },
-        {
-          "id": "matan:13",
-          "subject": "matan",
-          "n": 13
         }
       ],
       "focus": [],
@@ -255,24 +126,29 @@
       "label": "Смешанный проход",
       "new": [
         {
-          "id": "matan:14",
+          "id": "matan:6",
           "subject": "matan",
-          "n": 14
+          "n": 6
         },
         {
-          "id": "algebra:8",
+          "id": "algebra:4",
           "subject": "algebra",
-          "n": 8
+          "n": 4
         },
         {
-          "id": "geometry:5",
+          "id": "geometry:2",
           "subject": "geometry",
-          "n": 5
+          "n": 2
         },
         {
-          "id": "matan:15",
+          "id": "discrete:2",
+          "subject": "discrete",
+          "n": 2
+        },
+        {
+          "id": "matan:7",
           "subject": "matan",
-          "n": 15
+          "n": 7
         }
       ],
       "focus": [],
@@ -286,9 +162,112 @@
       "label": "Смешанный проход",
       "new": [
         {
-          "id": "matan:16",
+          "id": "matan:8",
           "subject": "matan",
-          "n": 16
+          "n": 8
+        },
+        {
+          "id": "algebra:5",
+          "subject": "algebra",
+          "n": 5
+        },
+        {
+          "id": "geometry:3",
+          "subject": "geometry",
+          "n": 3
+        },
+        {
+          "id": "matan:9",
+          "subject": "matan",
+          "n": 9
+        },
+        {
+          "id": "matan:10",
+          "subject": "matan",
+          "n": 10
+        }
+      ],
+      "focus": [],
+      "focusKind": "general",
+      "holiday": false
+    },
+    {
+      "date": "2026-12-05",
+      "minutes": 120,
+      "mode": "first_pass",
+      "label": "Смешанный проход",
+      "new": [
+        {
+          "id": "matan:11",
+          "subject": "matan",
+          "n": 11
+        },
+        {
+          "id": "algebra:6",
+          "subject": "algebra",
+          "n": 6
+        },
+        {
+          "id": "geometry:4",
+          "subject": "geometry",
+          "n": 4
+        },
+        {
+          "id": "discrete:3",
+          "subject": "discrete",
+          "n": 3
+        },
+        {
+          "id": "matan:12",
+          "subject": "matan",
+          "n": 12
+        },
+        {
+          "id": "algebra:7",
+          "subject": "algebra",
+          "n": 7
+        }
+      ],
+      "focus": [],
+      "focusKind": "general",
+      "holiday": false
+    },
+    {
+      "date": "2026-12-06",
+      "minutes": 120,
+      "mode": "first_pass",
+      "label": "Алгебра + Матанализ",
+      "new": [
+        {
+          "id": "matan:13",
+          "subject": "matan",
+          "n": 13
+        },
+        {
+          "id": "algebra:8",
+          "subject": "algebra",
+          "n": 8
+        },
+        {
+          "id": "matan:14",
+          "subject": "matan",
+          "n": 14
+        }
+      ],
+      "focus": [],
+      "focusKind": "general",
+      "holiday": false
+    },
+    {
+      "date": "2026-12-07",
+      "minutes": 120,
+      "mode": "first_pass",
+      "label": "Смешанный проход",
+      "new": [
+        {
+          "id": "matan:15",
+          "subject": "matan",
+          "n": 15
         },
         {
           "id": "algebra:9",
@@ -296,9 +275,19 @@
           "n": 9
         },
         {
+          "id": "geometry:5",
+          "subject": "geometry",
+          "n": 5
+        },
+        {
           "id": "discrete:4",
           "subject": "discrete",
           "n": 4
+        },
+        {
+          "id": "matan:16",
+          "subject": "matan",
+          "n": 16
         },
         {
           "id": "matan:17",
@@ -311,7 +300,7 @@
       "holiday": false
     },
     {
-      "date": "2026-12-05",
+      "date": "2026-12-08",
       "minutes": 120,
       "mode": "first_pass",
       "label": "Смешанный проход",
@@ -335,11 +324,6 @@
           "id": "matan:19",
           "subject": "matan",
           "n": 19
-        },
-        {
-          "id": "algebra:11",
-          "subject": "algebra",
-          "n": 11
         }
       ],
       "focus": [],
@@ -347,7 +331,7 @@
       "holiday": false
     },
     {
-      "date": "2026-12-06",
+      "date": "2026-12-09",
       "minutes": 120,
       "mode": "first_pass",
       "label": "Смешанный проход",
@@ -358,9 +342,14 @@
           "n": 20
         },
         {
-          "id": "algebra:12",
+          "id": "algebra:11",
           "subject": "algebra",
-          "n": 12
+          "n": 11
+        },
+        {
+          "id": "geometry:7",
+          "subject": "geometry",
+          "n": 7
         },
         {
           "id": "discrete:5",
@@ -373,6 +362,11 @@
           "n": 21
         },
         {
+          "id": "algebra:12",
+          "subject": "algebra",
+          "n": 12
+        },
+        {
           "id": "matan:22",
           "subject": "matan",
           "n": 22
@@ -383,10 +377,10 @@
       "holiday": false
     },
     {
-      "date": "2026-12-07",
+      "date": "2026-12-10",
       "minutes": 120,
       "mode": "first_pass",
-      "label": "Смешанный проход",
+      "label": "Алгебра + Матанализ",
       "new": [
         {
           "id": "matan:23",
@@ -399,11 +393,6 @@
           "n": 13
         },
         {
-          "id": "geometry:7",
-          "subject": "geometry",
-          "n": 7
-        },
-        {
           "id": "matan:24",
           "subject": "matan",
           "n": 24
@@ -414,7 +403,7 @@
       "holiday": false
     },
     {
-      "date": "2026-12-08",
+      "date": "2026-12-11",
       "minutes": 120,
       "mode": "first_pass",
       "label": "Смешанный проход",
@@ -450,10 +439,10 @@
       "holiday": false
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-12",
       "minutes": 120,
       "mode": "first_pass",
-      "label": "Алгебра + Матанализ",
+      "label": "Смешанный проход",
       "new": [
         {
           "id": "matan:27",
@@ -466,25 +455,14 @@
           "n": 15
         },
         {
+          "id": "geometry:9",
+          "subject": "geometry",
+          "n": 9
+        },
+        {
           "id": "matan:28",
           "subject": "matan",
           "n": 28
-        }
-      ],
-      "focus": [],
-      "focusKind": "general",
-      "holiday": false
-    },
-    {
-      "date": "2026-12-10",
-      "minutes": 120,
-      "mode": "first_pass",
-      "label": "Смешанный проход",
-      "new": [
-        {
-          "id": "matan:29",
-          "subject": "matan",
-          "n": 29
         },
         {
           "id": "algebra:16",
@@ -492,81 +470,9 @@
           "n": 16
         },
         {
-          "id": "geometry:9",
-          "subject": "geometry",
-          "n": 9
-        },
-        {
-          "id": "discrete:7",
-          "subject": "discrete",
-          "n": 7
-        },
-        {
-          "id": "matan:30",
+          "id": "matan:29",
           "subject": "matan",
-          "n": 30
-        }
-      ],
-      "focus": [],
-      "focusKind": "general",
-      "holiday": false
-    },
-    {
-      "date": "2026-12-11",
-      "minutes": 120,
-      "mode": "first_pass",
-      "label": "Смешанный проход",
-      "new": [
-        {
-          "id": "matan:31",
-          "subject": "matan",
-          "n": 31
-        },
-        {
-          "id": "algebra:17",
-          "subject": "algebra",
-          "n": 17
-        },
-        {
-          "id": "geometry:10",
-          "subject": "geometry",
-          "n": 10
-        },
-        {
-          "id": "matan:32",
-          "subject": "matan",
-          "n": 32
-        },
-        {
-          "id": "algebra:18",
-          "subject": "algebra",
-          "n": 18
-        }
-      ],
-      "focus": [],
-      "focusKind": "general",
-      "holiday": false
-    },
-    {
-      "date": "2026-12-12",
-      "minutes": 120,
-      "mode": "first_pass",
-      "label": "Алгебра + Матанализ",
-      "new": [
-        {
-          "id": "matan:33",
-          "subject": "matan",
-          "n": 33
-        },
-        {
-          "id": "algebra:19",
-          "subject": "algebra",
-          "n": 19
-        },
-        {
-          "id": "matan:34",
-          "subject": "matan",
-          "n": 34
+          "n": 29
         }
       ],
       "focus": [],
@@ -580,14 +486,81 @@
       "label": "Смешанный проход",
       "new": [
         {
+          "id": "matan:30",
+          "subject": "matan",
+          "n": 30
+        },
+        {
+          "id": "algebra:17",
+          "subject": "algebra",
+          "n": 17
+        },
+        {
+          "id": "discrete:7",
+          "subject": "discrete",
+          "n": 7
+        },
+        {
+          "id": "matan:31",
+          "subject": "matan",
+          "n": 31
+        }
+      ],
+      "focus": [],
+      "focusKind": "general",
+      "holiday": false
+    },
+    {
+      "date": "2026-12-14",
+      "minutes": 120,
+      "mode": "first_pass",
+      "label": "Смешанный проход",
+      "new": [
+        {
+          "id": "matan:32",
+          "subject": "matan",
+          "n": 32
+        },
+        {
+          "id": "algebra:18",
+          "subject": "algebra",
+          "n": 18
+        },
+        {
+          "id": "geometry:10",
+          "subject": "geometry",
+          "n": 10
+        },
+        {
+          "id": "matan:33",
+          "subject": "matan",
+          "n": 33
+        },
+        {
+          "id": "matan:34",
+          "subject": "matan",
+          "n": 34
+        }
+      ],
+      "focus": [],
+      "focusKind": "general",
+      "holiday": false
+    },
+    {
+      "date": "2026-12-15",
+      "minutes": 120,
+      "mode": "first_pass",
+      "label": "Смешанный проход",
+      "new": [
+        {
           "id": "matan:35",
           "subject": "matan",
           "n": 35
         },
         {
-          "id": "algebra:20",
+          "id": "algebra:19",
           "subject": "algebra",
-          "n": 20
+          "n": 19
         },
         {
           "id": "geometry:11",
@@ -605,9 +578,9 @@
           "n": 36
         },
         {
-          "id": "matan:37",
-          "subject": "matan",
-          "n": 37
+          "id": "algebra:20",
+          "subject": "algebra",
+          "n": 20
         }
       ],
       "focus": [],
@@ -615,15 +588,15 @@
       "holiday": false
     },
     {
-      "date": "2026-12-14",
+      "date": "2026-12-16",
       "minutes": 120,
       "mode": "first_pass",
       "label": "Смешанный проход",
       "new": [
         {
-          "id": "matan:38",
+          "id": "matan:37",
           "subject": "matan",
-          "n": 38
+          "n": 37
         },
         {
           "id": "algebra:21",
@@ -636,9 +609,9 @@
           "n": 12
         },
         {
-          "id": "matan:39",
+          "id": "matan:38",
           "subject": "matan",
-          "n": 39
+          "n": 38
         }
       ],
       "focus": [],
@@ -646,15 +619,15 @@
       "holiday": false
     },
     {
-      "date": "2026-12-15",
+      "date": "2026-12-17",
       "minutes": 120,
       "mode": "first_pass",
       "label": "Смешанный проход",
       "new": [
         {
-          "id": "matan:40",
+          "id": "matan:39",
           "subject": "matan",
-          "n": 40
+          "n": 39
         },
         {
           "id": "algebra:22",
@@ -667,6 +640,11 @@
           "n": 9
         },
         {
+          "id": "matan:40",
+          "subject": "matan",
+          "n": 40
+        },
+        {
           "id": "matan:41",
           "subject": "matan",
           "n": 41
@@ -677,7 +655,7 @@
       "holiday": false
     },
     {
-      "date": "2026-12-16",
+      "date": "2026-12-18",
       "minutes": 120,
       "mode": "first_pass",
       "label": "Смешанный проход",
@@ -708,7 +686,7 @@
       "holiday": false
     },
     {
-      "date": "2026-12-17",
+      "date": "2026-12-19",
       "minutes": 120,
       "mode": "first_pass",
       "label": "Смешанный проход",
@@ -742,6 +720,11 @@
           "id": "algebra:25",
           "subject": "algebra",
           "n": 25
+        },
+        {
+          "id": "matan:46",
+          "subject": "matan",
+          "n": 46
         }
       ],
       "focus": [],
@@ -749,15 +732,15 @@
       "holiday": false
     },
     {
-      "date": "2026-12-18",
+      "date": "2026-12-20",
       "minutes": 120,
       "mode": "first_pass",
       "label": "Алгебра + Матанализ",
       "new": [
         {
-          "id": "matan:46",
+          "id": "matan:47",
           "subject": "matan",
-          "n": 46
+          "n": 47
         },
         {
           "id": "algebra:26",
@@ -765,9 +748,9 @@
           "n": 26
         },
         {
-          "id": "matan:47",
+          "id": "matan:48",
           "subject": "matan",
-          "n": 47
+          "n": 48
         }
       ],
       "focus": [],
@@ -775,15 +758,15 @@
       "holiday": false
     },
     {
-      "date": "2026-12-19",
+      "date": "2026-12-21",
       "minutes": 120,
       "mode": "first_pass",
       "label": "Смешанный проход",
       "new": [
         {
-          "id": "matan:48",
+          "id": "matan:49",
           "subject": "matan",
-          "n": 48
+          "n": 49
         },
         {
           "id": "algebra:27",
@@ -801,76 +784,14 @@
           "n": 11
         },
         {
-          "id": "matan:49",
-          "subject": "matan",
-          "n": 49
-        },
-        {
           "id": "matan:50",
           "subject": "matan",
           "n": 50
-        }
-      ],
-      "focus": [],
-      "focusKind": "general",
-      "holiday": false
-    },
-    {
-      "date": "2026-12-20",
-      "minutes": 120,
-      "mode": "first_pass",
-      "label": "Смешанный проход",
-      "new": [
+        },
         {
           "id": "matan:51",
           "subject": "matan",
           "n": 51
-        },
-        {
-          "id": "algebra:28",
-          "subject": "algebra",
-          "n": 28
-        },
-        {
-          "id": "geometry:16",
-          "subject": "geometry",
-          "n": 16
-        },
-        {
-          "id": "matan:52",
-          "subject": "matan",
-          "n": 52
-        }
-      ],
-      "focus": [],
-      "focusKind": "general",
-      "holiday": false
-    },
-    {
-      "date": "2026-12-21",
-      "minutes": 120,
-      "mode": "first_pass",
-      "label": "Смешанный проход",
-      "new": [
-        {
-          "id": "matan:53",
-          "subject": "matan",
-          "n": 53
-        },
-        {
-          "id": "algebra:29",
-          "subject": "algebra",
-          "n": 29
-        },
-        {
-          "id": "discrete:12",
-          "subject": "discrete",
-          "n": 12
-        },
-        {
-          "id": "matan:54",
-          "subject": "matan",
-          "n": 54
         }
       ],
       "focus": [],
@@ -884,24 +805,29 @@
       "label": "Смешанный проход",
       "new": [
         {
-          "id": "matan:55",
+          "id": "matan:52",
           "subject": "matan",
-          "n": 55
+          "n": 52
         },
         {
-          "id": "algebra:30",
+          "id": "algebra:28",
           "subject": "algebra",
-          "n": 30
+          "n": 28
         },
         {
-          "id": "geometry:17",
+          "id": "geometry:16",
           "subject": "geometry",
-          "n": 17
+          "n": 16
         },
         {
-          "id": "matan:56",
+          "id": "matan:53",
           "subject": "matan",
-          "n": 56
+          "n": 53
+        },
+        {
+          "id": "algebra:29",
+          "subject": "algebra",
+          "n": 29
         }
       ],
       "focus": [],
@@ -915,34 +841,29 @@
       "label": "Смешанный проход",
       "new": [
         {
-          "id": "matan:57",
+          "id": "matan:54",
           "subject": "matan",
-          "n": 57
+          "n": 54
         },
         {
-          "id": "algebra:31",
+          "id": "algebra:30",
           "subject": "algebra",
-          "n": 31
+          "n": 30
         },
         {
-          "id": "geometry:18",
+          "id": "geometry:17",
           "subject": "geometry",
-          "n": 18
+          "n": 17
         },
         {
-          "id": "discrete:13",
+          "id": "discrete:12",
           "subject": "discrete",
-          "n": 13
+          "n": 12
         },
         {
-          "id": "matan:58",
+          "id": "matan:55",
           "subject": "matan",
-          "n": 58
-        },
-        {
-          "id": "algebra:32",
-          "subject": "algebra",
-          "n": 32
+          "n": 55
         }
       ],
       "focus": [],
@@ -953,22 +874,32 @@
       "date": "2026-12-24",
       "minutes": 120,
       "mode": "first_pass",
-      "label": "Алгебра + Матанализ",
+      "label": "Смешанный проход",
       "new": [
         {
-          "id": "matan:59",
+          "id": "matan:56",
           "subject": "matan",
-          "n": 59
+          "n": 56
         },
         {
-          "id": "algebra:33",
+          "id": "algebra:31",
           "subject": "algebra",
-          "n": 33
+          "n": 31
         },
         {
-          "id": "matan:60",
+          "id": "discrete:13",
+          "subject": "discrete",
+          "n": 13
+        },
+        {
+          "id": "matan:57",
           "subject": "matan",
-          "n": 60
+          "n": 57
+        },
+        {
+          "id": "matan:58",
+          "subject": "matan",
+          "n": 58
         }
       ],
       "focus": [],
@@ -977,6 +908,42 @@
     },
     {
       "date": "2026-12-25",
+      "minutes": 120,
+      "mode": "first_pass",
+      "label": "Смешанный проход",
+      "new": [
+        {
+          "id": "matan:59",
+          "subject": "matan",
+          "n": 59
+        },
+        {
+          "id": "algebra:32",
+          "subject": "algebra",
+          "n": 32
+        },
+        {
+          "id": "geometry:18",
+          "subject": "geometry",
+          "n": 18
+        },
+        {
+          "id": "matan:60",
+          "subject": "matan",
+          "n": 60
+        },
+        {
+          "id": "algebra:33",
+          "subject": "algebra",
+          "n": 33
+        }
+      ],
+      "focus": [],
+      "focusKind": "general",
+      "holiday": false
+    },
+    {
+      "date": "2026-12-26",
       "minutes": 120,
       "mode": "first_pass",
       "label": "Смешанный проход",
@@ -1017,10 +984,10 @@
       "holiday": false
     },
     {
-      "date": "2026-12-26",
+      "date": "2026-12-27",
       "minutes": 120,
       "mode": "first_pass",
-      "label": "Алгебра + Матанализ",
+      "label": "Смешанный проход",
       "new": [
         {
           "id": "matan:64",
@@ -1033,6 +1000,11 @@
           "n": 35
         },
         {
+          "id": "geometry:20",
+          "subject": "geometry",
+          "n": 20
+        },
+        {
           "id": "matan:65",
           "subject": "matan",
           "n": 65
@@ -1043,7 +1015,7 @@
       "holiday": false
     },
     {
-      "date": "2026-12-27",
+      "date": "2026-12-28",
       "minutes": 120,
       "mode": "first_pass",
       "label": "Смешанный проход",
@@ -1059,50 +1031,19 @@
           "n": 36
         },
         {
-          "id": "geometry:20",
-          "subject": "geometry",
-          "n": 20
-        },
-        {
-          "id": "matan:67",
-          "subject": "matan",
-          "n": 67
-        }
-      ],
-      "focus": [],
-      "focusKind": "general",
-      "holiday": false
-    },
-    {
-      "date": "2026-12-28",
-      "minutes": 120,
-      "mode": "first_pass",
-      "label": "Смешанный проход",
-      "new": [
-        {
-          "id": "matan:68",
-          "subject": "matan",
-          "n": 68
-        },
-        {
-          "id": "algebra:37",
-          "subject": "algebra",
-          "n": 37
-        },
-        {
-          "id": "geometry:21",
-          "subject": "geometry",
-          "n": 21
-        },
-        {
           "id": "discrete:15",
           "subject": "discrete",
           "n": 15
         },
         {
-          "id": "matan:69",
+          "id": "matan:67",
           "subject": "matan",
-          "n": 69
+          "n": 67
+        },
+        {
+          "id": "algebra:37",
+          "subject": "algebra",
+          "n": 37
         }
       ],
       "focus": [],
@@ -1113,12 +1054,12 @@
       "date": "2026-12-29",
       "minutes": 120,
       "mode": "first_pass",
-      "label": "Алгебра + Матанализ",
+      "label": "Смешанный проход",
       "new": [
         {
-          "id": "matan:70",
+          "id": "matan:68",
           "subject": "matan",
-          "n": 70
+          "n": 68
         },
         {
           "id": "algebra:38",
@@ -1126,14 +1067,19 @@
           "n": 38
         },
         {
-          "id": "matan:71",
-          "subject": "matan",
-          "n": 71
+          "id": "geometry:21",
+          "subject": "geometry",
+          "n": 21
         },
         {
-          "id": "algebra:39",
-          "subject": "algebra",
-          "n": 39
+          "id": "matan:69",
+          "subject": "matan",
+          "n": 69
+        },
+        {
+          "id": "matan:70",
+          "subject": "matan",
+          "n": 70
         }
       ],
       "focus": [],
@@ -1147,19 +1093,9 @@
       "label": "Каникулы · лёгкий проход",
       "new": [
         {
-          "id": "matan:72",
+          "id": "matan:71",
           "subject": "matan",
-          "n": 72
-        },
-        {
-          "id": "geometry:22",
-          "subject": "geometry",
-          "n": 22
-        },
-        {
-          "id": "discrete:16",
-          "subject": "discrete",
-          "n": 16
+          "n": 71
         }
       ],
       "focus": [],
@@ -1173,9 +1109,14 @@
       "label": "Каникулы · лёгкий проход",
       "new": [
         {
-          "id": "matan:73",
-          "subject": "matan",
-          "n": 73
+          "id": "algebra:39",
+          "subject": "algebra",
+          "n": 39
+        },
+        {
+          "id": "geometry:22",
+          "subject": "geometry",
+          "n": 22
         }
       ],
       "focus": [],
@@ -1189,6 +1130,34 @@
       "label": "Каникулы · мало нового + акцент Матанализ",
       "new": [
         {
+          "id": "matan:72",
+          "subject": "matan",
+          "n": 72
+        },
+        {
+          "id": "discrete:16",
+          "subject": "discrete",
+          "n": 16
+        }
+      ],
+      "focus": [
+        "matan"
+      ],
+      "focusKind": "soft",
+      "holiday": true
+    },
+    {
+      "date": "2027-01-02",
+      "minutes": 50,
+      "mode": "first_pass",
+      "label": "Каникулы · мало нового + акцент Матанализ",
+      "new": [
+        {
+          "id": "matan:73",
+          "subject": "matan",
+          "n": 73
+        },
+        {
           "id": "algebra:40",
           "subject": "algebra",
           "n": 40
@@ -1201,7 +1170,7 @@
       "holiday": true
     },
     {
-      "date": "2027-01-02",
+      "date": "2027-01-03",
       "minutes": 50,
       "mode": "first_pass",
       "label": "Каникулы · мало нового + акцент Матанализ",
@@ -1219,7 +1188,7 @@
       "holiday": true
     },
     {
-      "date": "2027-01-03",
+      "date": "2027-01-04",
       "minutes": 50,
       "mode": "first_pass",
       "label": "Каникулы · мало нового + акцент Матанализ",
@@ -1247,7 +1216,7 @@
       "holiday": true
     },
     {
-      "date": "2027-01-04",
+      "date": "2027-01-05",
       "minutes": 50,
       "mode": "first_pass",
       "label": "Каникулы · мало нового + акцент Матанализ",
@@ -1256,24 +1225,6 @@
           "id": "matan:76",
           "subject": "matan",
           "n": 76
-        }
-      ],
-      "focus": [
-        "matan"
-      ],
-      "focusKind": "soft",
-      "holiday": true
-    },
-    {
-      "date": "2027-01-05",
-      "minutes": 50,
-      "mode": "first_pass",
-      "label": "Каникулы · мало нового + акцент Матанализ",
-      "new": [
-        {
-          "id": "discrete:17",
-          "subject": "discrete",
-          "n": 17
         }
       ],
       "focus": [
@@ -1294,9 +1245,9 @@
           "n": 77
         },
         {
-          "id": "algebra:42",
-          "subject": "algebra",
-          "n": 42
+          "id": "discrete:17",
+          "subject": "discrete",
+          "n": 17
         }
       ],
       "focus": [
@@ -1312,9 +1263,9 @@
       "label": "Акцент · Матанализ (перед экзаменом)",
       "new": [
         {
-          "id": "matan:78",
-          "subject": "matan",
-          "n": 78
+          "id": "algebra:42",
+          "subject": "algebra",
+          "n": 42
         }
       ],
       "focus": [
@@ -1330,14 +1281,9 @@
       "label": "Акцент · Матанализ (перед экзаменом)",
       "new": [
         {
-          "id": "matan:79",
+          "id": "matan:78",
           "subject": "matan",
-          "n": 79
-        },
-        {
-          "id": "algebra:43",
-          "subject": "algebra",
-          "n": 43
+          "n": 78
         },
         {
           "id": "geometry:24",
@@ -1358,6 +1304,16 @@
       "label": "Акцент · Матанализ (перед экзаменом)",
       "new": [
         {
+          "id": "matan:79",
+          "subject": "matan",
+          "n": 79
+        },
+        {
+          "id": "algebra:43",
+          "subject": "algebra",
+          "n": 43
+        },
+        {
           "id": "matan:80",
           "subject": "matan",
           "n": 80
@@ -1366,11 +1322,6 @@
           "id": "algebra:44",
           "subject": "algebra",
           "n": 44
-        },
-        {
-          "id": "discrete:18",
-          "subject": "discrete",
-          "n": 18
         },
         {
           "id": "matan:81",
@@ -1404,6 +1355,11 @@
           "id": "geometry:25",
           "subject": "geometry",
           "n": 25
+        },
+        {
+          "id": "discrete:18",
+          "subject": "discrete",
+          "n": 18
         },
         {
           "id": "matan:83",
