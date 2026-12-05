@@ -45,7 +45,7 @@
       "id": "matan:3",
       "subject": "matan",
       "n": 3,
-      "title": "Предел последовательности, единственность и ограниченность",
+      "title": "Предел последовательности; единственность предела; ограниченность сходящейся последовательности",
       "href": "./notebooks/matan-exam.html#билет-3",
       "file": "matan-exam.html",
       "theory": null
@@ -90,7 +90,7 @@
       "id": "matan:8",
       "subject": "matan",
       "n": 8,
-      "title": "Предел возрастающей последовательности",
+      "title": "Предел монотонной возрастающей последовательности",
       "href": "./notebooks/matan-exam.html#билет-8",
       "file": "matan-exam.html",
       "theory": null
@@ -117,7 +117,7 @@
       "id": "matan:11",
       "subject": "matan",
       "n": 11,
-      "title": "Критерий Коши. Необходимость",
+      "title": "Критерий Коши (необходимость)",
       "href": "./notebooks/matan-exam.html#билет-11",
       "file": "matan-exam.html",
       "theory": null
@@ -162,7 +162,7 @@
       "id": "matan:16",
       "subject": "matan",
       "n": 16,
-      "title": "Окрестности и подпоследовательности",
+      "title": "Предел в терминах окрестностей; подпоследовательности",
       "href": "./notebooks/matan-exam.html#билет-16",
       "file": "matan-exam.html",
       "theory": null
@@ -189,7 +189,7 @@
       "id": "matan:19",
       "subject": "matan",
       "n": 19,
-      "title": "Предел функции по Коши и через окрестности",
+      "title": "Предел функции в терминах окрестностей и в терминах ε–δ",
       "href": "./notebooks/matan-exam.html#билет-19",
       "file": "matan-exam.html",
       "theory": null
@@ -207,7 +207,7 @@
       "id": "matan:21",
       "subject": "matan",
       "n": 21,
-      "title": "Единственность предела функции, константа и сумма",
+      "title": "Единственность предела функций; lim c; lim cf; lim(f +",
       "href": "./notebooks/matan-exam.html#билет-21",
       "file": "matan-exam.html",
       "theory": null
@@ -225,7 +225,7 @@
       "id": "matan:23",
       "subject": "matan",
       "n": 23,
-      "title": "Предельные неравенства для функций",
+      "title": "lim f, lim g при f(x) ≤g(x); lim f, lim g, lim h при f(x) ≤",
       "href": "./notebooks/matan-exam.html#билет-23",
       "file": "matan-exam.html",
       "theory": null
@@ -270,7 +270,7 @@
       "id": "matan:28",
       "subject": "matan",
       "n": 28,
-      "title": "Оценки для логарифма",
+      "title": "Существенные неравенства для ln(1 + x)",
       "href": "./notebooks/matan-exam.html#билет-28",
       "file": "matan-exam.html",
       "theory": null
@@ -279,7 +279,7 @@
       "id": "matan:29",
       "subject": "matan",
       "n": 29,
-      "title": "Оценки для экспоненты",
+      "title": "Существенные неравенства для e",
       "href": "./notebooks/matan-exam.html#билет-29",
       "file": "matan-exam.html",
       "theory": null
@@ -288,7 +288,7 @@
       "id": "matan:30",
       "subject": "matan",
       "n": 30,
-      "title": "Оценки для степени с показателем 1/x",
+      "title": "Существенные неравенства для (1 + x)",
       "href": "./notebooks/matan-exam.html#билет-30",
       "file": "matan-exam.html",
       "theory": null
@@ -342,7 +342,7 @@
       "id": "matan:36",
       "subject": "matan",
       "n": 36,
-      "title": "Непрерывность в точке и арифметика",
+      "title": "Непрерывность функции в точке; арифметические операции над непрерывными функциями",
       "href": "./notebooks/matan-exam.html#билет-36",
       "file": "matan-exam.html",
       "theory": null
@@ -369,7 +369,7 @@
       "id": "matan:39",
       "subject": "matan",
       "n": 39,
-      "title": "Непрерывность композиции",
+      "title": "Непрерывность суперпозиции непрерывных функций",
       "href": "./notebooks/matan-exam.html#билет-39",
       "file": "matan-exam.html",
       "theory": null
@@ -459,7 +459,7 @@
       "id": "matan:49",
       "subject": "matan",
       "n": 49,
-      "title": "Непрерывность обратных тригонометрических функций",
+      "title": "Непрерывность arcsin x, arccos x, arctg x, arcctg x",
       "href": "./notebooks/matan-exam.html#билет-49",
       "file": "matan-exam.html",
       "theory": null
@@ -468,7 +468,7 @@
       "id": "matan:50",
       "subject": "matan",
       "n": 50,
-      "title": "Равномерная непрерывность. Теорема Кантора",
+      "title": "Равномерная непрерывность функций; Теорема Кантора",
       "href": "./notebooks/matan-exam.html#билет-50",
       "file": "matan-exam.html",
       "theory": null
@@ -477,7 +477,7 @@
       "id": "matan:51",
       "subject": "matan",
       "n": 51,
-      "title": "Производная и односторонние производные",
+      "title": "Определение производной и односторонней производной",
       "href": "./notebooks/matan-exam.html#билет-51",
       "file": "matan-exam.html",
       "theory": null
@@ -639,7 +639,7 @@
       "id": "matan:69",
       "subject": "matan",
       "n": 69,
-      "title": "Производная n-го порядка",
+      "title": "Определение f(x) производной n-го порядка",
       "href": "./notebooks/matan-exam.html#билет-69",
       "file": "matan-exam.html",
       "theory": null
@@ -720,7 +720,7 @@
       "id": "matan:78",
       "subject": "matan",
       "n": 78,
-      "title": "Формула Тейлора с остатком Пеано",
+      "title": "Формула Тейлора с остатком в форме Пеано",
       "href": "./notebooks/matan-exam.html#билет-78",
       "file": "matan-exam.html",
       "theory": null
@@ -756,7 +756,7 @@
       "id": "matan:82",
       "subject": "matan",
       "n": 82,
-      "title": "Применение формулы Тейлора к ln(1+x)",
+      "title": "Применение формулы Тейлора к ln(1 + x)",
       "href": "./notebooks/matan-exam.html#билет-82",
       "file": "matan-exam.html",
       "theory": null
@@ -783,7 +783,7 @@
       "id": "algebra:2",
       "subject": "algebra",
       "n": 2,
-      "title": "Комплексная плоскость и тригонометрическая форма",
+      "title": "Геометрическое изображение комплексных чисел. Тригонометрическая форма записи",
       "href": "./notebooks/algebra-exam.html#2-геометрическое-изображение-комплексных-чисел-тригонометрич",
       "file": "algebra-exam.html",
       "theory": null
@@ -801,7 +801,7 @@
       "id": "algebra:4",
       "subject": "algebra",
       "n": 4,
-      "title": "Умножение, деление и формула Муавра",
+      "title": "Умножение и деление комплексных чисел в тригонометрической форме. Формула Муавра",
       "href": "./notebooks/algebra-exam.html#4-умножение-и-деление-комплексных-чисел-в-тригонометрической",
       "file": "algebra-exam.html",
       "theory": null
@@ -810,7 +810,7 @@
       "id": "algebra:5",
       "subject": "algebra",
       "n": 5,
-      "title": "Извлечение корней и их расположение",
+      "title": "Извлечение корня из комплексных чисел. Изображение корней из единицы",
       "href": "./notebooks/algebra-exam.html#5-извлечение-корня-из-комплексных-чисел-изображение-корней-и",
       "file": "algebra-exam.html",
       "theory": null
@@ -846,7 +846,7 @@
       "id": "algebra:9",
       "subject": "algebra",
       "n": 9,
-      "title": "Теорема Безу, теорема Декарта и число корней",
+      "title": "Теорема Безу. Теорема о числе корней многочлена",
       "href": "./notebooks/algebra-exam.html#9-теорема-безу-теорема-о-числе-корней-многочлена",
       "file": "algebra-exam.html",
       "theory": null
@@ -981,7 +981,7 @@
       "id": "algebra:24",
       "subject": "algebra",
       "n": 24,
-      "title": "Инверсии и знак перестановки",
+      "title": "Инверсии. Определение знака перестановки через число инверсий",
       "href": "./notebooks/algebra-exam.html#24-инверсии-определение-знака-перестановки-через-число-инвер",
       "file": "algebra-exam.html",
       "theory": null
@@ -1062,7 +1062,7 @@
       "id": "algebra:33",
       "subject": "algebra",
       "n": 33,
-      "title": "Линейная зависимость и независимость",
+      "title": "Линейная зависимость и независимость векторов. Свойства",
       "href": "./notebooks/algebra-exam.html#33-линейная-зависимость-и-независимость-векторов-свойства",
       "file": "algebra-exam.html",
       "theory": null
@@ -1089,7 +1089,7 @@
       "id": "algebra:36",
       "subject": "algebra",
       "n": 36,
-      "title": "Базис, размерность и единственность координат",
+      "title": "Понятие базиса и размерности. Примеры. Единственность разложения по базису",
       "href": "./notebooks/algebra-exam.html#36-понятие-базиса-и-размерности-примеры-единственность-разло",
       "file": "algebra-exam.html",
       "theory": null
@@ -1125,7 +1125,7 @@
       "id": "algebra:40",
       "subject": "algebra",
       "n": 40,
-      "title": "Сумма, пересечение и формула Грассмана",
+      "title": "Размерности суммы и пересечения подпространств (Формула Грассмана)",
       "href": "./notebooks/algebra-exam.html#40-размерности-суммы-и-пересечения-подпространств-формула-гр",
       "file": "algebra-exam.html",
       "theory": null
@@ -1191,7 +1191,7 @@
       "id": "geometry:2",
       "subject": "geometry",
       "n": 2,
-      "title": "Декартовы координаты и расстояние на плоскости",
+      "title": "Декартовы системы координат на плоскости. Расстояние на плоскости",
       "href": "./notebooks/geometry-exam.html#билет-2",
       "file": "geometry-exam.html",
       "theory": {
@@ -1203,7 +1203,7 @@
       "id": "geometry:3",
       "subject": "geometry",
       "n": 3,
-      "title": "Полярные координаты и переход к декартовым",
+      "title": "Полярные координаты на плоскости. Формулы перехода между декартовыми и полярными координатами",
       "href": "./notebooks/geometry-exam.html#билет-3",
       "file": "geometry-exam.html",
       "theory": {
@@ -1239,7 +1239,7 @@
       "id": "geometry:6",
       "subject": "geometry",
       "n": 6,
-      "title": "Кривая второго порядка и приведение к каноническому виду",
+      "title": "Уравнение кривой второго порядка. Приведение к каноническому виду",
       "href": "./notebooks/geometry-exam.html#билет-6",
       "file": "geometry-exam.html",
       "theory": {
@@ -1287,7 +1287,7 @@
       "id": "geometry:10",
       "subject": "geometry",
       "n": 10,
-      "title": "Директориальное свойства параболы. Уравнения кривых второго порядка в полярных координатах",
+      "title": "Директориальное свойство параболы. Уравнения кривых второго порядка в полярных координатах",
       "href": "./notebooks/geometry-exam.html#билет-10",
       "file": "geometry-exam.html",
       "theory": {
@@ -1347,7 +1347,7 @@
       "id": "geometry:15",
       "subject": "geometry",
       "n": 15,
-      "title": "Линейная независимость на прямой, плоскости и в пространстве",
+      "title": "Линейная независимость векторов на прямой, плоскости и в пространстве",
       "href": "./notebooks/geometry-exam.html#билет-15",
       "file": "geometry-exam.html",
       "theory": {
@@ -1359,7 +1359,7 @@
       "id": "geometry:16",
       "subject": "geometry",
       "n": 16,
-      "title": "Скалярное произведение, линейность и неравенство КБШ",
+      "title": "Скалярное произведение векторов. Неравенство Коши–Буняковского–Шварца. Линейность скалярного произведения. Вычисление в координатах",
       "href": "./notebooks/geometry-exam.html#билет-16",
       "file": "geometry-exam.html",
       "theory": {
@@ -1407,7 +1407,7 @@
       "id": "geometry:20",
       "subject": "geometry",
       "n": 20,
-      "title": "Смешанное произведение и ориентированный объём",
+      "title": "Смешанное произведение векторов. Вычисление в декартовых координатах",
       "href": "./notebooks/geometry-exam.html#билет-20",
       "file": "geometry-exam.html",
       "theory": {
@@ -1431,7 +1431,7 @@
       "id": "geometry:22",
       "subject": "geometry",
       "n": 22,
-      "title": "Уравнение плоскости и расстояние до неё",
+      "title": "Уравнения плоскости в пространстве. Расстояние от точки до плоскости",
       "href": "./notebooks/geometry-exam.html#билет-22",
       "file": "geometry-exam.html",
       "theory": {
@@ -1488,7 +1488,7 @@
       "id": "discrete:2",
       "subject": "discrete",
       "n": 2,
-      "title": "Бинарные отношения. Частичный, линейный и строгий порядок",
+      "title": "Бинарные отношения, предпорядки, частичные и линейные порядки, диаграммы Хассе",
       "href": "./notebooks/discrete-tickets.html#discrete-билет-2",
       "file": "discrete-tickets.html",
       "theory": null
@@ -1497,7 +1497,7 @@
       "id": "discrete:3",
       "subject": "discrete",
       "n": 3,
-      "title": "Топологическая сортировка и экстремальные элементы",
+      "title": "Минимальные и максимальные элементы, DAG, топологическая сортировка",
       "href": "./notebooks/discrete-tickets.html#discrete-билет-3",
       "file": "discrete-tickets.html",
       "theory": null
@@ -1506,7 +1506,7 @@
       "id": "discrete:4",
       "subject": "discrete",
       "n": 4,
-      "title": "Расписания, длина, высота и критический путь",
+      "title": "Моделирование расписаний, параллельные вычисления, цепи и критические пути",
       "href": "./notebooks/discrete-tickets.html#discrete-билет-4",
       "file": "discrete-tickets.html",
       "theory": null
@@ -1515,7 +1515,7 @@
       "id": "discrete:5",
       "subject": "discrete",
       "n": 5,
-      "title": "Антицепи. Теорема о существовании разбиения на антицепи.",
+      "title": "Антицепи, поуровневое разбиение на антицепи и теорема о высоте",
       "href": "./notebooks/discrete-tickets.html#discrete-билет-5",
       "file": "discrete-tickets.html",
       "theory": null
@@ -1524,7 +1524,7 @@
       "id": "discrete:6",
       "subject": "discrete",
       "n": 6,
-      "title": "Наибольшая возрастающая подпоследовательность",
+      "title": "Задача о наибольшей возрастающей подпоследовательности (LIS) и алгоритм $O(n \\log n)$",
       "href": "./notebooks/discrete-tickets.html#discrete-билет-6",
       "file": "discrete-tickets.html",
       "theory": null
@@ -1560,7 +1560,7 @@
       "id": "discrete:10",
       "subject": "discrete",
       "n": 10,
-      "title": "Формула включений–исключений",
+      "title": "Формула включений-исключений (PIE) и задача о беспорядках",
       "href": "./notebooks/discrete-tickets.html#discrete-билет-10",
       "file": "discrete-tickets.html",
       "theory": null
@@ -1569,7 +1569,7 @@
       "id": "discrete:11",
       "subject": "discrete",
       "n": 11,
-      "title": "Числа Стирлинга второго рода и числа Белла",
+      "title": "Числа Стирлинга II рода, числа Стирлинга I рода, числа Белла",
       "href": "./notebooks/discrete-tickets.html#discrete-билет-11",
       "file": "discrete-tickets.html",
       "theory": null
@@ -1578,7 +1578,7 @@
       "id": "discrete:12",
       "subject": "discrete",
       "n": 12,
-      "title": "Производящие функции и извлечение коэффициента",
+      "title": "Алгебра формальных степенных рядов и метод производящих функций",
       "href": "./notebooks/discrete-tickets.html#discrete-билет-12",
       "file": "discrete-tickets.html",
       "theory": null
@@ -1605,7 +1605,7 @@
       "id": "discrete:15",
       "subject": "discrete",
       "n": 15,
-      "title": "Ожидание, дисперсия и схема Бернулли",
+      "title": "Случайные величины, математическое ожидание, дисперсия и схема испытаний Бернулли",
       "href": "./notebooks/discrete-tickets.html#discrete-билет-15",
       "file": "discrete-tickets.html",
       "theory": null
@@ -1623,7 +1623,7 @@
       "id": "discrete:17",
       "subject": "discrete",
       "n": 17,
-      "title": "Alias-метод дискретного моделирования",
+      "title": "Alias-метод Вокера (Walker's Alias Method) за $O(1)$",
       "href": "./notebooks/discrete-tickets.html#discrete-билет-17",
       "file": "discrete-tickets.html",
       "theory": null
@@ -1632,7 +1632,7 @@
       "id": "discrete:18",
       "subject": "discrete",
       "n": 18,
-      "title": "Моделирование с помощью случайных битов",
+      "title": "Моделирование дискретного распределения из потока случайных бит",
       "href": "./notebooks/discrete-tickets.html#discrete-билет-18",
       "file": "discrete-tickets.html",
       "theory": null
