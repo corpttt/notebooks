@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ru" data-nb-id="matan-kr3" data-nb-title="Матанализ · КР-3" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Матанализ · КР-3: Лопиталь, монотонность, экстремумы, график</title>
+<style>
+:root {
+  --bg: #f7f7f5; --card: #fff; --ink: #1a1a18; --muted: #6a655c;
+  --line: #e4e0d8; --acc: #1f5c4d; --acc2: #8a4b1f; --soft: #e7f2ee;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font: 17px/1.65 "Segoe UI", "Cambria Math", "Segoe UI Symbol", system-ui, sans-serif;
+  color: var(--ink); background: var(--bg);
+}
+header {
+  max-width: var(--nb-col, 42rem); margin: 0 auto; padding: 1.75rem 1.25rem 0.35rem;
+}
+h1 {
+  font-size: 1.85rem; font-weight: 700; letter-spacing: -0.02em;
+  line-height: 1.25; margin: 0 0 0.4rem;
+}
+.note { color: var(--muted); font-size: 0.95rem; margin: 0 0 0.85rem; }
+main { max-width: var(--nb-col, 42rem); margin: 0 auto 3rem; padding: 0 1.25rem; }
+.card {
+  background: transparent; border: none; border-radius: 0;
+  padding: 0.15rem 0 1.5rem; margin: 0 0 0.35rem;
+}
+.prose h1 { font-size: 1.65rem; letter-spacing: -0.02em; margin: 0.15rem 0 0.9rem; }
+.prose h2 {
+  font-size: 1.28rem; font-weight: 700; letter-spacing: -0.015em;
+  margin: 2rem 0 0.65rem; padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--line); color: var(--ink);
+}
+.prose h3 { font-size: 1.08rem; margin: 1.35rem 0 0.45rem; }
+.prose p { margin: 0.65rem 0; }
+.prose ul, .prose ol { margin: 0.45rem 0 0.65rem 1.25rem; padding: 0; }
+.prose li { margin: 0.28rem 0; }
+.prose hr { border: none; border-top: 1px solid var(--line); margin: 1.75rem 0; }
+.prose blockquote {
+  margin: 0.9rem 0; padding: 0.55rem 0 0.55rem 0.95rem;
+  background: transparent; border-left: 3px solid var(--acc); color: var(--muted);
+}
+.prose a { color: var(--acc); }
+table {
+  border-collapse: collapse; width: 100%; margin: 0.75rem 0; font-size: 0.94rem;
+}
+th, td {
+  border: 1px solid var(--line); padding: 0.4rem 0.55rem;
+  text-align: left; vertical-align: top;
+}
+th { background: #f0eee8; }
+code {
+  background: #efece4; padding: 0.05rem 0.3rem; border-radius: 4px; font-size: 0.9em;
+}
+pre {
+  background: #1e1e1e; color: #eee; padding: 0.85rem 1rem;
+  overflow: auto; border-radius: 8px; font-size: 0.88rem;
+}
+.formula-box {
+  margin: 1rem 0; padding: 0.75rem 0.95rem 0.85rem; border-radius: 6px;
+  border: 1px solid color-mix(in srgb, var(--acc) 22%, var(--line));
+  border-left: 3px solid var(--acc);
+  background: color-mix(in srgb, var(--acc) 5%, var(--bg));
+}
+.formula-box-label {
+  font-size: 0.7rem; font-weight: 700; letter-spacing: 0.07em;
+  text-transform: uppercase; color: var(--acc); margin-bottom: 0.3rem;
+}
+.formula-box-body {
+  font-family: "Cambria Math", "Segoe UI Symbol", "Segoe UI", serif;
+  font-size: 1.12rem; line-height: 1.45;
+}
+.fig {
+  margin: 1rem 0; padding: 0.65rem; background: #faf9f6;
+  border: 1px solid var(--line); border-radius: 6px;
+  overflow-x: auto; text-align: center;
+}
+.fig figcaption {
+  color: var(--muted); font-size: 0.88rem; margin-top: 0.35rem; text-align: left;
+}
+.figs { display: grid; gap: 0.65rem; margin: 0.85rem 0; }
+@media (min-width: 640px) { .figs.two { grid-template-columns: 1fr 1fr; } }
+.prose svg { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+html[data-theme="dark"] {
+  --bg: #0d1117; --card: #0d1117; --ink: #e6edf3; --muted: #8b949e; --line: #30363d;
+}
+html[data-theme="dark"] .fig { background: #12171e; }
+.katex-display { margin: 0.85rem 0; overflow-x: auto; overflow-y: hidden; }
+</style>
+<link rel="stylesheet" href="./общее/тетрадь.css?v=92e18c4c">
+<script src="./общее/тетрадь.js?v=92e18c4c" defer></script>
+
+<link rel="stylesheet" href="./vendor/katex/katex.min.css">
+<script defer src="./vendor/katex/katex.min.js"></script>
+<script defer src="./vendor/katex/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false});"></script>
+
+
+  <meta name="theme-color" content="#0d1117">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Тетради">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./site.css?v=13">
+</head>
+<body>
+<header>
+  <h1>Матанализ · КР-3: Лопиталь, монотонность, экстремумы, график</h1>
+  <p class="note">Подготовка к КР-3 · индекс МП-КР3</p>
+</header>
+<main>
+  <div class="card">
+    <div class="prose">
+<h1>Матанализ · КР-3: Лопиталь, монотонность, экстремумы, график (<code>МП-КР3</code>)</h1>
+<p><em>Группа 26.Б83-мм · практика Улицкой А. Ю.</em></p>
+<p><strong>Что в этом файле.</strong> Четыре типа заданий с доски: правило Лопиталя (дифференцирование без ошибок); монотонность; экстремумы и \(\inf/\sup\); полный анализ графика через производную. Для каждого типа — шпаргалка и разобранные задачи с практики.</p>
+<h2 id="оглавление">Оглавление</h2>
+<ul>
+<li><a href="#0-материалы">0. Материалы</a></li>
+<li><a href="#как-готовиться">Как готовиться</a></li>
+<li><a href="#к1-правило-лопиталя-мп-кр3-к1">К1. Правило Лопиталя (<code>МП-КР3-К1</code>)</a></li>
+<li><a href="#к2-монотонность-мп-кр3-к2">К2. Монотонность (<code>МП-КР3-К2</code>)</a></li>
+<li><a href="#к3-экстремумы-и-infsup-мп-кр3-к3">К3. Экстремумы и \(\inf/\sup\) (<code>МП-КР3-К3</code>)</a></li>
+<li><a href="#к4-график-полный-анализ-мп-кр3-к4">К4. График: полный анализ (<code>МП-КР3-К4</code>)</a></li>
+</ul>
+<hr>
+<h2 id="0-материалы">0. Материалы</h2>
+<ul>
+<li>Темы КР-3 (фото): <a href="материалы/практика-Б83/кр3-темы-доска.png"><code>материалы/практика-Б83/кр3-темы-доска.png</code></a>.</li>
+<li>Запись практики (Лопиталь → экстремумы → выпуклость → асимптоты → план графика): <a href="материалы/практика-Б83/практика-экстремумы-график.pdf"><code>материалы/практика-Б83/практика-экстремумы-график.pdf</code></a>.</li>
+<li>Уже разобрано в <a href="тетрадь-практика.md"><code>тетрадь-практика.md</code></a>: <code>МП-П8</code> (Лопиталь, монотонность, неравенства).</li>
+<li>Теория: <a href="тетрадь-теория.md"><code>тетрадь-теория.md</code></a> — <code>МТ-§21</code> (экстремумы, Ферма); производные — <code>МТ-§19</code>–<code>МТ-§20</code>.</li>
+<li>Плотная шпаргалка A4: <a href="matan-cheat.html"><code>шпаргалка-A4.html</code></a>.</li>
+</ul>
+<hr>
+<h2 id="как-готовиться">Как готовиться</h2>
+<ol>
+<li>На КР <strong>дифференцирование</strong> — отдельная оценка внутри Лопиталя: таблица + частное + сложная + \(u^v\) должны идти автоматически.</li>
+<li>Для монотонности / экстремумов всегда рисуй <strong>знаки \(f'\)</strong> на оси (критические точки → интервалы → выводы).</li>
+<li>Для \(\inf/\sup\) на промежутке: критические точки <strong>и</strong> пределы/значения на концах.</li>
+<li>Для графика иди по <strong>плану из К4</strong> сверху вниз — не прыгай к эскизу сразу.</li>
+</ol>
+<hr>
+<h2 id="к1-правило-лопиталя-мп-кр3-к1">К1. Правило Лопиталя (<code>МП-КР3-К1</code>)</h2>
+<h3 id="шпаргалка">Шпаргалка</h3>
+<p><strong>Условия.</strong> \(f,g\) дифференцируемы в проколотой окрестности \(a\), \(g'\neq 0\), и либо \(\lim f=\lim g=0\), либо \(\lim f=\lim g=\infty\). Если существует \(\lim\dfrac{f'}{g'}=A\), то \(\lim\dfrac{f}{g}=A\).</p>
+<p><em>Своими словами.</em> При \(\dfrac00\) или \(\dfrac\infty\infty\) можно заменить числитель и знаменатель на производные — <strong>если</strong> предел отношения производных существует.</p>
+<p><strong>Осторожно.</strong></p>
+<ul>
+<li>Нет неопределённости — Лопиталь <strong>не</strong> применяют.</li>
+<li>Если \(\lim f'/g'\) не существует, из этого <strong>не</strong> следует, что нет \(\lim f/g\).</li>
+<li>\(\infty-\infty\) сначала к <strong>одной дроби</strong>.</li>
+<li>\(0\cdot\infty\): часто \(\dfrac{\text{лог}}{1/\text{основание}}\) или наоборот.</li>
+</ul>
+<h3 id="задача-а-dfrac00-в-точке">Задача А · \(\dfrac00\) в точке</h3>
+<p><strong>Задача.</strong> \(\displaystyle\lim_{x\to 1}\frac{x^5-3x^2+7x-5}{x^4-5x+4}\).</p>
+<p><strong>Решение.</strong> Подстановка: \(\dfrac00\). Лопиталь:</p>
+<p>\[
+\lim_{x\to 1}\frac{5x^4-6x+7}{4x^3-5}=\frac{5-6+7}{4-5}=\frac{6}{-1}=-6.
+\]</p>
+<p><strong>Ответ.</strong> \(-6\).</p>
+<p><strong>Где легко ошибиться.</strong> Ошибка в производной: у \(7x\) производная \(7\), у \(x^4\) — \(4x^3\); в знаменателе не забыть \(-5\).</p>
+<h3 id="задача-b-infty-infty-дробь-два-раза">Задача B · \(\infty-\infty\) → дробь, два раза</h3>
+<p><strong>Задача.</strong> \(\displaystyle\lim_{x\to 1}\Bigl(\frac{1}{\ln x}-\frac{1}{x-1}\Bigr)\).</p>
+<p><strong>Решение.</strong></p>
+<ol>
+<li>\(\dfrac{x-1-\ln x}{(x-1)\ln x}\) — снова \(\dfrac00\).</li>
+<li>Один раз: \(\dfrac{1-1/x}{\ln x+1-1/x}\) — ещё \(\dfrac00\).</li>
+<li>Второй раз: \(\dfrac{1/x^2}{1/x+1/x^2}\Big|_{x=1}=\dfrac{1}{1+1}=\dfrac12\).</li>
+</ol>
+<p><strong>Проверка.</strong> При \(x=1{,}001\) выражение \(\approx 0{,}4999\).</p>
+<p><strong>Ответ.</strong> \(\dfrac12\).</p>
+<h3 id="задача-c-0-cdot-infty">Задача C · \(0\cdot\infty\)</h3>
+<p><strong>Задача.</strong> \(\displaystyle\lim_{x\to 0+}x\ln x\).</p>
+<p><strong>Решение.</strong> \(\dfrac{\ln x}{1/x}\) — \(\dfrac{-\infty}{+\infty}\). Лопиталь: \(\dfrac{1/x}{-1/x^2}=-x\to 0\).</p>
+<p><strong>Ответ.</strong> \(0\).</p>
+<h3 id="задача-d-0-0-через-экспоненту">Задача D · \(0^0\) через экспоненту</h3>
+<p><strong>Задача.</strong> \(\displaystyle\lim_{x\to 0+}(\arcsin x)^{\operatorname{tg} x}\).</p>
+<p><strong>Решение.</strong> \(e^{\operatorname{tg} x\cdot\ln\arcsin x}\). Показатель \(\dfrac{\ln\arcsin x}{\operatorname{ctg} x}\). Эквивалентности: \(\arcsin x\sim x\), \(\operatorname{ctg} x\sim 1/x\), значит показатель \(\sim x\ln x\to 0\). Итого \(e^0=1\).</p>
+<p><strong>Ответ.</strong> \(1\).</p>
+<hr>
+<h2 id="к2-монотонность-мп-кр3-к2">К2. Монотонность (<code>МП-КР3-К2</code>)</h2>
+<h3 id="шпаргалка">Шпаргалка</h3>
+<p>Пусть \(f\) непрерывна на \([a,b]\) и дифференцируема на \((a,b)\).</p>
+<ol>
+<li>\(f\) не убывает (не возрастает) на \([a,b]\) \(\iff\) \(f'\ge 0\) (соответственно \(f'\le 0\)) всюду на \((a,b)\).</li>
+<li>Достаточно для <strong>строгого</strong> возрастания: \(f'&gt;0\) на \((a,b)\) (аналогично \(f'&lt;0\) для убывания).</li>
+</ol>
+<p><em>Своими словами.</em> Знак производной говорит, куда смотрит касательная; по нему читают рост/убывание.</p>
+<p><strong>Неравенства через монотонность.</strong> Строят \(F=\text{лев}-\text{прав}\), смотрят \(F(a)\) и знак \(F'\).</p>
+<h3 id="задача-а-интервалы-для-x-ln-x">Задача А · интервалы для \(x/\ln x\)</h3>
+<p><strong>Задача.</strong> Найти интервалы возрастания и убывания \(f(x)=\dfrac{x}{\ln x}\) на \((0,1)\cup(1,+\infty)\).</p>
+<p><strong>Решение.</strong></p>
+<ol>
+<li>\(f'(x)=\dfrac{\ln x-1}{(\ln x)^2}\). Знаменатель \(&gt;0\) на области.</li>
+<li>\(f'&gt;0\iff\ln x&gt;1\iff x&gt;e\).</li>
+<li>\(f'&lt;0\iff x&lt;e\) (с дыркой \(x=1\)).</li>
+</ol>
+<p><strong>Ответ.</strong> Строго убывает на \((0,1)\cup(1,e]\), строго возрастает на \([e,+\infty)\).</p>
+<h3 id="задача-b-доказать-ln-1-x-lt-x">Задача B · доказать \(\ln(1+x)&lt;x\)</h3>
+<p><strong>Задача.</strong> Доказать \(\ln(1+x)&lt;x\) для всех \(x&gt;0\).</p>
+<p><strong>Решение.</strong></p>
+<ol>
+<li>\(F(x)=\ln(1+x)-x\). Нужно \(F(x)&lt;0\) при \(x&gt;0\).</li>
+<li>\(F(0)=0\).</li>
+<li>\(F'(x)=\dfrac{1}{1+x}-1=-\dfrac{x}{1+x}&lt;0\) при \(x&gt;0\) ⇒ \(F\) строго убывает на \([0,+\infty)\).</li>
+<li>Значит при \(x&gt;0\) имеем \(F(x)&lt;F(0)=0\).</li>
+</ol>
+<p><strong>Ответ.</strong> Неравенство доказано.</p>
+<hr>
+<h2 id="к3-экстремумы-и-inf-sup-мп-кр3-к3">К3. Экстремумы и \(\inf/\sup\) (<code>МП-КР3-К3</code>)</h2>
+<h3 id="шпаргалка">Шпаргалка</h3>
+<p><strong>Локальный строгий max</strong> в \(x_0\): в некоторой проколотой окрестности \(f(x)&lt;f(x_0)\). Для min — наоборот. Точки max/min — <strong>точки экстремума</strong>.</p>
+<p><strong>Необходимое условие (Ферма).</strong> Если \(x_0\) — внутренний экстремум и существует \(f'(x_0)\), то \(f'(x_0)=0\).</p>
+<p><em>Обратное неверно:</em> \(x^3\), \(f'(0)=0\), экстремума нет.</p>
+<p><strong>Стационарная точка:</strong> \(f'(x_0)=0\).<br>
+<strong>Критическая точка:</strong> \(f'(x_0)=0\) <strong>или</strong> \(f\) не дифференцируема в \(x_0\).<br>
+Экстремумы ищут <strong>только среди критических</strong>.</p>
+<p><strong>Первое достаточное (знак \(f'\)).</strong> \(f\) непрерывна в \(x_0\), дифференцируема около (кроме, возможно, самой точки):</p>
+<ul>
+<li>\(f'&lt;0\) слева и \(f'&gt;0\) справа ⇒ строгий <strong>min</strong>;</li>
+<li>\(f'&gt;0\) слева и \(f'&lt;0\) справа ⇒ строгий <strong>max</strong>;</li>
+<li>знак не меняется ⇒ экстремума нет.</li>
+</ul>
+<p><strong>Второе достаточное (высшие производные).</strong> Если \(f'(x_0)=\cdots=f^{(n-1)}(x_0)=0\), \(f^{(n)}(x_0)\neq 0\):</p>
+<ul>
+<li>\(n\) чётно и \(f^{(n)}(x_0)&gt;0\) ⇒ строгий <strong>min</strong>;</li>
+<li>\(n\) чётно и \(f^{(n)}(x_0)&lt;0\) ⇒ строгий <strong>max</strong>;</li>
+<li>\(n\) нечётно ⇒ экстремума нет.</li>
+</ul>
+<p><strong>\(\inf/\sup\) на промежутке \(\langle a,b\rangle\).</strong> Если критические точки \(x_1,\ldots,x_n\) на \((a,b)\) найдены и существуют \(f(a+)\), \(f(b-)\) (и значения на концах, если концы входят в область):</p>
+<p>\[
+\inf f=\min\{f(a+),\,f(x_1),\ldots,f(x_n),\,f(b-)\},\qquad
+\sup f=\max\{\ldots\}
+\]</p>
+<p>(при необходимости среди значений могут быть \(\pm\infty\) — тогда \(\inf/\sup\) бесконечны).</p>
+<h3 id="задача-а-inf-sup-на-отрезке">Задача А · \(\inf,\sup\) на отрезке</h3>
+<p><strong>Задача.</strong> \(f(x)=x-2\sqrt{x}\) на \([0,5]\). Найти \(\inf f\) и \(\sup f\).</p>
+<p><strong>Решение.</strong></p>
+<ol>
+<li>\(f'(x)=1-\dfrac{1}{\sqrt{x}}=0\iff\sqrt{x}=1\iff x=1\) (на \((0,5]\); в \(0\) смотрим отдельно как конец).</li>
+<li>\(f(1)=1-2=-1\), \(f(0)=0\), \(f(5)=5-2\sqrt5\).</li>
+<li>\(5-2\sqrt5&gt;0\) (т.к. \(\sqrt5&lt;2{,}5\)), значит минимум \(-1\), максимум \(5-2\sqrt5\).</li>
+</ol>
+<p><strong>Ответ.</strong> \(\inf f=\min f=f(1)=-1\), \(\sup f=\max f=5-2\sqrt5\).</p>
+<h3 id="задача-b-открытый-луч-и-пределы">Задача B · открытый луч и пределы</h3>
+<p><strong>Задача.</strong> \(f(x)=\dfrac{e^{-1/x}}{x}\) на \((0,+\infty)\). Найти \(\inf,\sup\).</p>
+<p><strong>Решение.</strong></p>
+<ol>
+<li>\(f'(x)=\dfrac{e^{-1/x}}{x^2}\Bigl(\dfrac1x-1\Bigr)=0\iff x=1\).</li>
+<li>\(f(1)=\dfrac1e\).</li>
+<li>\(\lim_{x\to+\infty}f(x)=0\); \(\lim_{x\to 0+}f(x)=0\) (Лопиталь / замена \(t=1/x\to+\infty\): \(\dfrac{t}{e^{t}}\to 0\)).</li>
+<li>На \((0,1)\) имеем \(f'&lt;0\)? При \(x&lt;1\): \(\frac1x-1&gt;0\), \(f'&gt;0\); при \(x&gt;1\): \(f'&lt;0\). Значит max в \(x=1\), к концам \(f\to 0\).</li>
+</ol>
+<p><strong>Ответ.</strong> \(\sup f=\dfrac1e\) (достигается), \(\inf f=0\) (не достигается).</p>
+<h3 id="задача-c-знаки-f-три-экстремума">Задача C · знаки \(f'\), три экстремума</h3>
+<p><strong>Задача.</strong> Найти точки локальных экстремумов \(f(x)=\dfrac34 x^4-x^3-9x^2+7\).</p>
+<p><strong>Решение.</strong></p>
+<ol>
+<li>\(f'(x)=3x^3-3x^2-18x=3x(x^2-x-6)=3x(x-3)(x+2)\).</li>
+<li>Критические: \(x=-2,0,3\).</li>
+<li>Знаки \(f'\): на \((-\infty,-2)\) минус; \((-2,0)\) плюс; \((0,3)\) минус; \((3,+\infty)\) плюс.</li>
+<li>Итого: \(-2\) и \(3\) — строгие min; \(0\) — строгий max.</li>
+</ol>
+<p><strong>Ответ.</strong> Лок. min в \(-2\) и \(3\); лок. max в \(0\).</p>
+<hr>
+<h2 id="к4-график-полный-анализ-мп-кр3-к4">К4. График: полный анализ (<code>МП-КР3-К4</code>)</h2>
+<h3 id="план-исследования-f">План исследования \(f\)</h3>
+<ol>
+<li>Область определения, точки разрыва, пересечения с осями.</li>
+<li>Чётность / нечётность, периодичность, знак.</li>
+<li>Значения / односторонние пределы на границе области.</li>
+<li>Асимптоты (вертикальные, наклонные / горизонтальные).</li>
+<li>Промежутки монотонности, точки экстремума (\(f'\)).</li>
+<li>Промежутки выпуклости, точки перегиба (\(f''\)).</li>
+<li>Эскиз графика.</li>
+</ol>
+<h3 id="асимптоты">Асимптоты</h3>
+<p><strong>Вертикальная</strong> \(x=x_0\): хотя бы один из пределов \(f(x_0\pm)=\pm\infty\). Бывают только в точках разрыва <strong>II рода</strong>.</p>
+<p><strong>Наклонная</strong> \(y=kx+b\) при \(x\to+\infty\) (аналогично \(-\infty\)):</p>
+<p>\[
+k=\lim_{x\to+\infty}\frac{f(x)}{x},\qquad b=\lim_{x\to+\infty}\bigl(f(x)-kx\bigr)
+\]</p>
+<p>(если оба предела конечны). При \(k=0\) это <strong>горизонтальная</strong> \(y=b\), равносильно \(\lim f(x)=b\).</p>
+<h3 id="выпуклость-и-перегиб">Выпуклость и перегиб</h3>
+<p><strong>Выпуклая</strong> (\(\cup\)): \(f(tx_1+(1-t)x_2)\le t f(x_1)+(1-t)f(x_2)\). Если \(\ge\) — <strong>вогнутая</strong> (\(\cap\)).</p>
+<p><strong>Критерий:</strong> при дважды дифференцируемой \(f\) на интервале<br>
+\(f\) выпукла \(\iff f''\ge 0\); вогнута \(\iff f''\le 0\).</p>
+<p><strong>Точка перегиба</strong> \(x_0\): \(f\) непрерывна в \(x_0\), и при переходе через \(x_0\) меняется направление выпуклости. Нужна непрерывность: у \(\operatorname{arctg}(1/x)\) в нуле разрыв — перегиба там <strong>нет</strong>, хотя \(f''\) меняет знак.</p>
+<h3 id="задача-а-перегиб">Задача А · перегиб</h3>
+<p><strong>Задача.</strong> \(f(x)=e^{\operatorname{arctg} x}\). Найти промежутки выпуклости и точку перегиба.</p>
+<p><strong>Решение.</strong></p>
+<ol>
+<li>\(f'(x)=\dfrac{e^{\operatorname{arctg} x}}{1+x^2}\).</li>
+<li>\(f''(x)=\dfrac{e^{\operatorname{arctg} x}(1-2x)}{(1+x^2)^2}\).</li>
+<li>Знак \(f''\) = знак \(1-2x\): \(f''&gt;0\) при \(x&lt;\frac12\) (выпукла), \(f''&lt;0\) при \(x&gt;\frac12\) (вогнута).</li>
+<li>\(x=\frac12\) — точка перегиба.</li>
+</ol>
+<p><strong>Ответ.</strong> Выпукла на \(\bigl(-\infty,\frac12\bigr]\), вогнута на \(\bigl[\frac12,+\infty\bigr)\); перегиб в \(\frac12\).</p>
+<h3 id="задача-b-асимптоты">Задача B · асимптоты</h3>
+<p><strong>Задача.</strong> \(f(x)=x\sin\dfrac1x\). Найти асимптоты.</p>
+<p><strong>Решение.</strong></p>
+<ol>
+<li>При \(x\to 0\): \(f(x)\to 0\) — вертикальной асимптоты нет.</li>
+<li>\(k=\lim\dfrac{f(x)}{x}=\lim\sin\dfrac1x\) при \(x\to\infty\) не существует? Нет: \(\sin(1/x)\to\sin 0=0\), значит \(k=0\).</li>
+<li>\(b=\lim f(x)=\lim x\sin(1/x)=1\) (замена \(t=1/x\to 0\), \(\dfrac{\sin t}{t}\to 1\)).</li>
+</ol>
+<p><strong>Ответ.</strong> Горизонтальная асимптота \(y=1\) при \(x\to\pm\infty\); вертикальных нет.</p>
+<h3 id="задача-c-наклонная-схема">Задача C · наклонная (схема)</h3>
+<p><strong>Задача.</strong> \(f(x)=x\cdot 2^{1/x^2}\). Найти асимптоты при \(x\to\infty\).</p>
+<p><strong>Решение (схема).</strong></p>
+<ol>
+<li>При \(x\to 0\): \(2^{1/x^2}\to+\infty\), \(f(x)\to+\infty\) — смотреть вертикаль/поведение у нуля отдельно по односторонним.</li>
+<li>\(k=\lim 2^{1/x^2}=2^0=1\).</li>
+<li>\(b=\lim\bigl(x\cdot 2^{1/x^2}-x\bigr)=\lim\dfrac{2^{1/x^2}-1}{1/x}\) — \(\dfrac00\); дальше Лопиталь / \(\sim\ln2\cdot\dfrac{1}{x^2}\).</li>
+</ol>
+<p>(Полный счёт \(b\) на КР — аккуратно довести до числа; главный навык — правильно выписать \(k\) и \(b\).)</p>
+<hr>
+<blockquote>
+<p>⚡ <strong>Быстрый тест:</strong> в чат <code>тест МП-КР3</code> — Лопиталь · знаки \(f'\) · \(\inf/\sup\) · план графика · перегиб / асимптоты</p>
+</blockquote>
+    </div>
+  </div>
+</main>
+  <script src="./site.js?v=13"></script>
+</body>
+</html>

@@ -98,6 +98,7 @@ const PRECACHE = [
   "./matan-exam.html",
   "./matan-kr1.html",
   "./matan-kr2.html",
+  "./matan-kr3.html",
   "./matan-practice.html",
   "./matan-theory.html",
   "./review/cards-exam.json",

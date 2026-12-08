@@ -9,97 +9,42 @@
 <script defer src="./vendor/katex/contrib/auto-render.min.js"
   onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});"></script>
 <style>
-:root {
-  --ink: #111;
-  --muted: #444;
-  --rule: #bbb;
-  --bg: #fff;
-}
+:root { --ink:#111; --muted:#555; --rule:#bbb; --bg:#fff; }
 * { box-sizing: border-box; }
 html, body {
-  margin: 0;
-  padding: 0;
-  background: var(--bg);
-  color: var(--ink);
-  font: 8.2pt/1.22 "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  margin: 0; padding: 0; background: var(--bg); color: var(--ink);
+  font: 8pt/1.2 "Segoe UI", "Helvetica Neue", Arial, sans-serif;
 }
-.wrap {
-  max-width: 210mm;
-  margin: 0 auto;
-  padding: 6mm 5mm 8mm;
-}
-h1 {
-  font-size: 11pt;
-  margin: 0 0 1.5mm;
-  letter-spacing: 0.02em;
-  text-align: center;
-  font-weight: 700;
-}
-.sub {
-  text-align: center;
-  font-size: 7pt;
-  color: var(--muted);
-  margin: 0 0 2.5mm;
-}
-.columns {
-  column-count: 3;
-  column-gap: 3.2mm;
-  column-rule: 0.3pt solid var(--rule);
-}
-section {
-  break-inside: avoid;
-  margin: 0 0 2.2mm;
-  padding: 0 0 1.4mm;
-  border-bottom: 0.3pt solid #ddd;
-}
+.wrap { max-width: 210mm; margin: 0 auto; padding: 5mm 4.5mm 6mm; }
+h1 { font-size: 10pt; margin: 0 0 1mm; text-align: center; font-weight: 700; }
+.sub { text-align: center; font-size: 6.5pt; color: var(--muted); margin: 0 0 2mm; }
+.columns { column-count: 3; column-gap: 3mm; column-rule: 0.3pt solid var(--rule); }
+section { break-inside: avoid; margin: 0 0 2mm; padding: 0 0 1.2mm; border-bottom: 0.3pt solid #ddd; }
 section:last-child { border-bottom: 0; }
 h2 {
-  font-size: 8pt;
-  margin: 0 0 0.8mm;
-  padding: 0;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  font-size: 7.5pt; margin: 0 0 0.7mm; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.03em;
 }
-p, li { margin: 0 0 0.6mm; }
-ul { margin: 0; padding-left: 2.8mm; }
-li { margin-bottom: 0.35mm; }
-.k { font-weight: 700; }
-.tiny { font-size: 7.2pt; color: var(--muted); }
-.katex { font-size: 0.95em !important; }
-.katex-display { margin: 0.4mm 0 !important; }
-.katex-display > .katex { font-size: 0.9em !important; }
-.block {
-  margin: 0.5mm 0;
-}
-.hint {
-  border-left: 1.2pt solid #888;
-  padding-left: 1.5mm;
-  margin: 0.6mm 0;
-}
-.noprint { margin-top: 4mm; font-size: 8pt; color: var(--muted); }
+.row { margin: 0 0 0.25mm; }
+.katex { font-size: 0.92em !important; }
+.katex-display { margin: 0.3mm 0 !important; }
+.katex-display > .katex { font-size: 0.86em !important; }
+.u { color: var(--muted); }
+.note { font-size: 6.8pt; color: var(--muted); margin: 0.4mm 0 0.6mm; }
+.noprint { margin-top: 3mm; font-size: 7.5pt; color: var(--muted); }
 @media print {
   @page { size: A4; margin: 5mm; }
-  html, body { font-size: 6.7pt; line-height: 1.18; }
+  html, body { font-size: 6.5pt; line-height: 1.15; }
   .wrap { max-width: none; padding: 0; }
-  .columns { column-count: 3; column-gap: 2.6mm; }
-  h1 { font-size: 9pt; margin-bottom: 1mm; }
-  .sub { font-size: 6pt; margin-bottom: 1.5mm; }
-  h2 { font-size: 6.8pt; }
-  .tiny { font-size: 6pt; }
-  .katex { font-size: 0.88em !important; }
-  .katex-display > .katex { font-size: 0.84em !important; }
-  section { margin-bottom: 1.6mm; padding-bottom: 1mm; }
-  .noprint { display: none !important; }
-  a { color: inherit; text-decoration: none; }
+  .columns { column-count: 3; column-gap: 2.4mm; }
+  h1 { font-size: 8.5pt; }
+  .sub, .noprint { display: none !important; }
+  h2 { font-size: 6.6pt; }
+  .katex { font-size: 0.86em !important; }
+  section { margin-bottom: 1.4mm; padding-bottom: 0.9mm; }
 }
-@media screen and (max-width: 900px) {
-  .columns { column-count: 2; }
-}
-@media screen and (max-width: 560px) {
-  .columns { column-count: 1; }
-  .wrap { padding: 3mm; }
-}
+@media screen and (max-width: 900px) { .columns { column-count: 2; } }
+@media screen and (max-width: 560px) { .columns { column-count: 1; } }
 </style>
   <meta name="theme-color" content="#0d1117">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -112,157 +57,144 @@ li { margin-bottom: 0.35mm; }
 </head>
 <body>
 <div class="wrap">
-<h1>Матанализ · шпаргалка (A4)</h1>
-<p class="sub">Плотная выжимка формул и ходов · печать: Ctrl+P · поля ~5&nbsp;мм · 3 колонки</p>
+<h1>Матанализ · шпаргалка</h1>
+<p class="sub">как на листе · печать Ctrl+P · A4 · масштаб 100%</p>
 
 <div class="columns">
 
 <section>
-<h2>1. Эквивалентности \(x\to0\)</h2>
-<p>\(f\sim g \iff f/g\to1\). Менять только в <span class="k">произведении/частном</span>.</p>
-<p class="block">
-\(\sin x\sim\operatorname{tg}x\sim\arcsin x\sim\operatorname{arctg}x\sim x\)<br>
-\(1-\cos x\sim x^2/2,\quad 1-\cos ax\sim a^2x^2/2\)<br>
-\(e^x-1\sim x,\quad a^x-1\sim x\ln a\)<br>
-\(\ln(1+x)\sim x,\quad \log_a(1+x)\sim x/\ln a\)<br>
-\((1+x)^\alpha-1\sim\alpha x,\quad \sqrt[n]{1+x}-1\sim x/n\)
-</p>
-<p class="hint"><span class="k">Нельзя</span> в сумме/разности, если главные части сокращаются: \(x+1\sim x\), но \((x+1)-x=1\).</p>
-<p><span class="k">Разность → произведение:</span> \(\operatorname{tg}x-\sin x=\operatorname{tg}x(1-\cos x)\); \(\sin x-\operatorname{tg}x=\sin x(\cos x-1)/\cos x\).</p>
-<p>\(f\sim g\Rightarrow f-g=o(g)\); \(f=g+o(g)\Rightarrow f\sim g\).</p>
+<h2>Преобразования · \(o\)</h2>
+<p class="note">при \(x\to 0\)</p>
+<div class="row">\(\sin x = x + o(x)\)</div>
+<div class="row">\(\operatorname{tg} x = x + o(x)\)</div>
+<div class="row">\(\cos x = 1 - \dfrac{x^2}{2} + o(x^2)\)</div>
+<div class="row">\(e^x = 1 + x + o(x)\)</div>
+<div class="row">\(\ln(1+x) = x + o(x)\)</div>
+<div class="row">\(\arcsin x = x + o(x)\)</div>
+<div class="row">\(\operatorname{arctg} x = x + o(x)\)</div>
+<div class="row">\(a^x = 1 + x\ln a + o(x)\)</div>
+<div class="row">\(\log_a(1+x) = \dfrac{x}{\ln a} + o(x)\)</div>
+<div class="row">\((1+x)^\alpha = 1 + \alpha x + o(x)\)</div>
 </section>
 
 <section>
-<h2>2. Степень \(1^\infty\)</h2>
-<p>\(f^g=e^{g\ln f}\). Если \(f\to1\): \(\ln f=\ln(1+(f-1))\sim f-1\).</p>
-<p>Показатель \(g\ln f\) — <span class="k">произведение</span>: там ∼ законна.</p>
-<p class="tiny">Ход: найти \(\lim g\ln f=L\) ⇒ ответ \(e^L\) (или \(0/\infty\) если \(L=\pm\infty\)).</p>
+<h2>Свойства \(o\)</h2>
+<div class="row">1. \(f_1=o(g),\ f_2=o(g)\Rightarrow f_1\pm f_2=o(g)\)</div>
+<div class="row">2. \(f=o(g)\Rightarrow f\cdot h=o(gh)\)</div>
+<div class="row">3. \(h\) ограничена \(\Rightarrow f\cdot h=o(g)\)</div>
+<div class="row">4. \(f=o(g),\ g=o(h)\Rightarrow f=o(h);\ o(o(h))=o(h)\)</div>
+<div class="row">5. \(f=o(g_1),\ g_1\sim g_2\Rightarrow f=o(g_2)\)</div>
 </section>
 
 <section>
-<h2>3. О-малое</h2>
-<p>\(f=o(g)\iff f/g\to0\) (если \(g\neq0\)). Читать только слева направо.</p>
-<p>\(o(g)\pm o(g)=o(g)\) <span class="k">(не 0!)</span>; \(c\cdot o(g)=o(g)\); \(o(o(g))=o(g)\); \(fh=o(gh)\); \(f=o(1)\iff f\to0\); \(\lim f=A\iff f=A+o(1)\).</p>
-<p>Если \(f=o(g_1)\) и \(g_1\sim g_2\), то \(f=o(g_2)\) (напр. \(o(\arcsin x)=o(x)\)).</p>
-<p class="block"><span class="k">Коротко \(+o\):</span><br>
-\(e^x=1+x+o(x),\ \ln(1+x)=x+o(x),\ \sin x=x+o(x)\)<br>
-\(\cos x=1-x^2/2+o(x^2),\ (1+x)^\alpha=1+\alpha x+o(x)\)
-</p>
-<p class="hint">После вычитания осталось одно \(o(x^k)\), а делишь на \(x^n\) (\(n>k\)) — точности мало → Тейлор.</p>
+<h2>Эквивалентность</h2>
+<p class="note">при \(x\to 0\); менять в произведении/частном</p>
+<div class="row">\(\sin x\sim x,\quad \operatorname{tg} x\sim x\)</div>
+<div class="row">\(\arcsin x\sim x,\quad \operatorname{arctg} x\sim x\)</div>
+<div class="row">\(1-\cos x\sim\dfrac{x^2}{2}\)</div>
+<div class="row">\(\ln(1+x)\sim x,\quad \log_a(1+x)\sim\dfrac{x}{\ln a}\)</div>
+<div class="row">\(e^x-1\sim x,\quad a^x-1\sim x\ln a\)</div>
+<div class="row">\((1+x)^\alpha-1\sim\alpha x\)</div>
 </section>
 
 <section>
-<h2>4. Маклорен (\(x\to0\))</h2>
-<p class="block">
-\(e^x=1+x+\dfrac{x^2}{2!}+\dfrac{x^3}{3!}+\cdots+\dfrac{x^n}{n!}+o(x^n)\)<br>
-\(\sin x=x-\dfrac{x^3}{3!}+\dfrac{x^5}{5!}-\cdots+o(x^{2n+2})\)<br>
-\(\cos x=1-\dfrac{x^2}{2!}+\dfrac{x^4}{4!}-\cdots+o(x^{2n+1})\)<br>
-\(\ln(1+x)=x-\dfrac{x^2}{2}+\dfrac{x^3}{3}-\cdots+(-1)^{n-1}\dfrac{x^n}{n}+o(x^n)\)<br>
-\(\operatorname{arctg}x=x-\dfrac{x^3}{3}+\dfrac{x^5}{5}-\cdots+o(x^{2n+2})\)<br>
-\(\arcsin x=x+\dfrac{x^3}{6}+\dfrac{3x^5}{40}+\cdots+o(x^{2n+2})\)<br>
-\((1+x)^p=1+px+\dfrac{p(p-1)}{2!}x^2+\dfrac{p(p-1)(p-2)}{3!}x^3+\cdots+o(x^n)\)<br>
-\(\operatorname{tg}x=x+\dfrac{x^3}{3}+\dfrac{2x^5}{15}+o(x^6)\)
-</p>
-<p class="tiny">Частые \(p\): \(\sqrt{1+u}=1+\frac u2-\frac{u^2}{8}+o(u^2)\); \(\sqrt[3]{1+u}=1+\frac u3-\frac{u^2}{9}+o(u^2)\); \((1+u)^{-1}=1-u+u^2+o(u^2)\).</p>
-<p>Тейлор в \(x_0\): \(f(x)=\sum_{k=0}^{n}\dfrac{f^{(k)}(x_0)}{k!}(x-x_0)^k+o((x-x_0)^n)\).</p>
+<h2>Замечательные пределы</h2>
+<div class="row">\(\dfrac{\sin x}{x}\to 1\)</div>
+<div class="row">\(\dfrac{1-\cos x}{x^2}\to\dfrac12\)</div>
+<div class="row">\(\dfrac{e^x-1}{x}\to 1\)</div>
+<div class="row">\(\dfrac{\ln(1+x)}{x}\to 1\)</div>
+<div class="row">\(\dfrac{\log_a(1+x)}{x}\to\dfrac{1}{\ln a}\)</div>
+<div class="row">\(\dfrac{(1+x)^\alpha-1}{x}\to\alpha\)</div>
+<div class="row">\(\bigl(1+\dfrac1n\bigr)^n\to e\)</div>
+<div class="row">\(\dfrac{\sin ax}{x}\to a,\quad \dfrac{\sin ax}{\sin bx}\to\dfrac ab\)</div>
 </section>
 
 <section>
-<h2>5. Правила разложения</h2>
-<ul>
-<li><span class="k">Сумма:</span> оба до \(o(x^n)\), сложить.</li>
-<li><span class="k">Произведение:</span> оба до \(o(x^n)\), умножить, отбросить степень \(>n\).</li>
-<li><span class="k">Сложная \(f(g)\):</span> \(g\to0\); подставить разложение \(g\) в \(f\); иначе выделить \(g=c+h\), \(h\to0\).</li>
-</ul>
-<p>Чётная → только чётные степени, остаток можно \(o(x^{2n+1})\); нечётная → наоборот.</p>
+<h2>Производные</h2>
+<p class="note">справа — если аргумент \(u=u(x)\), умножить на \(u'\)</p>
+<div class="row">\(f'(x_0)=\lim\limits_{x\to x_0}\dfrac{f(x)-f(x_0)}{x-x_0}\)</div>
+<div class="row">\((c)'=0\)</div>
+<div class="row">\((x^\alpha)'=\alpha x^{\alpha-1}\) <span class="u">· \((u^\alpha)'=\alpha u^{\alpha-1}u'\)</span></div>
+<div class="row">\((a^x)'=a^x\ln a\) <span class="u">· \((a^u)'=a^u\ln a\cdot u'\)</span></div>
+<div class="row">\((e^x)'=e^x\) <span class="u">· \((e^u)'=e^u u'\)</span></div>
+<div class="row">\((\ln x)'=\dfrac1x\) <span class="u">· \((\ln u)'=\dfrac{u'}{u}\)</span></div>
+<div class="row">\((\log_a x)'=\dfrac{1}{x\ln a}\) <span class="u">· \((\log_a u)'=\dfrac{u'}{u\ln a}\)</span></div>
+<div class="row">\((\sin x)'=\cos x\) <span class="u">· \((\sin u)'=\cos u\cdot u'\)</span></div>
+<div class="row">\((\cos x)'=-\sin x\) <span class="u">· \((\cos u)'=-\sin u\cdot u'\)</span></div>
+<div class="row">\((\operatorname{tg} x)'=\dfrac{1}{\cos^2 x}\) <span class="u">· \((\operatorname{tg} u)'=\dfrac{u'}{\cos^2 u}\)</span></div>
+<div class="row">\((\operatorname{ctg} x)'=-\dfrac{1}{\sin^2 x}\) <span class="u">· \((\operatorname{ctg} u)'=-\dfrac{u'}{\sin^2 u}\)</span></div>
+<div class="row">\((\arcsin x)'=\dfrac{1}{\sqrt{1-x^2}}\) <span class="u">· \((\arcsin u)'=\dfrac{u'}{\sqrt{1-u^2}}\)</span></div>
+<div class="row">\((\arccos x)'=-\dfrac{1}{\sqrt{1-x^2}}\) <span class="u">· \((\arccos u)'=-\dfrac{u'}{\sqrt{1-u^2}}\)</span></div>
+<div class="row">\((\operatorname{arctg} x)'=\dfrac{1}{1+x^2}\) <span class="u">· \((\operatorname{arctg} u)'=\dfrac{u'}{1+u^2}\)</span></div>
+<div class="row">\((\operatorname{arcctg} x)'=-\dfrac{1}{1+x^2}\) <span class="u">· \((\operatorname{arcctg} u)'=-\dfrac{u'}{1+u^2}\)</span></div>
+<div class="row">\((\operatorname{sh} x)'=\operatorname{ch} x\) <span class="u">· \((\operatorname{sh} u)'=\operatorname{ch} u\cdot u'\)</span></div>
+<div class="row">\((\operatorname{ch} x)'=\operatorname{sh} x\) <span class="u">· \((\operatorname{ch} u)'=\operatorname{sh} u\cdot u'\)</span></div>
+<div class="row">\((\operatorname{th} x)'=\dfrac{1}{\operatorname{ch}^2 x}\) <span class="u">· \((\operatorname{th} u)'=\dfrac{u'}{\operatorname{ch}^2 u}\)</span></div>
+<div class="row">\((\operatorname{cth} x)'=-\dfrac{1}{\operatorname{sh}^2 x}\) <span class="u">· \((\operatorname{cth} u)'=-\dfrac{u'}{\operatorname{sh}^2 u}\)</span></div>
+<div class="row">\((\ln|f|)'=\dfrac{f'}{f}\)</div>
 </section>
 
 <section>
-<h2>6. Предел через Тейлора</h2>
-<p>\(\lim\dfrac{f}{g}\): разложи более простой до первого \(a x^n+o(x^n)\); второй до \(o(x^n)\); ответ \(b/a\).</p>
-<p>Для \(f^g\) (\(f\to1\), \(g\sim c/x^n\)): \(\ln f\) нужен до \(o(x^n)\).</p>
-<p class="hint">Если низкие степени сократились — бери следующий порядок (часто 3→5, 2→4).</p>
+<h2>Свойства производных</h2>
+<div class="row">1. \((\alpha f+\beta g)'=\alpha f'+\beta g'\)</div>
+<div class="row">2. \((fg)'=f'g+fg'\)</div>
+<div class="row">3. \(\Bigl(\dfrac{f}{g}\Bigr)'=\dfrac{f'g-fg'}{g^2}\)</div>
+<div class="row">4. \((g\circ f)'=g'(f)\cdot f'\)</div>
+<div class="row">5. \((u^v)'=u^v\Bigl(v'\ln u+v\dfrac{u'}{u}\Bigr)\) или \(e^{v\ln u}\)</div>
 </section>
 
 <section>
-<h2>7. Производные</h2>
-<p class="block">
-\((c)'=0,\ (x^\alpha)'=\alpha x^{\alpha-1},\ (a^x)'=a^x\ln a,\ (e^x)'=e^x\)<br>
-\((\ln x)'=1/x,\ (\log_a x)'=1/(x\ln a)\)<br>
-\((\sin x)'=\cos x,\ (\cos x)'=-\sin x,\ (\operatorname{tg}x)'=1/\cos^2 x\)<br>
-\((\arcsin x)'=1/\sqrt{1-x^2},\ (\operatorname{arctg}x)'=1/(1+x^2)\)
-</p>
-<p>\((uv)'=u'v+uv',\ \bigl(\frac u v\bigr)'=\frac{u'v-uv'}{v^2},\ (f(g))'=f'(g)g'\).</p>
-<p>\(u^v=e^{v\ln u}\Rightarrow (u^v)'=u^v(v'\ln u+v\cdot u'/u)\).</p>
-<p class="tiny">В «острых» точках (\(0\), стыки корней/модулей) — по определению \(\lim\dfrac{f(x)-f(x_0)}{x-x_0}\).</p>
+<h2>Маклорен (\(x\to0\))</h2>
+<div class="row">\(e^x=\sum_{k=0}^{n}\dfrac{x^k}{k!}+o(x^n)=1+x+\dfrac{x^2}{2!}+\cdots+\dfrac{x^n}{n!}+o(x^n)\)</div>
+<div class="row">\(\sin x=\sum_{k=0}^{n}\dfrac{(-1)^k x^{2k+1}}{(2k+1)!}+o(x^{2n+2})=x-\dfrac{x^3}{3!}+\dfrac{x^5}{5!}-\cdots+o(x^{2n+2})\)</div>
+<div class="row">\(\cos x=\sum_{k=0}^{n}\dfrac{(-1)^k x^{2k}}{(2k)!}+o(x^{2n+1})=1-\dfrac{x^2}{2!}+\dfrac{x^4}{4!}-\cdots+o(x^{2n+1})\)</div>
+<div class="row">\(\ln(1+x)=\sum_{k=1}^{n}\dfrac{(-1)^{k-1}x^k}{k}+o(x^n)=x-\dfrac{x^2}{2}+\dfrac{x^3}{3}-\cdots+(-1)^{n-1}\dfrac{x^n}{n}+o(x^n)\)</div>
+<div class="row">\(\operatorname{arctg} x=\sum_{k=0}^{n}\dfrac{(-1)^k x^{2k+1}}{2k+1}+o(x^{2n+2})=x-\dfrac{x^3}{3}+\dfrac{x^5}{5}-\cdots+o(x^{2n+2})\)</div>
+<div class="row">\(\arcsin x=x+\sum_{k=1}^{n}\dfrac{(2k-1)!!\,x^{2k+1}}{2^k k!\,(2k+1)}+o(x^{2n+2})=x+\dfrac{x^3}{6}+\dfrac{3x^5}{40}+\cdots+o(x^{2n+2})\)</div>
+<div class="row">\((1+x)^p=1+\sum_{k=1}^{n}\dfrac{p(p-1)\cdots(p-k+1)}{k!}x^k+o(x^n)\)</div>
+<div class="row">\(\operatorname{tg} x=x+\dfrac{x^3}{3}+\dfrac{2x^5}{15}+o(x^6)\)</div>
 </section>
 
 <section>
-<h2>8. Односторонние · разрывы</h2>
-<p>\(\exists\lim_{x\to a}f\iff f(a-)=f(a+)\).</p>
-<p><span class="k">I род:</span> оба односторонних конечны, но \(f(a-),f(a+),f(a)\) не все равны. Скачок \(f(a-)\neq f(a+)\); устранимый \(f(a-)=f(a+)\neq f(a)\) (или \(f(a)\) нет).</p>
-<p><span class="k">II род:</span> хоть один \(\pm\infty\) или не существует (\(\sin(1/x)\), \(1/x^2\)).</p>
-<p>Элементарные непрерывны на своей области; разрывы — на стыках / делении на 0 / границах области.</p>
+<h2>Лопиталь</h2>
+<div class="row">\(\dfrac00\) или \(\dfrac\infty\infty\): \(\lim\dfrac{f}{g}=\lim\dfrac{f'}{g'}\) (если правый существует)</div>
 </section>
 
 <section>
-<h2>9. Лопиталь</h2>
-<p>При \(\frac00\) или \(\frac\infty\infty\): если \(\lim f'/g'=A\) существует, то \(\lim f/g=A\) (в проколотой окр., \(g'\neq0\)).</p>
-<p class="tiny">\(x\ln x=\dfrac{\ln x}{1/x}\to0\) (\(x\to0+\)); \(\infty-\infty\) сначала к одной дроби.</p>
-</section>
+<h2>План исслед. \(f\)</h2>
 
-<section>
-<h2>10. Монотонность</h2>
-<p>\(f\in C[a,b]\), дифф. на \((a,b)\): \(f'\ge0\Rightarrow\) не убывает; \(f'>0\Rightarrow\) строго ↑ (достаточно).</p>
-<p>Неравенства: \(f(x)=\text{лев}-\text{прав}\), \(f(0)=0\), знак \(f'\) ⇒ знак \(f\).</p>
-<p class="tiny">\(\ln(1+x)<x\) (\(x>0\)): \(f=\ln(1+x)-x\), \(f'= -x/(1+x)<0\).</p>
-</section>
+<div class="row"><b>1. Обл. опр., разрывы, оси</b></div>
+<div class="row">\(D(f)\): знаменатель \(\neq0\), под корнём \(\ge0\), \(\ln>0\), …</div>
+<div class="row">Разрыв: \(f(a\pm)\) конечны и не все равны \(f(a)\) → I род (скачок / устранимый); \(\infty\) или \(\nexists\) → II род</div>
+<div class="row">С осями: \(f(0)\) (если \(0\in D\)); \(f(x)=0\) → точки пересечения с \(Ox\)</div>
 
-<section>
-<h2>11. Полезные тождества</h2>
-<p class="block">
-\(1-\cos\alpha=2\sin^2(\alpha/2),\quad 1+\cos\alpha=2\cos^2(\alpha/2)\)<br>
-\(\sin\alpha-\sin\beta=2\cos\frac{\alpha+\beta}{2}\sin\frac{\alpha-\beta}{2}\)<br>
-\(\cos\alpha-\cos\beta=-2\sin\frac{\alpha+\beta}{2}\sin\frac{\alpha-\beta}{2}\)<br>
-\(\operatorname{tg}\alpha-\operatorname{tg}\beta=\dfrac{\sin(\alpha-\beta)}{\cos\alpha\cos\beta}\)
-</p>
-</section>
+<div class="row" style="margin-top:0.8mm"><b>2. Особенности</b></div>
+<div class="row">чётная \(f(-x)=f(x)\) (симм. \(Oy\)); нечётная \(f(-x)=-f(x)\) (центр \(O\))</div>
+<div class="row">период \(T\): \(f(x+T)=f(x)\); знак: где \(f>0\) / \(f<0\)</div>
 
-<section>
-<h2>12. Последовательности (кратко)</h2>
-<p>\(x_n\to a\): \(\forall\varepsilon>0\ \exists N\ \forall n>N:\ |x_n-a|<\varepsilon\).</p>
-<p>Зажатая; Вейерштрасс: монотонна + ограничена ⇒ сходится; Коши \(\iff\) сходится в \(\mathbb{R}\).</p>
-<p class="tiny">Рост: \(n^\alpha=o(a^n)\) (\(a>1\)); \(a^n=o(n!)\); \(\sqrt{n^2\pm n}=n\sqrt{1\pm1/n}=n(1\pm1/(2n)+o(1/n))\).</p>
-</section>
+<div class="row" style="margin-top:0.8mm"><b>3. Границы области · односторонние пределы</b></div>
+<div class="row">если конец \(a\in D\) — посчитать \(f(a)\); всегда смотреть \(f(a\pm)\), \(f\to\pm\infty\)</div>
+<div class="row">\(\exists\lim_{x\to a}f\iff f(a-)=f(a+)\)</div>
 
-<section>
-<h2>13. Ходы «что делать»</h2>
-<ul>
-<li><span class="k">∼-предел:</span> упростить → заменить множители → если разность — в произведение / \(o\).</li>
-<li><span class="k">\(o\)-предел:</span> «главная \(+o\)» → следить, не съели ли главные части.</li>
-<li><span class="k">Разложить:</span> таблица → сумма/произведение/сложная → чётность.</li>
-<li><span class="k">Тейлор-предел:</span> порядок знаменателя → тот же в числителе.</li>
-<li><span class="k">\(1^\infty\):</span> \(e^{g\ln f}\); порядок показателя задаёт точность \(\ln f\).</li>
-<li><span class="k">\(x\to x_0\neq0\):</span> замена \(t=x-x_0\) (или \(t=1/x\) при \(\infty\)).</li>
-<li><span class="k">Разрыв:</span> \(f(a\pm)\) → тип I/II.</li>
-<li><span class="k">\(\frac00/\frac\infty\infty\):</span> Лопиталь или Тейлор/∼.</li>
-</ul>
-</section>
+<div class="row" style="margin-top:0.8mm"><b>4. Асимптоты</b></div>
+<div class="row">верт. \(x=x_0\): хоть один \(f(x_0\pm)=\pm\infty\) (только разрыв II рода)</div>
+<div class="row">накл. \(y=kx+b\) при \(x\to+\infty\) (и отдельно \(-\infty\)): \(k=\lim\dfrac{f(x)}{x}\), \(b=\lim(f(x)-kx)\)</div>
+<div class="row">\(k=0\) → гориз. \(y=b\), т.е. \(\lim f=b\)</div>
 
-<section>
-<h2>14. Ловушки</h2>
-<ul>
-<li>\(\sim\) внутри разности «в лоб».</li>
-<li>\(o-o=0\); забытый следующий член после сокращения.</li>
-<li>Разложение около 0 при \(x\to1\) без замены.</li>
-<li>\(\sqrt{\sin^2}=|\sin|\) → разные односторонние.</li>
-<li>Константа \(\ln^4 3\) — производная 0.</li>
-</ul>
+<div class="row" style="margin-top:0.8mm"><b>5. Монотонность · экстремумы</b></div>
+<div class="row">критические: \(f'=0\) или \(f'\) нет; знаки \(f'\) на оси</div>
+<div class="row">\(f'>0\) → ↑; \(f'<0\) → ↓; смена −/+ → min; +/− → max; знак не сменился → не экстремум</div>
+<div class="row">Ферма: внутренний экстр. + есть \(f'\) ⇒ \(f'=0\) (обратное неверно: \(x^3\))</div>
+
+<div class="row" style="margin-top:0.8mm"><b>6. Выпуклость · перегиб</b></div>
+<div class="row">\(f''>0\) → выпукла \(\cup\); \(f''<0\) → вогнута \(\cap\)</div>
+<div class="row">перегиб: \(f\) непрерывна в \(x_0\) и меняется направление выпуклости (знак \(f''\))</div>
+<div class="row">разрыв в \(x_0\) ⇒ перегиба нет, даже если \(f''\) меняет знак</div>
 </section>
 
 </div>
 
-<p class="noprint">Экран: можно увеличить масштаб. Печать на один лист A4 — в диалоге печати отключите колонтитулы браузера и поставьте масштаб 100%. Полные разборы: <code>МП-П4</code>…<code>МП-П8</code>, подготовка к КР — <code>МП-КР2</code>.</p>
+<p class="noprint">Печать: без колонтитулов браузера. Код <code>МП-Ш</code>.</p>
 </div>
   <script src="./site.js?v=13"></script>
 </body>
