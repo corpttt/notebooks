@@ -371,48 +371,38 @@ $$</p>
 \lim_{n\to \infty}(x_{n}y_{n}) = ab.
 $$</p>
 <h2 id="билет-6">Билет 6. Предел обратной последовательности и частного</h2>
+<p><strong>Лемма 6.1</strong> (Отделенность от нуля). <em>Пусть</em> \(\lim_{n\to\infty} x_n = a \ne 0\). <em>Тогда:</em></p>
 <p>$$
-_{x_{n}}, \lim \dfrac{y_n}{x_n}
+\exists N_0\in\mathbb{N}\ \forall n &gt; N_0:\ |x_n|\ge\dfrac{|a|}{2}&gt;0. \tag{6.1}
 $$</p>
-<p><strong>Лемма 6.1</strong> (Отделенность от нуля). <em>Пусть</em> $\lim_{n\to \infty}x_{n} = a \ne 0$<em>. Тогда:</em></p>
+<p><em>Доказательство.</em> Положим \(\varepsilon := \dfrac{|a|}{2} &gt; 0\). По определению предела последовательности найдётся такой номер \(N_0 \in \mathbb{N}\), что</p>
 <p>$$
-\exists N_{0}\in \mathbb{N}\ \forall n &gt; N_{0} :|x_{n}| \ge^{|a|}
+\forall n &gt; N_0:\ |x_n - a| &lt; \dfrac{|a|}{2}.
 $$</p>
-<p>$&gt; 0.$ (6.1) $2$</p>
-<p><em>Доказательство.</em> Положим $\varepsilon :=\tfrac{|a|}{2}&gt; 0$. По определению предела последовательности найдётся такой номер $N_{0} \in \mathbb{N}$, что</p>
+<p>Так как \(|a| \le |a - x_n| + |x_n|\), для всех \(n &gt; N_0\) справедливо неравенство</p>
 <p>$$
-\forall n &gt; N_{0} :|x_{n} -a| &lt;\dfrac{|a|}{2}.
+|x_n| \ge |a| - |x_n - a| &gt; |a| - \dfrac{|a|}{2} = \dfrac{|a|}{2}.
 $$</p>
-<p>Так как $|a| \le |a -x_{n}| + |x_{n}|$, для всех $n &gt; N_{0}$ справедливо неравенство</p>
+<p><strong>Теорема 6.1</strong> (Предел обратной последовательности). <em>Если</em> \(\lim_{n\to\infty} x_n = a \ne 0\), <em>то:</em></p>
 <p>$$
-|x_{n}| \ge |a| -|x_{n} -a| &gt; |a| -\dfrac{|a|}{2}=\dfrac{|a|}{2}.
+\lim_{n\to\infty}\dfrac{1}{x_n} = \dfrac{1}{a}. \tag{6.2}
 $$</p>
-<p><strong>Теорема 6.1</strong> (Предел обратной последовательности). <em>Если</em> $\lim_{n\to \infty}x_{n} = a \ne 0$<em>, то:</em></p>
+<p><em>Доказательство.</em> По лемме 6.1 найдётся номер \(N_0 \in \mathbb{N}\) такой, что для всех \(n &gt; N_0\) выполнено \(|x_n| \ge \dfrac{|a|}{2}\). Тогда при \(n &gt; N_0\) имеем</p>
 <p>$$
-\lim_{n\to \infty}\dfrac{1}{x_{n}}= 1
+\left|\dfrac{1}{x_n} - \dfrac{1}{a}\right| = \dfrac{|a - x_n|}{|x_n|\,|a|} \le \dfrac{|x_n - a|}{\dfrac{|a|}{2}\cdot|a|} = \dfrac{2}{|a|^2}\,|x_n - a|.
 $$</p>
-<p>$.$ (6.2) $a$</p>
-<p><em>Доказательство.</em> По лемме 6.1 найдётся номер $N_{0} \in \mathbb{N}$ такой, что для всех $n &gt; N_{0}$ выполнено $|x_n| \ge \dfrac{|a|}{2}$. Тогда при $n &gt; N_{0}$ имеем $\Big| \Big| \Big| \Big|$ $|$ $a$ $|$</p>
+<p>Зафиксируем произвольное \(\varepsilon &gt; 0\). В силу сходимости \(x_n \to a\) найдётся номер \(N_1 \in \mathbb{N}\) такой, что для всех \(n &gt; N_1\) выполнено \(|x_n - a| &lt; \varepsilon\). Тогда для любого \(n &gt; \max(N_0, N_1)\) получаем</p>
 <p>$$
-\left|\dfrac{1}{x_n}-\dfrac{1}{a}\right|=\dfrac{|a-x_n|}{|x_n||a|}\le\dfrac{2}{|a|^2}|x_n-a|
+\left|\dfrac{1}{x_n} - \dfrac{1}{a}\right| &lt; \dfrac{2}{|a|^2}\,\varepsilon.
 $$</p>
-<p>Зафиксируем произвольное $\varepsilon &gt; 0$. В силу сходимости $x_{n} \to a$ найдётся номер $N_{1} \in \mathbb{N}$ такой, что для всех $n &gt; N_{1}$ выполнено $|x_{n} -a| &lt; \varepsilon$. Тогда для любого $n &gt; \max (N_{0}, N_{1})$ получаем</p>
+<p>Поскольку величина \(C := \dfrac{2}{|a|^2} &gt; 0\) не зависит от \(n\) и \(\varepsilon\), по лемме 5.1 о постоянном множителе при \(\varepsilon\) заключаем, что \(\lim_{n\to\infty}\dfrac{1}{x_n} = \dfrac{1}{a}\).</p>
+<p><strong>Следствие 6.1</strong> (Предел частного). <em>Если</em> \(\lim_{n\to\infty} y_n = b\) <em>и</em> \(\lim_{n\to\infty} x_n = a \ne 0\), <em>то:</em></p>
 <p>$$
-\left|\dfrac{1}{x_n}-\dfrac{1}{a}\right|&lt;\dfrac{2}{|a|^2}\varepsilon
+\lim_{n\to\infty}\dfrac{y_n}{x_n} = \dfrac{b}{a}. \tag{6.3}
 $$</p>
-<p>Поскольку величина $C := |a|^2 + 2 &gt; 0$ не зависит от $n$ и $\varepsilon$, по лемме 5.1 о постоянном множителе при $\varepsilon$ заключаем, что $\lim_{n\to\infty}\dfrac{1}{x_n}=\dfrac{1}{a}$.</p>
+<p><em>Доказательство.</em> Представим \(\dfrac{y_n}{x_n} = y_n \cdot \dfrac{1}{x_n}\). По теореме о пределе произведения и формуле (6.2) получаем</p>
 <p>$$
-\dfrac{1}{x_n}= 1
-$$</p>
-<p><strong>Следствие 6.1</strong> (Предел частного). <em>Если</em> $$\lim_{n\to\infty}y_{n}= b \text{ и } \lim_{n\to \infty}x_{n}= a \ne 0 \text{ , } \text{ то: }
-$$</p>
-<p>$$
-\lim_{n\to \infty}\dfrac{y_{n}}{x_{n}}=^{b}
-$$</p>
-<p>$.$ (6.3) $a$</p>
-<p><em>Доказательство.</em> Представим $\dfrac{y_n}{x_n} = y_{n} \cdot\dfrac{1}{x_n}$. По теореме о пределе произведения и формуле (6.2) получаем</p>
-<p>$$
-\lim_{n\to \infty}\dfrac{y_n}{x_n}=\lim_{n\to \infty}y_{n} \cdot \lim_{n\to \infty}\dfrac{1}{x_{n}}= b \cdot \dfrac{1}{a}=\dfrac{b}{a}.
+\lim_{n\to\infty}\dfrac{y_n}{x_n} = \lim_{n\to\infty} y_n \cdot \lim_{n\to\infty}\dfrac{1}{x_n} = b \cdot \dfrac{1}{a} = \dfrac{b}{a}.
 $$</p>
 <h2 id="билет-7">Билет 7. Предельные неравенства для последовательностей</h2>
 <p><strong>Теорема 7.1</strong> (Сохранение нестрогого неравенства). <em>Пусть</em> $$\lim_{n\to\infty}x_{n}= a \text{ , } \lim_{n\to \infty}y_{n}= b \text{ , } \text{ и: }
