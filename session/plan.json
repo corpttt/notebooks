@@ -1,13 +1,16 @@
 {
-  "version": 4,
+  "version": 5,
   "start": "2026-12-01",
   "firstPassEnd": "2027-01-10",
   "holidayStart": "2026-12-30",
   "holidayEnd": "2027-01-08",
-  "end": "2027-01-27",
+  "end": "2027-01-23",
   "minutes": 120,
   "holidayMinutes": 50,
   "maxCarry": 6,
+  "pausedSubjects": [
+    "geometry"
+  ],
   "exams": [
     {
       "subject": "matan",
@@ -23,11 +26,6 @@
       "subject": "algebra",
       "date": "2027-01-23",
       "title": "Алгебра"
-    },
-    {
-      "subject": "geometry",
-      "date": "2027-01-27",
-      "title": "Геометрия"
     }
   ],
   "focusWindow": 6,
@@ -61,11 +59,6 @@
         {
           "id": "algebra:1",
           "subject": "algebra",
-          "n": 1
-        },
-        {
-          "id": "geometry:1",
-          "subject": "geometry",
           "n": 1
         },
         {
@@ -136,11 +129,6 @@
           "n": 4
         },
         {
-          "id": "geometry:2",
-          "subject": "geometry",
-          "n": 2
-        },
-        {
           "id": "discrete:2",
           "subject": "discrete",
           "n": 2
@@ -159,7 +147,7 @@
       "date": "2026-12-04",
       "minutes": 120,
       "mode": "first_pass",
-      "label": "Смешанный проход",
+      "label": "Алгебра + Матанализ",
       "new": [
         {
           "id": "matan:8",
@@ -170,11 +158,6 @@
           "id": "algebra:5",
           "subject": "algebra",
           "n": 5
-        },
-        {
-          "id": "geometry:3",
-          "subject": "geometry",
-          "n": 3
         },
         {
           "id": "matan:9",
@@ -206,11 +189,6 @@
           "id": "algebra:6",
           "subject": "algebra",
           "n": 6
-        },
-        {
-          "id": "geometry:4",
-          "subject": "geometry",
-          "n": 4
         },
         {
           "id": "discrete:3",
@@ -275,11 +253,6 @@
           "n": 9
         },
         {
-          "id": "geometry:5",
-          "subject": "geometry",
-          "n": 5
-        },
-        {
           "id": "discrete:4",
           "subject": "discrete",
           "n": 4
@@ -303,7 +276,7 @@
       "date": "2026-12-08",
       "minutes": 120,
       "mode": "first_pass",
-      "label": "Смешанный проход",
+      "label": "Алгебра + Матанализ",
       "new": [
         {
           "id": "matan:18",
@@ -314,11 +287,6 @@
           "id": "algebra:10",
           "subject": "algebra",
           "n": 10
-        },
-        {
-          "id": "geometry:6",
-          "subject": "geometry",
-          "n": 6
         },
         {
           "id": "matan:19",
@@ -345,11 +313,6 @@
           "id": "algebra:11",
           "subject": "algebra",
           "n": 11
-        },
-        {
-          "id": "geometry:7",
-          "subject": "geometry",
-          "n": 7
         },
         {
           "id": "discrete:5",
@@ -419,11 +382,6 @@
           "n": 14
         },
         {
-          "id": "geometry:8",
-          "subject": "geometry",
-          "n": 8
-        },
-        {
           "id": "discrete:6",
           "subject": "discrete",
           "n": 6
@@ -442,7 +400,7 @@
       "date": "2026-12-12",
       "minutes": 120,
       "mode": "first_pass",
-      "label": "Смешанный проход",
+      "label": "Алгебра + Матанализ",
       "new": [
         {
           "id": "matan:27",
@@ -453,11 +411,6 @@
           "id": "algebra:15",
           "subject": "algebra",
           "n": 15
-        },
-        {
-          "id": "geometry:9",
-          "subject": "geometry",
-          "n": 9
         },
         {
           "id": "matan:28",
@@ -514,7 +467,7 @@
       "date": "2026-12-14",
       "minutes": 120,
       "mode": "first_pass",
-      "label": "Смешанный проход",
+      "label": "Алгебра + Матанализ",
       "new": [
         {
           "id": "matan:32",
@@ -525,11 +478,6 @@
           "id": "algebra:18",
           "subject": "algebra",
           "n": 18
-        },
-        {
-          "id": "geometry:10",
-          "subject": "geometry",
-          "n": 10
         },
         {
           "id": "matan:33",
@@ -563,11 +511,6 @@
           "n": 19
         },
         {
-          "id": "geometry:11",
-          "subject": "geometry",
-          "n": 11
-        },
-        {
           "id": "discrete:8",
           "subject": "discrete",
           "n": 8
@@ -591,7 +534,7 @@
       "date": "2026-12-16",
       "minutes": 120,
       "mode": "first_pass",
-      "label": "Смешанный проход",
+      "label": "Алгебра + Матанализ",
       "new": [
         {
           "id": "matan:37",
@@ -602,11 +545,6 @@
           "id": "algebra:21",
           "subject": "algebra",
           "n": 21
-        },
-        {
-          "id": "geometry:12",
-          "subject": "geometry",
-          "n": 12
         },
         {
           "id": "matan:38",
@@ -658,7 +596,7 @@
       "date": "2026-12-18",
       "minutes": 120,
       "mode": "first_pass",
-      "label": "Смешанный проход",
+      "label": "Алгебра + Матанализ",
       "new": [
         {
           "id": "matan:42",
@@ -669,11 +607,6 @@
           "id": "algebra:23",
           "subject": "algebra",
           "n": 23
-        },
-        {
-          "id": "geometry:13",
-          "subject": "geometry",
-          "n": 13
         },
         {
           "id": "matan:43",
@@ -700,11 +633,6 @@
           "id": "algebra:24",
           "subject": "algebra",
           "n": 24
-        },
-        {
-          "id": "geometry:14",
-          "subject": "geometry",
-          "n": 14
         },
         {
           "id": "discrete:10",
@@ -774,11 +702,6 @@
           "n": 27
         },
         {
-          "id": "geometry:15",
-          "subject": "geometry",
-          "n": 15
-        },
-        {
           "id": "discrete:11",
           "subject": "discrete",
           "n": 11
@@ -802,7 +725,7 @@
       "date": "2026-12-22",
       "minutes": 120,
       "mode": "first_pass",
-      "label": "Смешанный проход",
+      "label": "Алгебра + Матанализ",
       "new": [
         {
           "id": "matan:52",
@@ -813,11 +736,6 @@
           "id": "algebra:28",
           "subject": "algebra",
           "n": 28
-        },
-        {
-          "id": "geometry:16",
-          "subject": "geometry",
-          "n": 16
         },
         {
           "id": "matan:53",
@@ -849,11 +767,6 @@
           "id": "algebra:30",
           "subject": "algebra",
           "n": 30
-        },
-        {
-          "id": "geometry:17",
-          "subject": "geometry",
-          "n": 17
         },
         {
           "id": "discrete:12",
@@ -910,7 +823,7 @@
       "date": "2026-12-25",
       "minutes": 120,
       "mode": "first_pass",
-      "label": "Смешанный проход",
+      "label": "Алгебра + Матанализ",
       "new": [
         {
           "id": "matan:59",
@@ -921,11 +834,6 @@
           "id": "algebra:32",
           "subject": "algebra",
           "n": 32
-        },
-        {
-          "id": "geometry:18",
-          "subject": "geometry",
-          "n": 18
         },
         {
           "id": "matan:60",
@@ -959,11 +867,6 @@
           "n": 34
         },
         {
-          "id": "geometry:19",
-          "subject": "geometry",
-          "n": 19
-        },
-        {
           "id": "discrete:14",
           "subject": "discrete",
           "n": 14
@@ -987,7 +890,7 @@
       "date": "2026-12-27",
       "minutes": 120,
       "mode": "first_pass",
-      "label": "Смешанный проход",
+      "label": "Алгебра + Матанализ",
       "new": [
         {
           "id": "matan:64",
@@ -998,11 +901,6 @@
           "id": "algebra:35",
           "subject": "algebra",
           "n": 35
-        },
-        {
-          "id": "geometry:20",
-          "subject": "geometry",
-          "n": 20
         },
         {
           "id": "matan:65",
@@ -1054,7 +952,7 @@
       "date": "2026-12-29",
       "minutes": 120,
       "mode": "first_pass",
-      "label": "Смешанный проход",
+      "label": "Алгебра + Матанализ",
       "new": [
         {
           "id": "matan:68",
@@ -1065,11 +963,6 @@
           "id": "algebra:38",
           "subject": "algebra",
           "n": 38
-        },
-        {
-          "id": "geometry:21",
-          "subject": "geometry",
-          "n": 21
         },
         {
           "id": "matan:69",
@@ -1112,11 +1005,6 @@
           "id": "algebra:39",
           "subject": "algebra",
           "n": 39
-        },
-        {
-          "id": "geometry:22",
-          "subject": "geometry",
-          "n": 22
         }
       ],
       "focus": [],
@@ -1202,11 +1090,6 @@
           "id": "algebra:41",
           "subject": "algebra",
           "n": 41
-        },
-        {
-          "id": "geometry:23",
-          "subject": "geometry",
-          "n": 23
         }
       ],
       "focus": [
@@ -1284,11 +1167,6 @@
           "id": "matan:78",
           "subject": "matan",
           "n": 78
-        },
-        {
-          "id": "geometry:24",
-          "subject": "geometry",
-          "n": 24
         }
       ],
       "focus": [
@@ -1350,11 +1228,6 @@
           "id": "algebra:45",
           "subject": "algebra",
           "n": 45
-        },
-        {
-          "id": "geometry:25",
-          "subject": "geometry",
-          "n": 25
         },
         {
           "id": "discrete:18",
@@ -1525,54 +1398,6 @@
       "new": [],
       "focus": [
         "algebra"
-      ],
-      "focusKind": "exam_day",
-      "holiday": false
-    },
-    {
-      "date": "2027-01-24",
-      "minutes": 120,
-      "mode": "review_only",
-      "label": "Акцент · Геометрия (перед экзаменом)",
-      "new": [],
-      "focus": [
-        "geometry"
-      ],
-      "focusKind": "pre_exam",
-      "holiday": false
-    },
-    {
-      "date": "2027-01-25",
-      "minutes": 120,
-      "mode": "review_only",
-      "label": "Акцент · Геометрия (перед экзаменом)",
-      "new": [],
-      "focus": [
-        "geometry"
-      ],
-      "focusKind": "pre_exam",
-      "holiday": false
-    },
-    {
-      "date": "2027-01-26",
-      "minutes": 120,
-      "mode": "review_only",
-      "label": "Акцент · Геометрия (перед экзаменом)",
-      "new": [],
-      "focus": [
-        "geometry"
-      ],
-      "focusKind": "pre_exam",
-      "holiday": false
-    },
-    {
-      "date": "2027-01-27",
-      "minutes": 60,
-      "mode": "review_only",
-      "label": "Экзамен · Геометрия",
-      "new": [],
-      "focus": [
-        "geometry"
       ],
       "focusKind": "exam_day",
       "holiday": false
