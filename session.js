@@ -650,9 +650,13 @@
     </div>`;
   }
 
-  function renderRecall(list) {
+  function renderRecall(list, opts) {
     if (!list.length) {
-      return `<p class="ss-empty">На сегодня нет due-повторов — можно спокойно брать новое.</p>`;
+      return `<p class="ss-empty">На сегодня нет due-повторов.${
+        opts && opts.newLocked
+          ? " Сначала закрой долг — новое пока закрыто."
+          : " Можно брать новое."
+      }</p>`;
     }
     return list
       .slice(0, 16)
@@ -895,15 +899,19 @@
       ? `Акцент: ${focus.map((s) => SUBJECT_TITLE[s] || s).join(", ")}.`
       : "";
 
-    const newHtml = (day.new || []).length
-      ? (day.new || []).map((it) => renderLearnItem(it, state, viewDate, {})).join("")
-      : `<p class="ss-empty">${
-          day.mode === "review_only"
-            ? day.focusKind === "exam_day"
-              ? "День экзамена — лёгкий повтор по предмету, без нового."
-              : "Первый проход закрыт по плану — только повтор."
-            : "На этот день новых билетов нет."
-        }</p>`;
+    // No new tickets until backlog is cleared.
+    const newLocked = debt.total > 0;
+    const newHtml = newLocked
+      ? `<p class="ss-empty">Сначала закрой долг (${debt.total}): пока он есть, новых билетов нет.</p>`
+      : (day.new || []).length
+        ? (day.new || []).map((it) => renderLearnItem(it, state, viewDate, {})).join("")
+        : `<p class="ss-empty">${
+            day.mode === "review_only"
+              ? day.focusKind === "exam_day"
+                ? "День экзамена — лёгкий повтор по предмету, без нового."
+                : "Первый проход закрыт по плану — только повтор."
+              : "На этот день новых билетов нет."
+          }</p>`;
 
     root.innerHTML = `
       <div class="ss-hero">
@@ -913,7 +921,7 @@
       day.mode === "review_only" ? "только повтор" : "первый проход"
     } · до первого прохода ${esc(plan.firstPassEnd)}${
       focusNote ? " · " + esc(focusNote) : ""
-    }</p>
+    }${newLocked ? " · новое закрыто, пока есть долг" : ""}</p>
         <div class="ss-progress">
           <div class="ss-progress-bar" aria-hidden="true"><div class="ss-progress-fill" style="width:${stats.pct}%"></div></div>
           <p class="ss-progress-label">Первый проход: ${stats.done} / ${stats.total} (${stats.pct}%)</p>
@@ -927,10 +935,14 @@
       </div>
 
       <div class="ss-tip">
-        <strong>20 минут:</strong> один билет из долга или нового — сначала вспомни вслух, потом открой текст.
-        Полное занятие (~2 ч): долг → вспомни${
+        ${
+          newLocked
+            ? `<strong>Сначала долг:</strong> пока не закрыты старые билеты (${debt.total}), новое не открывается. Один билет из долга — вспомни вслух, потом открой.`
+            : `<strong>20 минут:</strong> один билет из нового — сначала вспомни вслух, потом открой текст.
+        Полное занятие (~2 ч): вспомни${
           focus.length ? " (сначала акцент-предмет)" : ""
-        } → новое → отметь пройденное.
+        } → новое → отметь пройденное.`
+        }
       </div>
 
       ${
@@ -939,7 +951,7 @@
         <h2>Долг · не закрыто раньше</h2>
         <p class="ss-section-lead">${debt.total} билет(ов); показываем до ${
               plan.maxCarry || 6
-            }${debt.more ? `, ещё ${debt.more} в очереди на следующие дни` : ""}.</p>
+            }${debt.more ? `, ещё ${debt.more} в очереди` : ""}. Новое откроется, когда долг станет 0.</p>
         ${debt.show.map((it) => renderLearnItem(it, state, viewDate, { debt: true })).join("")}
       </section></div>`
           : ""
@@ -950,12 +962,16 @@
         <p class="ss-section-lead">Не читай сразу. Сначала retrieval, потом оценка.${
           focusNote ? " " + esc(focusNote) : ""
         }</p>
-        ${renderRecall(recallList)}
+        ${renderRecall(recallList, { newLocked })}
       </section>
 
-      <section class="ss-section">
-        <h2>Новое · первый проход</h2>
-        <p class="ss-section-lead">Отметь «пройден», когда можешь назвать условия и идею доказательства вслух.</p>
+      <section class="ss-section${newLocked ? " is-locked" : ""}">
+        <h2>Новое · первый проход${newLocked ? " · закрыто" : ""}</h2>
+        <p class="ss-section-lead">${
+          newLocked
+            ? "Правило: пока долг не закрыт, новых билетов нет."
+            : "Отметь «пройден», когда можешь назвать условия и идею доказательства вслух."
+        }</p>
         ${newHtml}
       </section>
 

@@ -129,6 +129,10 @@ html[data-theme="light"] {
   color: var(--ss-muted);
   font-size: 0.9rem;
 }
+.ss-section.is-locked {
+  opacity: 0.78;
+  border-style: dashed;
+}
 
 .ss-item {
   display: grid;
