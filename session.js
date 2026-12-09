@@ -457,9 +457,26 @@
   function allPlannedBefore(iso) {
     if (!plan) return [];
     const out = [];
+    const seen = new Set();
     for (const day of plan.days) {
       if (day.date >= iso) break;
-      for (const it of day.new || []) out.push({ ...it, planned: day.date });
+      for (const it of day.new || []) {
+        if (!it || !it.id || seen.has(it.id)) continue;
+        seen.add(it.id);
+        out.push({ ...it, planned: day.date });
+      }
+    }
+    return out;
+  }
+
+  /** Keep first occurrence of each ticket id (due before accent). */
+  function uniqueByTicketId(list) {
+    const out = [];
+    const seen = new Set();
+    for (const it of list || []) {
+      if (!it || !it.id || seen.has(it.id)) continue;
+      seen.add(it.id);
+      out.push(it);
     }
     return out;
   }
@@ -561,6 +578,8 @@
       if (skip.has(id)) continue;
       const st = ticketState(state, id);
       if (!st.firstDone) continue;
+      // Already in the due queue — never show twice in «Вспомни».
+      if (!st.due || st.due <= iso) continue;
       list.push({ id, meta, st, accent: true });
     }
     list.sort((a, b) => {
@@ -890,7 +909,10 @@
       focus,
       due.map((x) => x.id)
     );
-    const recallList = due.concat(accent);
+    const recallList = uniqueByTicketId(due.concat(accent));
+    const newItems = (day.new || []).filter(
+      (it) => it && it.id && !ticketState(state, it.id).firstDone
+    );
     const isToday = viewDate === todayStr();
     const principles = (plan.principles || [])
       .map((p) => `<li>${esc(p)}</li>`)
@@ -903,14 +925,16 @@
     const newLocked = debt.total > 0;
     const newHtml = newLocked
       ? `<p class="ss-empty">Сначала закрой долг (${debt.total}): пока он есть, новых билетов нет.</p>`
-      : (day.new || []).length
-        ? (day.new || []).map((it) => renderLearnItem(it, state, viewDate, {})).join("")
+      : newItems.length
+        ? newItems.map((it) => renderLearnItem(it, state, viewDate, {})).join("")
         : `<p class="ss-empty">${
             day.mode === "review_only"
               ? day.focusKind === "exam_day"
                 ? "День экзамена — лёгкий повтор по предмету, без нового."
                 : "Первый проход закрыт по плану — только повтор."
-              : "На этот день новых билетов нет."
+              : (day.new || []).length
+                ? "Все билеты этого дня уже в повторении (первый проход сделан)."
+                : "На этот день новых билетов нет."
           }</p>`;
 
     root.innerHTML = `
