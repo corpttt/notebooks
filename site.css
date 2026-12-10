@@ -49,22 +49,18 @@ html[data-theme="light"] .nb-app-header {
 }
 html[data-theme="light"] .nb-brand { color: #1a1a18; }
 .nb-brand:hover { text-decoration: none; opacity: 1; }
-.nb-brand-mark {
-  width: 2.45rem;
-  height: 2.45rem;
-  border-radius: 8px;
-  border: none;
-  background: transparent;
-  display: grid;
-  place-items: center;
-  font-size: 1.15rem;
-  font-weight: 700;
-  color: #3fb950;
+.nb-brand-icon {
+  width: 1.35rem;
+  height: 1.35rem;
+  display: block;
   flex-shrink: 0;
+  opacity: 0.92;
+  /* ios7 PNG тёмные — в тёмной теме инвертируем, как в билетах */
+  filter: invert(1) brightness(1.05);
 }
-html[data-theme="light"] .nb-brand-mark {
-  color: #1f5c4d;
-  background: transparent;
+html[data-theme="light"] .nb-brand-icon {
+  filter: none;
+  opacity: 0.88;
 }
 .nb-header-actions {
   margin-left: auto;
@@ -91,6 +87,18 @@ html[data-theme="light"] .nb-brand-mark {
   text-decoration: none;
   flex-shrink: 0;
 }
+.nb-btn img {
+  width: 1.35rem;
+  height: 1.35rem;
+  display: block;
+  pointer-events: none;
+  opacity: 0.92;
+  filter: invert(1) brightness(1.05);
+}
+html[data-theme="light"] .nb-btn img {
+  filter: none;
+  opacity: 0.88;
+}
 a.nb-btn:hover { text-decoration: none; color: inherit; }
 html[data-theme="light"] .nb-btn {
   color: #1a1a18;
@@ -103,6 +111,7 @@ html[data-theme="light"] .nb-btn:hover {
   background: color-mix(in srgb, #1f5c4d 12%, transparent);
 }
 .nb-btn:disabled { opacity: 0.55; cursor: default; }
+.nb-btn-primary img { filter: none; opacity: 1; }
 .nb-btn-primary {
   width: auto;
   height: auto;

@@ -56,6 +56,9 @@
   "./geometry-theory.html",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
+  "./icons/menu.png",
+  "./icons/moon.png",
+  "./icons/refresh.png",
   "./icons/subjects/algebra.png",
   "./icons/subjects/algorithms.png",
   "./icons/subjects/cpp.png",
@@ -64,6 +67,7 @@
   "./icons/subjects/geometry.png",
   "./icons/subjects/informatics.png",
   "./icons/subjects/matan.png",
+  "./icons/sun.png",
   "./index.html",
   "./informatics.html",
   "./manifest.json",
@@ -118,7 +122,7 @@
   "./общее/icons/sun.png",
   "./общее/тетрадь.css",
   "./общее/тетрадь.js",
-  "./site.css?v=23",
-  "./site.js?v=23",
-  "./theme.js?v=23"
+  "./site.css?v=24",
+  "./site.js?v=24",
+  "./theme.js?v=24"
 ]
