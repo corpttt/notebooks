@@ -699,9 +699,7 @@
   function renderRecall(list, opts) {
     if (!list.length) {
       return `<p class="ss-empty">На сегодня нет due-повторов.${
-        opts && opts.newLocked
-          ? " Сначала закрой долг — новое пока закрыто."
-          : " Можно брать новое."
+        opts && opts.newLocked ? "" : " Можно брать новое."
       }</p>`;
     }
     return list
@@ -859,7 +857,7 @@
       <section class="ss-section">
         <h2>По предметам</h2>
         <div class="ss-cal-subjects">${subjectBars || '<p class="ss-empty">Нет каталога</p>'}</div>
-        <p class="ss-meta" style="margin-top:.75rem">Долг сейчас: ${debt.total} · due на сегодня: ${due.length}</p>
+        <p class="ss-meta" style="margin-top:.75rem">due на сегодня: ${due.length}</p>
       </section>
 
       <section class="ss-section">
@@ -941,7 +939,7 @@
     // No new tickets until backlog is cleared.
     const newLocked = debt.total > 0;
     const newHtml = newLocked
-      ? `<p class="ss-empty">Сначала закрой долг (${debt.total}): пока он есть, новых билетов нет.</p>`
+      ? ""
       : newItems.length
         ? newItems.map((it) => renderLearnItem(it, state, viewDate, {})).join("")
         : `<p class="ss-empty">${
@@ -989,11 +987,11 @@
 
       <section class="ss-section${newLocked ? " is-locked" : ""}">
         <h2>Новое · первый проход${newLocked ? " · закрыто" : ""}</h2>
-        <p class="ss-section-lead">${
+        ${
           newLocked
-            ? "Правило: пока долг не закрыт, новых билетов нет."
-            : "Отметь «пройден», когда можешь назвать условия и идею доказательства вслух."
-        }</p>
+            ? ""
+            : `<p class="ss-section-lead">Отметь «пройден», когда можешь назвать условия и идею доказательства вслух.</p>`
+        }
         ${newHtml}
       </section>
 
