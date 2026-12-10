@@ -357,6 +357,33 @@
     return arr.length ? arr : DEFAULT_SRS;
   }
 
+  /** How many tickets already marked firstDone on this calendar day. */
+  function countFirstDoneOn(state, day) {
+    let n = 0;
+    const tickets = (state && state.tickets) || {};
+    for (const id of Object.keys(tickets)) {
+      const t = tickets[id];
+      if (t && t.firstDone === day) n += 1;
+    }
+    return n;
+  }
+
+  /**
+   * First due after «пройден»: stagger by batches so a catch-up day
+   * does not dump everything onto tomorrow.
+   * Batch 0 → +base days, batch 1 → +base+1, …
+   */
+  function staggeredFirstDue(state, day) {
+    const base = srsDays()[1] || 1;
+    const batch =
+      (plan && Number(plan.firstDueStaggerBatch)) > 0
+        ? Number(plan.firstDueStaggerBatch)
+        : 6;
+    const already = countFirstDoneOn(state, day);
+    const extra = Math.floor(already / batch);
+    return addDays(day, Math.max(1, base + extra));
+  }
+
   function syncFactCards(ticketId, level, due) {
     const ids = cardsByTicket.get(ticketId) || [];
     if (!ids.length) return;
@@ -380,7 +407,7 @@
     const cur = ticketState(state, id);
     const day = when || todayStr();
     let level = 1;
-    let due = addDays(day, srsDays()[1] || 1);
+    let due = staggeredFirstDue(state, day);
     if (!cur.firstDone) {
       state.tickets[id] = { firstDone: day, level, due };
     } else {
@@ -414,6 +441,12 @@
       due = addDays(today, Math.max(1, days));
     }
     if (!cur.firstDone) {
+      // First touch via grade: same stagger as «пройден»
+      due = staggeredFirstDue(state, today);
+      if (kind === "again") {
+        level = 0;
+        due = today;
+      }
       state.tickets[id] = { firstDone: today, level, due };
     } else {
       state.tickets[id] = { firstDone: cur.firstDone, level, due };
@@ -440,7 +473,7 @@
       const cur = ticketState(state, id);
       if (!cur.firstDone) {
         const level = 1;
-        const due = addDays(dateIso, srsDays()[1] || 1);
+        const due = staggeredFirstDue(state, dateIso);
         state.tickets[id] = { firstDone: dateIso, level, due };
         synced = { level, due };
       }
@@ -663,7 +696,7 @@
         <div class="ss-item-actions">
           <a class="ss-btn ss-btn-primary" href="${esc(ticketHref(meta))}">Открыть</a>
           ${theory}
-          <button type="button" class="ss-btn" data-act="done">Пройден · вспомню завтра</button>
+          <button type="button" class="ss-btn" data-act="done">Пройден · в повтор</button>
         </div>
       </div>
     </div>`;

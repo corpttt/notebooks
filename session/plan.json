@@ -8,6 +8,7 @@
   "minutes": 120,
   "holidayMinutes": 50,
   "maxCarry": 6,
+  "firstDueStaggerBatch": 6,
   "pausedSubjects": [
     "geometry"
   ],
