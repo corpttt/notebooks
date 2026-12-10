@@ -287,9 +287,7 @@ code {
   align-items: center;
   gap: 0.35rem;
   padding: 0 0.55rem 0 0.65rem;
-  background: color-mix(in srgb, var(--bg) 88%, transparent);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: var(--bg);
   border-bottom: 1px solid var(--line);
   color: var(--ink);
   font: 14px/1.2 "Segoe UI", system-ui, sans-serif;

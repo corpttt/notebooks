@@ -7,23 +7,25 @@
   --ss-border-muted: var(--border-muted, #21262d);
   --ss-fg: var(--fg, #e6edf3);
   --ss-muted: var(--muted, #8b949e);
-  --ss-link: var(--link, #2f81f7);
-  --ss-link-hover: var(--link-hover, #58a6ff);
+  --ss-acc: #3fb950;
+  --ss-link: var(--link, #3fb950);
+  --ss-link-hover: var(--link-hover, #56d364);
   --ss-success: var(--success, #3fb950);
   --ss-warn: var(--warn, #d29922);
 }
 html[data-theme="light"] {
-  --ss-bg: var(--bg, #f6f8fa);
+  --ss-bg: var(--bg, #f7f7f5);
   --ss-canvas: var(--canvas, #ffffff);
   --ss-panel: var(--panel, #ffffff);
-  --ss-border: var(--border, #d0d7de);
-  --ss-border-muted: var(--border-muted, #eaeef2);
-  --ss-fg: var(--fg, #1f2328);
-  --ss-muted: var(--muted, #656d76);
-  --ss-link: var(--link, #0969da);
-  --ss-link-hover: var(--link-hover, #0550ae);
-  --ss-success: var(--success, #1a7f37);
-  --ss-warn: var(--warn, #9a6700);
+  --ss-border: var(--border, #e4e0d8);
+  --ss-border-muted: var(--border-muted, #efece4);
+  --ss-fg: var(--fg, #1a1a18);
+  --ss-muted: var(--muted, #6a655c);
+  --ss-acc: #1f5c4d;
+  --ss-link: var(--link, #1f5c4d);
+  --ss-link-hover: var(--link-hover, #2a7a68);
+  --ss-success: var(--success, #1f5c4d);
+  --ss-warn: var(--warn, #8a4b1f);
 }
 
 .nb-tabs {
@@ -50,7 +52,7 @@ html[data-theme="light"] {
   cursor: pointer;
 }
 .nb-tab.is-active {
-  background: color-mix(in srgb, var(--ss-link) 18%, transparent);
+  background: color-mix(in srgb, var(--ss-acc) 18%, transparent);
   color: var(--ss-fg);
 }
 .nb-panel[hidden] { display: none !important; }
@@ -115,12 +117,7 @@ html[data-theme="light"] {
   padding: 1.05rem 1.1rem 1.15rem;
   border: 1px solid var(--ss-border);
   border-radius: 14px;
-  background: color-mix(in srgb, var(--ss-panel) 88%, transparent);
-  backdrop-filter: blur(8px);
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.12);
-}
-html[data-theme="light"] .ss-section {
-  box-shadow: 0 8px 24px rgba(31, 35, 40, 0.06);
+  background: var(--ss-panel);
 }
 .ss-section h2 {
   margin: 0 0 0.65rem;
@@ -231,8 +228,13 @@ a.ss-btn:hover { text-decoration: none; color: inherit; }
   cursor: default;
 }
 .ss-btn-primary {
-  background: color-mix(in srgb, var(--ss-link) 18%, var(--ss-canvas));
-  border-color: color-mix(in srgb, var(--ss-link) 45%, var(--ss-border));
+  background: color-mix(in srgb, var(--ss-acc) 18%, var(--ss-canvas));
+  border-color: color-mix(in srgb, var(--ss-acc) 45%, var(--ss-border));
+  color: var(--ss-acc);
+}
+.ss-btn-primary:hover {
+  border-color: var(--ss-acc);
+  color: var(--ss-link-hover);
 }
 .ss-btn-ghost {
   background: transparent;
@@ -249,12 +251,7 @@ a.ss-btn:hover { text-decoration: none; color: inherit; }
   border-radius: 10px;
   padding: 0.75rem 0.85rem;
   margin: 0.55rem 0;
-  background: color-mix(in srgb, var(--ss-link) 6%, var(--ss-panel));
-}
-.ss-recall-prompt {
-  margin: 0.35rem 0 0.65rem;
-  font-size: 0.92rem;
-  color: var(--ss-muted);
+  background: color-mix(in srgb, var(--ss-acc) 6%, var(--ss-panel));
 }
 .ss-nav {
   display: flex;

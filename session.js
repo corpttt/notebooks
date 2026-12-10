@@ -712,14 +712,12 @@
             ${accent ? '<span class="ss-chip ss-chip-accent">акцент</span>' : ""}
           </div>
           <strong class="ss-item-title">№ ${meta.n}. ${esc(title)}</strong>
-          <p class="ss-recall-prompt">Закрой глаза на формулировку. Объясни вслух другому человеку. Потом открой билет и оцени.</p>
           <div class="ss-item-actions">
             <a class="ss-btn ss-btn-primary" href="${esc(ticketHref(meta))}">Открыть билет</a>
             <button type="button" class="ss-btn" data-grade="again">Не вспомнил</button>
             <button type="button" class="ss-btn" data-grade="hard">Шатко</button>
             <button type="button" class="ss-btn" data-grade="good">Вспомнил</button>
           </div>
-          <p class="ss-meta">${accent ? "акцент перед экзаменом" : "due " + esc(st.due || "—")} · уровень ${st.level}</p>
         </div>`;
       })
       .join("");
