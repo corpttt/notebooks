@@ -22,6 +22,10 @@ const SHELL = [
   "./precache.json",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
+  "./icons/menu.png",
+  "./icons/sun.png",
+  "./icons/moon.png",
+  "./icons/refresh.png",
 ];
 
 /* Replaced at publish with the full asset list. */
