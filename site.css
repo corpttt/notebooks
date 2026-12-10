@@ -10,7 +10,7 @@ html[data-theme="light"] {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(13, 17, 23, 0.88);
+  background: rgba(13, 17, 23, 0.92);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid #30363d;
 }
@@ -141,17 +141,12 @@ html[data-theme="light"] .nb-toast {
   min-height: 100dvh;
   font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
   color: #e6edf3;
-  background:
-    radial-gradient(1200px 500px at 10% -10%, rgba(47, 129, 247, 0.14), transparent 55%),
-    radial-gradient(900px 420px at 100% 0%, rgba(63, 185, 80, 0.08), transparent 50%),
-    #010409;
+  /* как тёмная тема HTML-билетов (#0d1117), не чистый чёрный */
+  background: #0d1117;
 }
 html[data-theme="light"] .nb-index-body {
   color: #1f2328;
-  background:
-    radial-gradient(1200px 500px at 10% -10%, rgba(9, 105, 218, 0.08), transparent 55%),
-    radial-gradient(900px 420px at 100% 0%, rgba(26, 127, 55, 0.06), transparent 50%),
-    #f6f8fa;
+  background: #f7f7f5;
 }
 .nb-index-wrap {
   max-width: 42rem;

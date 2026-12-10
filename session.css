@@ -1,6 +1,6 @@
 /* Session «Сегодня» — works on timetable styles.css and notebooks-site site.css */
 :root, html[data-theme="dark"] {
-  --ss-bg: var(--bg, #010409);
+  --ss-bg: var(--bg, #0d1117);
   --ss-canvas: var(--canvas, #0d1117);
   --ss-panel: var(--panel, #161b22);
   --ss-border: var(--border, #30363d);
@@ -192,15 +192,19 @@ html[data-theme="light"] .ss-section {
 a.ss-item-title:hover { color: var(--ss-link-hover); text-decoration: underline; }
 .ss-item-actions {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
+  flex-wrap: wrap;
   gap: 0.4rem;
   margin-top: 0.65rem;
   width: 100%;
 }
+.ss-item-actions > .ss-btn {
+  flex: 1 1 0;
+  min-width: 0;
+}
 .ss-btn {
   appearance: none;
   box-sizing: border-box;
-  width: 100%;
   justify-content: center;
   text-align: center;
   border: 1px solid var(--ss-border);

@@ -675,11 +675,6 @@
     const title = meta.title || "Билет " + it.n;
     const done =
       !!ticketState(state, it.id).firstDone || isChecked(state, dateIso, it.id);
-    const debt = opts && opts.debt;
-    const plannedNote =
-      debt && it.planned
-        ? `<span class="ss-meta">долг с ${esc(it.planned.slice(5))}</span>`
-        : "";
     const theory =
       meta.theory && meta.theory.href
         ? `<a class="ss-btn ss-btn-ghost" href="${esc(
@@ -692,7 +687,6 @@
           <span class="${chipClass(it.subject)}">${esc(SUBJECT_TITLE[it.subject] || it.subject)}</span>
         </div>
         <a class="ss-item-title" href="${esc(ticketHref(meta))}">№ ${it.n}. ${esc(title)}</a>
-        ${plannedNote}
         <div class="ss-item-actions">
           <a class="ss-btn ss-btn-primary" href="${esc(ticketHref(meta))}">Открыть</a>
           ${theory}
@@ -850,13 +844,6 @@
       <div class="ss-hero">
         <p class="ss-kicker">Календарь сессии</p>
         <h1 class="ss-title">План и прогресс</h1>
-        <p class="ss-meta">${esc(plan.start)} → все билеты к ${esc(
-      plan.firstPassEnd
-    )}${
-      plan.holidayStart
-        ? ` · каникулы ${esc(plan.holidayStart)}–${esc(plan.holidayEnd)} (меньше нового)`
-        : ""
-    } → ${esc(plan.end)}</p>
         <div class="ss-progress">
           <div class="ss-progress-bar" aria-hidden="true"><div class="ss-progress-fill" style="width:${stats.pct}%"></div></div>
           <p class="ss-progress-label">Первый проход: ${stats.done} / ${stats.total} (${stats.pct}%)</p>
@@ -971,11 +958,6 @@
       <div class="ss-hero">
         <p class="ss-kicker">${isToday ? "Сегодня" : "День плана"} · ${esc(fmtRu(viewDate))}</p>
         <h1 class="ss-title">${esc(day.label || "Занятие")}</h1>
-        <p class="ss-meta">${day.minutes || plan.minutes || 120} мин · режим ${
-      day.mode === "review_only" ? "только повтор" : "первый проход"
-    } · до первого прохода ${esc(plan.firstPassEnd)}${
-      focusNote ? " · " + esc(focusNote) : ""
-    }${newLocked ? " · новое закрыто, пока есть долг" : ""}</p>
         <div class="ss-progress">
           <div class="ss-progress-bar" aria-hidden="true"><div class="ss-progress-fill" style="width:${stats.pct}%"></div></div>
           <p class="ss-progress-label">Первый проход: ${stats.done} / ${stats.total} (${stats.pct}%)</p>
@@ -988,24 +970,10 @@
         <button type="button" class="ss-btn" data-nav="1">Завтра →</button>
       </div>
 
-      <div class="ss-tip">
-        ${
-          newLocked
-            ? `<strong>Сначала долг:</strong> пока не закрыты старые билеты (${debt.total}), новое не открывается. Один билет из долга — вспомни вслух, потом открой.`
-            : `<strong>20 минут:</strong> один билет из нового — сначала вспомни вслух, потом открой текст.
-        Полное занятие (~2 ч): вспомни${
-          focus.length ? " (сначала акцент-предмет)" : ""
-        } → новое → отметь пройденное.`
-        }
-      </div>
-
       ${
         debt.total
           ? `<div class="ss-debt"><section class="ss-section">
         <h2>Долг · не закрыто раньше</h2>
-        <p class="ss-section-lead">${debt.total} билет(ов); показываем до ${
-              plan.maxCarry || 6
-            }${debt.more ? `, ещё ${debt.more} в очереди` : ""}. Новое откроется, когда долг станет 0.</p>
         ${debt.show.map((it) => renderLearnItem(it, state, viewDate, { debt: true })).join("")}
       </section></div>`
           : ""
