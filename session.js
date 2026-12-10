@@ -428,8 +428,9 @@
     const ladder = srsDays();
 
     if (kind === "again") {
+      // Fail → shortest step (+1 day), leave today's due list (not due=today).
       level = 0;
-      due = today;
+      due = addDays(today, 1);
     } else if (kind === "hard") {
       level = Math.max(1, Math.min(level, 1));
       due = addDays(today, ladder[1] || 1);
@@ -441,11 +442,9 @@
       due = addDays(today, Math.max(1, days));
     }
     if (!cur.firstDone) {
-      // First touch via grade: same stagger as «пройден»
-      due = staggeredFirstDue(state, today);
-      if (kind === "again") {
-        level = 0;
-        due = today;
+      if (kind !== "again") {
+        // First touch via grade: same stagger as «пройден»
+        due = staggeredFirstDue(state, today);
       }
       state.tickets[id] = { firstDone: today, level, due };
     } else {
