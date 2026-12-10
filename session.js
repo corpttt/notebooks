@@ -687,15 +687,16 @@
           )}">Теория</a>`
         : "";
     return `<div class="ss-item${done ? " is-done" : ""}" data-id="${esc(it.id)}">
-      <input class="ss-check" type="checkbox" ${done ? "checked" : ""} data-act="check" aria-label="Пройден">
       <div class="ss-item-main">
-        <span class="${chipClass(it.subject)}">${esc(SUBJECT_TITLE[it.subject] || it.subject)}</span>
+        <div class="ss-item-tags">
+          <span class="${chipClass(it.subject)}">${esc(SUBJECT_TITLE[it.subject] || it.subject)}</span>
+        </div>
         <a class="ss-item-title" href="${esc(ticketHref(meta))}">№ ${it.n}. ${esc(title)}</a>
         ${plannedNote}
         <div class="ss-item-actions">
           <a class="ss-btn ss-btn-primary" href="${esc(ticketHref(meta))}">Открыть</a>
           ${theory}
-          <button type="button" class="ss-btn" data-act="done">Пройден · в повтор</button>
+          <button type="button" class="ss-btn${done ? " ss-btn-done" : ""}" data-act="done"${done ? " disabled" : ""}>Пройден</button>
         </div>
       </div>
     </div>`;
@@ -714,9 +715,11 @@
       .map(({ id, meta, st, accent }) => {
         const title = meta.title || id;
         return `<div class="ss-recall${accent ? " is-accent" : ""}" data-id="${esc(id)}">
-          <span class="${chipClass(meta.subject)}">${esc(SUBJECT_TITLE[meta.subject] || meta.subject)}</span>
-          ${accent ? '<span class="ss-chip ss-chip-accent">акцент</span>' : ""}
-          <strong>№ ${meta.n}. ${esc(title)}</strong>
+          <div class="ss-item-tags">
+            <span class="${chipClass(meta.subject)}">${esc(SUBJECT_TITLE[meta.subject] || meta.subject)}</span>
+            ${accent ? '<span class="ss-chip ss-chip-accent">акцент</span>' : ""}
+          </div>
+          <strong class="ss-item-title">№ ${meta.n}. ${esc(title)}</strong>
           <p class="ss-recall-prompt">Закрой глаза на формулировку. Объясни вслух другому человеку. Потом открой билет и оцени.</p>
           <div class="ss-item-actions">
             <a class="ss-btn ss-btn-primary" href="${esc(ticketHref(meta))}">Открыть билет</a>
@@ -908,12 +911,7 @@
       });
     });
 
-    const todayBtn = root.querySelector(".ss-cal-day.is-today");
-    if (todayBtn) {
-      try {
-        todayBtn.scrollIntoView({ block: "nearest", behavior: "instant" });
-      } catch (_) {}
-    }
+    /* не скроллим к «сегодня» при открытии вкладки — иначе прыжок в середину */
   }
 
   function renderToday(root) {
@@ -1049,11 +1047,6 @@
 
     root.querySelectorAll(".ss-item").forEach((row) => {
       const id = row.getAttribute("data-id");
-      row.querySelector('[data-act="check"]')?.addEventListener("change", (e) => {
-        const on = !!e.target.checked;
-        setChecked(viewDate, id, on);
-        refreshAll();
-      });
       row.querySelector('[data-act="done"]')?.addEventListener("click", () => {
         setChecked(viewDate, id, true);
         markFirstDone(id, viewDate);
@@ -1153,6 +1146,9 @@
       if (name === "calendar" && calendarRoot && plan) renderCalendar(calendarRoot);
       try {
         localStorage.setItem(TAB_KEY, name);
+      } catch (_) {}
+      try {
+        window.scrollTo(0, 0);
       } catch (_) {}
     };
     tabs.forEach((t) =>

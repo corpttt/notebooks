@@ -10,42 +10,50 @@ html[data-theme="light"] {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(13, 17, 23, 0.92);
-  backdrop-filter: blur(8px);
+  background: rgba(13, 17, 23, 0.88);
+  backdrop-filter: blur(10px);
   border-bottom: 1px solid #30363d;
 }
 html[data-theme="light"] .nb-app-header {
-  background: rgba(246, 248, 250, 0.92);
+  background: rgba(246, 248, 250, 0.9);
   border-bottom-color: #d0d7de;
 }
 .nb-app-header-inner {
-  max-width: 48rem;
+  max-width: 42rem;
   margin: 0 auto;
-  padding: 0.65rem 1rem;
+  padding: 0.7rem 1rem;
   display: flex;
   align-items: center;
   gap: 0.6rem;
   flex-wrap: wrap;
 }
+@media (min-width: 900px) {
+  .nb-app-header-inner { max-width: 52rem; }
+}
+@media (min-width: 1200px) {
+  .nb-app-header-inner { max-width: 60rem; }
+}
 .nb-brand {
   display: flex;
   align-items: center;
-  gap: 0.45rem;
-  font: 600 14px/1.3 system-ui, sans-serif;
+  gap: 0.5rem;
+  font: 600 15px/1.3 system-ui, -apple-system, "Segoe UI", sans-serif;
+  letter-spacing: -0.01em;
   color: #e6edf3;
   text-decoration: none;
+  text-transform: lowercase;
 }
 html[data-theme="light"] .nb-brand { color: #1f2328; }
-.nb-brand:hover { text-decoration: none; opacity: 0.9; }
+.nb-brand:hover { text-decoration: none; opacity: 0.92; }
 .nb-brand-mark {
-  width: 26px;
-  height: 26px;
-  border-radius: 6px;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
   border: 1px solid #30363d;
   background: #161b22;
   display: grid;
   place-items: center;
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 700;
   color: #2f81f7;
 }
@@ -127,21 +135,34 @@ html[data-theme="light"] .nb-toast {
   color: #1f2328;
 }
 
-/* index page */
+/* index page — как «Карточки»: мягкий фон */
 .nb-index-body {
   margin: 0;
-  font: 16px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
-  background: #0d1117;
+  min-height: 100dvh;
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
   color: #e6edf3;
+  background:
+    radial-gradient(1200px 500px at 10% -10%, rgba(47, 129, 247, 0.14), transparent 55%),
+    radial-gradient(900px 420px at 100% 0%, rgba(63, 185, 80, 0.08), transparent 50%),
+    #010409;
 }
 html[data-theme="light"] .nb-index-body {
-  background: #f6f8fa;
   color: #1f2328;
+  background:
+    radial-gradient(1200px 500px at 10% -10%, rgba(9, 105, 218, 0.08), transparent 55%),
+    radial-gradient(900px 420px at 100% 0%, rgba(26, 127, 55, 0.06), transparent 50%),
+    #f6f8fa;
 }
 .nb-index-wrap {
   max-width: 42rem;
   margin: 0 auto;
-  padding: 1.25rem 1rem 3rem;
+  padding: 1.1rem 1rem 4rem;
+}
+@media (min-width: 900px) {
+  .nb-index-wrap { max-width: 52rem; }
+}
+@media (min-width: 1200px) {
+  .nb-index-wrap { max-width: 60rem; }
 }
 .nb-index-wrap h1 { font-size: 1.35rem; margin: 0 0 1rem; }
 .nb-index-wrap .sub { color: #8b949e; font-size: 0.85rem; margin-top: 1.5rem; }
