@@ -54,6 +54,7 @@
   "./geometry-exam.html",
   "./geometry-practice.html",
   "./geometry-theory.html",
+  "./icons/home.png",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./icons/menu.png",
@@ -122,7 +123,7 @@
   "./общее/icons/sun.png",
   "./общее/тетрадь.css",
   "./общее/тетрадь.js",
-  "./site.css?v=24",
-  "./site.js?v=24",
-  "./theme.js?v=24"
+  "./site.css?v=25",
+  "./site.js?v=25",
+  "./theme.js?v=25"
 ]

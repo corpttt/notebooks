@@ -6,30 +6,36 @@ html[data-theme="light"] {
   color-scheme: light;
 }
 
+/* как .nb-chrome в билетах */
 .nb-app-header {
   position: sticky;
   top: 0;
-  left: 0;
-  right: 0;
   z-index: 50;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
   height: 3.1rem;
-  /* как .nb-chrome в билетах: на всю ширину экрана, слегка прозрачная */
+  padding: 0 0.55rem 0 0.65rem;
+  display: flex;
+  align-items: center;
   background: color-mix(in srgb, #0d1117 88%, transparent);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border-bottom: 1px solid #30363d;
+  overflow: hidden;
 }
 html[data-theme="light"] .nb-app-header {
   background: color-mix(in srgb, #f7f7f5 88%, transparent);
   border-bottom-color: #e4e0d8;
 }
 .nb-app-header-inner {
-  /* без max-width — кнопки у краёв экрана, как в билетах */
+  box-sizing: border-box;
   width: 100%;
-  max-width: none;
+  max-width: 100%;
+  min-width: 0;
   height: 100%;
   margin: 0;
-  padding: 0 0.55rem 0 0.65rem;
+  padding: 0;
   display: flex;
   align-items: center;
   gap: 0.35rem;
@@ -37,30 +43,22 @@ html[data-theme="light"] .nb-app-header {
 .nb-brand {
   display: flex;
   align-items: center;
-  gap: 0.35rem;
+  gap: 0.15rem;
   min-width: 0;
   flex: 1 1 auto;
-  font: 600 0.92rem/1.2 "Segoe UI", system-ui, sans-serif;
-  letter-spacing: -0.01em;
   color: #e6edf3;
   text-decoration: none;
-  text-transform: none;
   opacity: 0.92;
 }
 html[data-theme="light"] .nb-brand { color: #1a1a18; }
 .nb-brand:hover { text-decoration: none; opacity: 1; }
-.nb-brand-icon {
-  width: 1.35rem;
-  height: 1.35rem;
-  display: block;
-  flex-shrink: 0;
-  opacity: 0.92;
-  /* ios7 PNG тёмные — в тёмной теме инвертируем, как в билетах */
-  filter: invert(1) brightness(1.05);
-}
-html[data-theme="light"] .nb-brand-icon {
-  filter: none;
-  opacity: 0.88;
+.nb-chrome-title {
+  min-width: 0;
+  font: 600 0.92rem/1.2 "Segoe UI", system-ui, sans-serif;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .nb-header-actions {
   margin-left: auto;
@@ -69,25 +67,30 @@ html[data-theme="light"] .nb-brand-icon {
   align-items: center;
   flex-shrink: 0;
 }
-.nb-btn {
+/* те же .nb-icon-btn, что в билетах */
+.nb-icon-btn {
   appearance: none;
-  border: none;
-  background: transparent;
-  color: #e6edf3;
-  border-radius: 8px;
-  padding: 0;
-  width: 2.45rem;
-  height: 2.45rem;
-  font: 15px/1 "Segoe UI", system-ui, sans-serif;
-  cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0;
+  width: 2.45rem;
+  height: 2.45rem;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
   text-decoration: none;
   flex-shrink: 0;
 }
-.nb-btn img {
+.nb-icon-btn:hover {
+  background: color-mix(in srgb, #3fb950 12%, transparent);
+}
+html[data-theme="light"] .nb-icon-btn:hover {
+  background: color-mix(in srgb, #1f5c4d 12%, transparent);
+}
+.nb-icon-btn img {
   width: 1.35rem;
   height: 1.35rem;
   display: block;
@@ -95,23 +98,27 @@ html[data-theme="light"] .nb-brand-icon {
   opacity: 0.92;
   filter: invert(1) brightness(1.05);
 }
-html[data-theme="light"] .nb-btn img {
+html[data-theme="light"] .nb-icon-btn img {
   filter: none;
   opacity: 0.88;
 }
-a.nb-btn:hover { text-decoration: none; color: inherit; }
-html[data-theme="light"] .nb-btn {
-  color: #1a1a18;
+.nb-btn {
+  appearance: none;
+  border: none;
   background: transparent;
+  color: #e6edf3;
+  border-radius: 8px;
+  padding: 0;
+  font: 15px/1 "Segoe UI", system-ui, sans-serif;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  flex-shrink: 0;
 }
-.nb-btn:hover {
-  background: color-mix(in srgb, #3fb950 12%, transparent);
-}
-html[data-theme="light"] .nb-btn:hover {
-  background: color-mix(in srgb, #1f5c4d 12%, transparent);
-}
+a.nb-btn:hover { text-decoration: none; color: inherit; }
 .nb-btn:disabled { opacity: 0.55; cursor: default; }
-.nb-btn-primary img { filter: none; opacity: 1; }
 .nb-btn-primary {
   width: auto;
   height: auto;
@@ -166,10 +173,16 @@ html[data-theme="light"] .nb-toast {
 .nb-index-body {
   margin: 0;
   min-height: 100dvh;
+  max-width: 100%;
+  overflow-x: hidden;
   font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
   color: #e6edf3;
   /* как тёмная тема HTML-билетов (#0d1117), не чистый чёрный */
   background: #0d1117;
+}
+html {
+  max-width: 100%;
+  overflow-x: hidden;
 }
 html[data-theme="light"] .nb-index-body {
   color: #1f2328;
