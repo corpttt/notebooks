@@ -9,29 +9,30 @@ html[data-theme="light"] {
 .nb-app-header {
   position: sticky;
   top: 0;
+  left: 0;
+  right: 0;
   z-index: 50;
   height: 3.1rem;
-  background: #0d1117;
+  /* как .nb-chrome в билетах: на всю ширину экрана, слегка прозрачная */
+  background: color-mix(in srgb, #0d1117 88%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   border-bottom: 1px solid #30363d;
 }
 html[data-theme="light"] .nb-app-header {
-  background: #f7f7f5;
+  background: color-mix(in srgb, #f7f7f5 88%, transparent);
   border-bottom-color: #e4e0d8;
 }
 .nb-app-header-inner {
-  max-width: 42rem;
+  /* без max-width — кнопки у краёв экрана, как в билетах */
+  width: 100%;
+  max-width: none;
   height: 100%;
-  margin: 0 auto;
+  margin: 0;
   padding: 0 0.55rem 0 0.65rem;
   display: flex;
   align-items: center;
   gap: 0.35rem;
-}
-@media (min-width: 900px) {
-  .nb-app-header-inner { max-width: 52rem; }
-}
-@media (min-width: 1200px) {
-  .nb-app-header-inner { max-width: 60rem; }
 }
 .nb-brand {
   display: flex;
