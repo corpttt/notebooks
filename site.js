@@ -1,5 +1,5 @@
 (function () {
-  const CACHE_NAME = "notebooks-shell-v25";
+  const CACHE_NAME = "notebooks-shell-v26";
   const PROTECTED_KEYS = [
     "ucheba-session-progress",
     "ucheba-review-state",
@@ -122,7 +122,7 @@
   function registerSW() {
     if (!("serviceWorker" in navigator)) return;
     navigator.serviceWorker
-      .register("./sw.js?v=25")
+      .register("./sw.js?v=26")
       .then((reg) => {
         reg.update().catch(() => {});
         if (reg.waiting) {

@@ -681,10 +681,19 @@
             ticketHref({ href: meta.theory.href })
           )}">Теория</a>`
         : "";
+    let debtChip = "";
+    if (opts && opts.debt && it.planned) {
+      const lag = Math.round(
+        (parseIso(dateIso) - parseIso(it.planned)) / 86400000
+      );
+      const lagNote = lag > 0 ? ` · ${lag} дн` : "";
+      debtChip = `<span class="ss-chip ss-chip-debt">долг с ${esc(fmtShort(it.planned))}${lagNote}</span>`;
+    }
     return `<div class="ss-item${done ? " is-done" : ""}" data-id="${esc(it.id)}">
       <div class="ss-item-main">
         <div class="ss-item-tags">
           <span class="${chipClass(it.subject)}">${esc(SUBJECT_TITLE[it.subject] || it.subject)}</span>
+          ${debtChip}
         </div>
         <a class="ss-item-title" href="${esc(ticketHref(meta))}">№ ${it.n}. ${esc(title)}</a>
         <div class="ss-item-actions">
