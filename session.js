@@ -653,6 +653,120 @@
     return "ss-chip ss-chip-" + subject;
   }
 
+  /* Маркер ключевых слов — тот же набор, что в тетрадь.js (билеты) */
+  const KW_GROUPS = [
+    {
+      cls: "nb-kw-thm",
+      words: [
+        "Теорема",
+        "Лемма",
+        "Предложение",
+        "Следствие",
+        "Утверждение",
+        "Corollary",
+        "Theorem",
+        "Lemma",
+      ],
+    },
+    {
+      cls: "nb-kw-def",
+      words: ["Определение", "Критерий", "Аксиома", "Definition", "Axiom"],
+    },
+    {
+      cls: "nb-kw-ex",
+      words: [
+        "Пример",
+        "Контрпример",
+        "Замечание",
+        "Example",
+        "Remark",
+        "Note",
+      ],
+    },
+    {
+      cls: "nb-kw-pf",
+      words: ["Доказательство", "Своими словами", "Идея", "Proof"],
+    },
+  ];
+  const KW_SKIP =
+    "SCRIPT,STYLE,NOSCRIPT,TEXTAREA,CODE,PRE,KBD,SAMP,.katex,.katex-display,.nb-chrome,.nb-app-header,.nb-menu-panel,.ss-side-rail,mark.nb-kw,.ss-chip,button.ss-btn,button.ss-side-btn";
+
+  function kwEscape(s) {
+    return String(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  }
+
+  function buildKwMatcher() {
+    const items = [];
+    KW_GROUPS.forEach((g) => {
+      g.words.forEach((w) => items.push({ word: w, cls: g.cls }));
+    });
+    items.sort((a, b) => b.word.length - a.word.length);
+    const clsByLower = {};
+    items.forEach((it) => {
+      const k = it.word.toLowerCase();
+      if (!clsByLower[k]) clsByLower[k] = it.cls;
+    });
+    const alt = items.map((it) => kwEscape(it.word)).join("|");
+    const re = new RegExp(
+      "(?<![\\p{L}\\p{N}_])(" + alt + ")(?![\\p{L}\\p{N}_])",
+      "giu"
+    );
+    return { re, clsByLower };
+  }
+
+  const kwMatcher = buildKwMatcher();
+
+  function shouldSkipKwNode(node) {
+    if (!node || node.nodeType !== 1) return false;
+    if (node.matches && node.matches(KW_SKIP)) return true;
+    if (node.closest && node.closest(KW_SKIP)) return true;
+    return false;
+  }
+
+  function highlightKeywords(root) {
+    if (!root) return;
+    const m = kwMatcher;
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode(node) {
+        if (!node.nodeValue || !node.nodeValue.trim()) {
+          return NodeFilter.FILTER_REJECT;
+        }
+        if (shouldSkipKwNode(node.parentElement)) {
+          return NodeFilter.FILTER_REJECT;
+        }
+        return NodeFilter.FILTER_ACCEPT;
+      },
+    });
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach((textNode) => {
+      const text = textNode.nodeValue;
+      m.re.lastIndex = 0;
+      if (!m.re.test(text)) return;
+      m.re.lastIndex = 0;
+      const frag = document.createDocumentFragment();
+      let last = 0;
+      let match;
+      while ((match = m.re.exec(text))) {
+        if (match.index > last) {
+          frag.appendChild(
+            document.createTextNode(text.slice(last, match.index))
+          );
+        }
+        const mark = document.createElement("mark");
+        const cls = m.clsByLower[match[1].toLowerCase()] || "nb-kw-thm";
+        mark.className = "nb-kw " + cls;
+        mark.textContent = match[1];
+        frag.appendChild(mark);
+        last = match.index + match[1].length;
+      }
+      if (last < text.length) {
+        frag.appendChild(document.createTextNode(text.slice(last)));
+      }
+      textNode.parentNode.replaceChild(frag, textNode);
+    });
+  }
+
   function esc(s) {
     return String(s)
       .replace(/&/g, "&amp;")
@@ -951,6 +1065,7 @@
         const html = await loadTicketBody(id, meta);
         body.innerHTML = html;
         body.setAttribute("data-loaded", "1");
+        highlightKeywords(body);
         renderKatexIn(body);
       } catch (e) {
         const href = ticketHref(meta);
@@ -1357,6 +1472,8 @@
       </section>
     `;
 
+    highlightKeywords(root);
+
     root.querySelectorAll("[data-nav]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const v = btn.getAttribute("data-nav");
@@ -1402,6 +1519,7 @@
       ".ss-card-shell.is-open .ss-ticket-body[data-loaded]"
     );
     if (openBody) {
+      highlightKeywords(openBody);
       ensureKatex()
         .then(() => {
           renderKatexIn(openBody);
