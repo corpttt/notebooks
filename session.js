@@ -1001,14 +1001,16 @@
     return `<div class="ss-card-shell${open}" data-id="${esc(it.id)}" data-kind="learn">
       <article class="ss-card ss-item${done ? " is-done" : ""}${open}">
         <div class="ss-card-head">
-          <div class="ss-item-tags">
-            <span class="${chipClass(it.subject)}">${esc(SUBJECT_TITLE[it.subject] || it.subject)}</span>
-            ${debtChip}
-          </div>
           <button type="button" class="ss-expand" data-act="toggle" aria-expanded="${
             open ? "true" : "false"
           }">
-            <span class="ss-item-title">№ ${it.n}. ${esc(title)}</span>
+            <div class="ss-expand-main">
+              <div class="ss-item-tags">
+                <span class="${chipClass(it.subject)}">${esc(SUBJECT_TITLE[it.subject] || it.subject)}</span>
+                ${debtChip}
+              </div>
+              <span class="ss-item-title">№ ${it.n}. ${esc(title)}</span>
+            </div>
             <span class="ss-chevron" aria-hidden="true"></span>
           </button>
         </div>
@@ -1046,15 +1048,17 @@
         return `<div class="ss-card-shell${open}" data-id="${esc(id)}" data-kind="recall">
           <article class="ss-card ss-recall${accent ? " is-accent" : ""}${open}">
             <div class="ss-card-head">
-              <div class="ss-item-tags">
-                <span class="${chipClass(meta.subject)}">${esc(SUBJECT_TITLE[meta.subject] || meta.subject)}</span>
-                ${accent ? '<span class="ss-chip ss-chip-accent">акцент</span>' : ""}
-                <span class="ss-chip">due ${esc(st.due || "—")} · ур. ${st.level}</span>
-              </div>
               <button type="button" class="ss-expand" data-act="toggle" aria-expanded="${
                 open ? "true" : "false"
               }">
-                <span class="ss-item-title">№ ${meta.n}. ${esc(title)}</span>
+                <div class="ss-expand-main">
+                  <div class="ss-item-tags">
+                    <span class="${chipClass(meta.subject)}">${esc(SUBJECT_TITLE[meta.subject] || meta.subject)}</span>
+                    ${accent ? '<span class="ss-chip ss-chip-accent">акцент</span>' : ""}
+                    <span class="ss-chip">due ${esc(st.due || "—")} · ур. ${st.level}</span>
+                  </div>
+                  <span class="ss-item-title">№ ${meta.n}. ${esc(title)}</span>
+                </div>
                 <span class="ss-chevron" aria-hidden="true"></span>
               </button>
             </div>

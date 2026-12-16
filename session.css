@@ -173,31 +173,57 @@ html[data-theme="light"] {
 .ss-card-head {
   position: relative;
   min-width: 0;
+  margin: 0 -0.35rem;
 }
 .ss-expand {
   appearance: none;
   width: 100%;
+  box-sizing: border-box;
   display: flex;
-  align-items: flex-start;
-  gap: 0.55rem;
+  align-items: center;
+  gap: 0.75rem;
   margin: 0;
-  padding: 0;
+  padding: 0.85rem 0.7rem;
+  min-height: 3.6rem;
   border: 0;
+  border-radius: 12px;
   background: transparent;
   color: inherit;
   font: inherit;
   text-align: left;
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.15s ease;
+}
+.ss-expand:hover {
+  background: color-mix(in srgb, var(--ss-acc) 8%, transparent);
+}
+.ss-expand:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--ss-acc) 55%, transparent);
+  outline-offset: 2px;
+}
+.ss-expand-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.ss-expand .ss-item-tags {
+  margin: 0;
 }
 .ss-expand .ss-item-title {
   flex: 1 1 auto;
   margin: 0;
+  line-height: 1.35;
 }
 .ss-chevron {
   flex: 0 0 auto;
-  width: 0.55rem;
-  height: 0.55rem;
-  margin-top: 0.45rem;
+  box-sizing: content-box;
+  width: 0.65rem;
+  height: 0.65rem;
+  padding: 0.85rem;
+  margin: 0;
   border-right: 2px solid var(--ss-muted);
   border-bottom: 2px solid var(--ss-muted);
   transform: rotate(45deg);
@@ -205,7 +231,6 @@ html[data-theme="light"] {
 }
 .ss-card.is-open .ss-chevron {
   transform: rotate(225deg);
-  margin-top: 0.55rem;
   border-color: var(--ss-acc);
 }
 .ss-expand-panel {
