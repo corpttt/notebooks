@@ -174,7 +174,8 @@ html[data-theme="light"] .nb-toast {
   margin: 0;
   min-height: 100dvh;
   max-width: 100%;
-  overflow-x: hidden;
+  /* clip keeps sticky usable; hidden would freeze side-rail sticky */
+  overflow-x: clip;
   font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
   color: #e6edf3;
   /* как тёмная тема HTML-билетов (#0d1117), не чистый чёрный */
@@ -182,7 +183,7 @@ html[data-theme="light"] .nb-toast {
 }
 html {
   max-width: 100%;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 html[data-theme="light"] .nb-index-body {
   color: #1f2328;

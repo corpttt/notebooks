@@ -156,17 +156,14 @@ html[data-theme="light"] {
 }
 
 .ss-card-shell {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  column-gap: 0.85rem;
-  align-items: start;
+  position: relative;
+  display: block;
   margin: 0.65rem 0;
+  box-sizing: border-box;
 }
 .ss-card-shell.is-open {
-  grid-template-columns: minmax(0, 1fr) 3rem;
-  width: calc(100% + 3.85rem);
-  max-width: none;
-  margin-right: -3.85rem;
+  /* gutter so ticket text never sits under the rail */
+  padding-right: 3.6rem;
 }
 .ss-card {
   position: relative;
@@ -246,19 +243,22 @@ html[data-theme="light"] {
 .ss-ticket-body p { margin: 0.55rem 0; }
 .ss-ticket-body .katex-display { margin: 0.75rem 0; overflow-x: auto; overflow-y: hidden; }
 
-/* Outside the ticket card; sticky until the shell (ticket) ends */
+/*
+ * Side rail: position:fixed + JS clamp (CSS sticky breaks under
+ * html/body overflow-x). Lives in the reserved padding gutter.
+ */
 .ss-side-rail {
   display: none;
   flex-direction: column;
   gap: 0.45rem;
-  position: sticky;
+  position: fixed;
   top: 4.6rem;
-  z-index: 8;
-  justify-self: end;
-  align-self: start;
+  right: max(0.55rem, env(safe-area-inset-right));
+  z-index: 40;
   width: 2.85rem;
   padding: 0;
   margin: 0;
+  pointer-events: auto;
   animation: ss-rail-in 0.28s ease;
 }
 .ss-card-shell.is-open .ss-side-rail {
@@ -270,7 +270,9 @@ html[data-theme="light"] {
 }
 #session-today,
 .ss-section,
-.ss-debt {
+.ss-debt,
+.nb-index-wrap,
+.nb-panel {
   overflow: visible;
 }
 .ss-side-btn {
@@ -328,19 +330,15 @@ html[data-theme="light"] {
 
 @media (max-width: 720px) {
   .ss-card-shell.is-open {
-    grid-template-columns: minmax(0, 1fr);
+    padding-right: 3.35rem;
   }
   .ss-card-shell.is-open .ss-side-rail {
-    position: fixed;
-    right: max(0.7rem, env(safe-area-inset-right));
-    top: 42%;
-    transform: translateY(-50%);
-    padding: 0.4rem;
+    padding: 0.35rem;
     border-radius: 1rem;
     border: 1px solid var(--ss-border);
     background: color-mix(in srgb, var(--ss-panel) 92%, transparent);
     backdrop-filter: blur(10px);
-    justify-self: unset;
+    -webkit-backdrop-filter: blur(10px);
   }
   .ss-card-shell.is-open .ss-side-rail .ss-side-btn:hover:not(:disabled) {
     transform: scale(1.05);
