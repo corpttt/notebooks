@@ -856,68 +856,19 @@
     return el && el.closest ? el.closest(".ss-card-shell") : null;
   }
 
-  const RAIL_TOP_PAD = 4.6 * 16; /* ~header */
-  const RAIL_GAP = 10;
-  let railRaf = 0;
-
   function clearRailInline(rail) {
     if (!rail) return;
     rail.style.top = "";
     rail.style.left = "";
     rail.style.right = "";
     rail.style.visibility = "";
+    rail.style.position = "";
   }
 
-  function pinOpenSideRail() {
-    if (!todayRoot) return;
-    const shell = todayRoot.querySelector(".ss-card-shell.is-open");
-    const rail = shell && shell.querySelector(".ss-side-rail");
-    if (!shell || !rail) return;
-
-    const card = shell.querySelector(".ss-card") || shell;
-    const shellRect = shell.getBoundingClientRect();
-    const cardRect = card.getBoundingClientRect();
-    const railH = Math.max(rail.offsetHeight, 48);
-    const railW = Math.max(rail.offsetWidth, 46);
-    const viewH = window.innerHeight || 0;
-    const viewW = window.innerWidth || 0;
-    const safeRight = 8;
-
-    /* Hide when the ticket left the viewport */
-    if (shellRect.bottom < RAIL_TOP_PAD || shellRect.top > viewH - 24) {
-      rail.style.visibility = "hidden";
-      return;
-    }
-    rail.style.visibility = "visible";
-
-    /* Stick under header while scrolling the ticket; unstick at shell ends */
-    let top = Math.min(
-      Math.max(shellRect.top, RAIL_TOP_PAD),
-      shellRect.bottom - railH - 8
-    );
-    top = Math.max(8, Math.min(top, viewH - railH - 8));
-
-    /* Sit in the shell's right gutter (padding-right), never over ticket text */
-    let left = cardRect.right + RAIL_GAP;
-    const gutterRight = shellRect.right - RAIL_GAP - railW;
-    if (gutterRight >= cardRect.right) {
-      left = Math.min(left, gutterRight);
-    }
-    if (left + railW > viewW - safeRight) {
-      left = Math.max(safeRight, viewW - railW - safeRight);
-    }
-
-    rail.style.right = "auto";
-    rail.style.left = Math.round(left) + "px";
-    rail.style.top = Math.round(top) + "px";
-  }
-
+  /* Rail sits in a CSS grid column (outside the card) + position:sticky */
   function schedulePinSideRail() {
-    if (railRaf) return;
-    railRaf = requestAnimationFrame(() => {
-      railRaf = 0;
-      pinOpenSideRail();
-    });
+    if (!todayRoot) return;
+    todayRoot.querySelectorAll(".ss-side-rail").forEach(clearRailInline);
   }
 
   function closeAllAccordions(exceptId) {
@@ -1467,11 +1418,6 @@
       viewDate = todayStr();
       if (viewDate < plan.start) viewDate = plan.start;
       refreshAll();
-      if (!window.__ssRailPinned) {
-        window.__ssRailPinned = true;
-        window.addEventListener("scroll", schedulePinSideRail, { passive: true });
-        window.addEventListener("resize", schedulePinSideRail);
-      }
     } catch (e) {
       const msg = `<p class="ss-empty">Не удалось загрузить session/plan.json (${esc(
         String(e && e.message ? e.message : e)
