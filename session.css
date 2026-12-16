@@ -113,11 +113,13 @@ html[data-theme="light"] {
 .ss-tip strong { color: var(--ss-warn); }
 
 .ss-section {
+  position: relative;
   margin: 0 0 1.1rem;
   padding: 1.05rem 1.1rem 1.15rem;
   border: 1px solid var(--ss-border);
   border-radius: 14px;
   background: var(--ss-panel);
+  overflow: visible;
 }
 .ss-section h2 {
   margin: 0 0 0.65rem;
@@ -157,21 +159,13 @@ html[data-theme="light"] {
 
 .ss-card-shell {
   position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  column-gap: 0.65rem;
-  align-items: start;
+  display: block;
   margin: 0.65rem 0;
   box-sizing: border-box;
-}
-.ss-card-shell.is-open {
-  /* column 2 = actions outside the ticket card */
-  grid-template-columns: minmax(0, 1fr) 2.85rem;
 }
 .ss-card {
   position: relative;
   min-width: 0;
-  grid-column: 1;
   transition: background 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 .ss-card-head {
@@ -285,22 +279,19 @@ html[data-theme="light"] {
 .ss-ticket-body .katex-display { margin: 0.75rem 0; overflow-x: auto; overflow-y: hidden; }
 
 /*
- * Side rail: own grid column → always outside the ticket card.
- * sticky follows the viewport while the shell is on screen.
+ * Side rail: fixed to the RIGHT of the section panel (outside the border),
+ * not inside the gray card. top/left set by JS.
  */
 .ss-side-rail {
   display: none;
   flex-direction: column;
   gap: 0.45rem;
-  grid-column: 2;
-  position: sticky;
+  position: fixed;
   top: 4.6rem;
-  z-index: 8;
+  z-index: 40;
   width: 2.85rem;
   padding: 0;
   margin: 0;
-  align-self: start;
-  justify-self: end;
   pointer-events: auto;
   animation: ss-rail-in 0.28s ease;
 }
@@ -372,13 +363,12 @@ html[data-theme="light"] {
 }
 
 @media (max-width: 720px) {
-  .ss-card-shell.is-open {
-    grid-template-columns: minmax(0, 1fr) 2.7rem;
-    column-gap: 0.45rem;
-  }
   .ss-side-btn {
     width: 2.7rem;
     height: 2.7rem;
+  }
+  .ss-side-rail {
+    width: 2.7rem;
   }
 }
 .ss-chip {
