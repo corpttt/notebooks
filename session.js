@@ -886,25 +886,24 @@
           <span class="ss-item-title">№ ${it.n}. ${esc(title)}</span>
           <span class="ss-chevron" aria-hidden="true"></span>
         </button>
-        <button type="button" class="ss-corner-done${done ? " is-done" : ""}" data-act="done" ${
-          done ? "disabled" : ""
-        } title="Пройден" aria-label="Пройден">✓</button>
       </div>
       <div class="ss-expand-panel">
         <div class="ss-expand-panel-inner">
-          <div class="ss-ticket-body"${
-            openTicketId === it.id && ticketHtmlCache.has(it.id) ? ' data-loaded="1"' : ""
-          }>${
-            openTicketId === it.id && ticketHtmlCache.has(it.id)
-              ? ticketHtmlCache.get(it.id)
-              : ""
-          }</div>
+          <div class="ss-expand-row">
+            <div class="ss-ticket-body"${
+              openTicketId === it.id && ticketHtmlCache.has(it.id) ? ' data-loaded="1"' : ""
+            }>${
+              openTicketId === it.id && ticketHtmlCache.has(it.id)
+                ? ticketHtmlCache.get(it.id)
+                : ""
+            }</div>
+            <aside class="ss-side-rail" aria-label="Действия">
+              <button type="button" class="ss-side-btn ss-side-done${done ? " is-done" : ""}" data-act="done"${
+                done ? " disabled" : ""
+              } title="Пройден" aria-label="Пройден"><span>✓</span></button>
+            </aside>
+          </div>
         </div>
-      </div>
-      <div class="ss-sticky-bar" aria-hidden="${open ? "false" : "true"}">
-        <button type="button" class="ss-btn ss-btn-done-wide${done ? " ss-btn-done" : ""}" data-act="done"${
-          done ? " disabled" : ""
-        }>Пройден</button>
       </div>
     </article>`;
   }
@@ -938,19 +937,21 @@
           </div>
           <div class="ss-expand-panel">
             <div class="ss-expand-panel-inner">
-              <div class="ss-ticket-body"${
-                openTicketId === id && ticketHtmlCache.has(id) ? ' data-loaded="1"' : ""
-              }>${
-                openTicketId === id && ticketHtmlCache.has(id)
-                  ? ticketHtmlCache.get(id)
-                  : ""
-              }</div>
+              <div class="ss-expand-row">
+                <div class="ss-ticket-body"${
+                  openTicketId === id && ticketHtmlCache.has(id) ? ' data-loaded="1"' : ""
+                }>${
+                  openTicketId === id && ticketHtmlCache.has(id)
+                    ? ticketHtmlCache.get(id)
+                    : ""
+                }</div>
+                <aside class="ss-side-rail ss-side-rail-lights" aria-label="Оценка">
+                  <button type="button" class="ss-side-btn ss-side-again" data-grade="again" title="Не вспомнил" aria-label="Не вспомнил"><span>✕</span></button>
+                  <button type="button" class="ss-side-btn ss-side-hard" data-grade="hard" title="Шатко" aria-label="Шатко"><span>~</span></button>
+                  <button type="button" class="ss-side-btn ss-side-good" data-grade="good" title="Вспомнил" aria-label="Вспомнил"><span>✓</span></button>
+                </aside>
+              </div>
             </div>
-          </div>
-          <div class="ss-sticky-bar ss-lights" aria-hidden="${open ? "false" : "true"}">
-            <button type="button" class="ss-light ss-light-again" data-grade="again">Не вспомнил</button>
-            <button type="button" class="ss-light ss-light-hard" data-grade="hard">Шатко</button>
-            <button type="button" class="ss-light ss-light-good" data-grade="good">Вспомнил</button>
           </div>
         </article>`;
       })
