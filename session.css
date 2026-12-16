@@ -158,12 +158,15 @@ html[data-theme="light"] {
 .ss-card-shell {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  column-gap: 0.7rem;
+  column-gap: 0.85rem;
   align-items: start;
   margin: 0.65rem 0;
 }
 .ss-card-shell.is-open {
-  grid-template-columns: minmax(0, 1fr) 2.85rem;
+  grid-template-columns: minmax(0, 1fr) 3rem;
+  width: calc(100% + 3.85rem);
+  max-width: none;
+  margin-right: -3.85rem;
 }
 .ss-card {
   position: relative;

@@ -765,20 +765,70 @@
     });
   }
 
+  function examPathCandidates(pagePath) {
+    const p = String(pagePath || "./");
+    const out = [p];
+    if (p.includes("/notebooks/")) {
+      out.push(p.replace("/notebooks/", "/"));
+    } else if (/^\.\/[^/]+\.html$/i.test(p)) {
+      out.push("./notebooks/" + p.slice(2));
+    }
+    return out;
+  }
+
   async function fetchExamDoc(pagePath) {
     if (examDocCache.has(pagePath)) return examDocCache.get(pagePath);
-    const res = await fetch(pagePath, { cache: "force-cache" });
-    if (!res.ok) throw new Error("HTTP " + res.status);
-    const html = await res.text();
-    const doc = new DOMParser().parseFromString(html, "text/html");
+    let lastErr = null;
+    let doc = null;
+    let usedPath = pagePath;
+    for (const cand of examPathCandidates(pagePath)) {
+      if (examDocCache.has(cand)) {
+        doc = examDocCache.get(cand);
+        usedPath = cand;
+        break;
+      }
+      try {
+        const res = await fetch(cand, { cache: "no-cache" });
+        if (!res.ok) {
+          lastErr = new Error("HTTP " + res.status + " " + cand);
+          continue;
+        }
+        const html = await res.text();
+        doc = new DOMParser().parseFromString(html, "text/html");
+        usedPath = cand;
+        examDocCache.set(cand, doc);
+        break;
+      } catch (err) {
+        lastErr = err;
+      }
+    }
+    if (!doc) throw lastErr || new Error("fetch " + pagePath);
     examDocCache.set(pagePath, doc);
     return doc;
   }
 
+  function findTicketHeading(doc, hash) {
+    const raw = decodeURIComponent(String(hash || "").replace(/^#/, "")).trim();
+    if (!raw) return null;
+    let start = doc.getElementById(raw);
+    if (start) return start;
+    const heads = [...doc.querySelectorAll("h2[id]")];
+    // Exact / prefix: discrete-билет-1 → discrete-билет-1-…
+    start = heads.find((h) => h.id === raw || h.id.startsWith(raw + "-"));
+    if (start) return start;
+    // Numbered fallback: …билет-12…
+    const m = raw.match(/(?:^|-)(?:билет-)?(\d+)(?:-|$)/i) || raw.match(/^(\d+)-/);
+    if (m) {
+      const n = m[1];
+      const re = new RegExp("(^|-)(билет-)?" + n + "(-|$)", "i");
+      start = heads.find((h) => re.test(h.id));
+      if (start) return start;
+    }
+    return null;
+  }
+
   function extractTicketHtml(doc, hash, pagePath) {
-    const id = decodeURIComponent(String(hash || "").replace(/^#/, ""));
-    if (!id) return "";
-    const start = doc.getElementById(id);
+    const start = findTicketHeading(doc, hash);
     if (!start) return "";
     const box = doc.createElement("div");
     box.appendChild(start.cloneNode(true));
@@ -797,7 +847,7 @@
     const { path, hash } = splitHref(href);
     const doc = await fetchExamDoc(path);
     const html = extractTicketHtml(doc, hash, path);
-    if (!html) throw new Error("билет не найден в " + path);
+    if (!html) throw new Error("билет не найден: #" + hash);
     ticketHtmlCache.set(ticketId, html);
     return html;
   }

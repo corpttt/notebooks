@@ -1175,7 +1175,7 @@
       "subject": "discrete",
       "n": 1,
       "title": "Множества, способы задания и операции над ними. Разбиение множеств. Произведение разбиений, теорема о его существовании. Принцип математической индукции. Мощность множества всех подмножеств. Прямое произведение множеств.",
-      "href": "./notebooks/discrete-tickets.html#discrete-билет-1",
+      "href": "./notebooks/discrete-tickets.html#discrete-билет-1-множества-булеан-разбиения-прямое-произведение-разбиений",
       "file": "discrete-tickets.html",
       "theory": null
     },
@@ -1184,7 +1184,7 @@
       "subject": "discrete",
       "n": 2,
       "title": "Бинарные отношения. Частичный, линейный и строгий порядок",
-      "href": "./notebooks/discrete-tickets.html#discrete-билет-2",
+      "href": "./notebooks/discrete-tickets.html#discrete-билет-2-бинарные-отношения-предпорядки-частичные-и-линейные-порядки-диаграммы-хассе",
       "file": "discrete-tickets.html",
       "theory": null
     },
@@ -1193,7 +1193,7 @@
       "subject": "discrete",
       "n": 3,
       "title": "Топологическая сортировка и экстремальные элементы",
-      "href": "./notebooks/discrete-tickets.html#discrete-билет-3",
+      "href": "./notebooks/discrete-tickets.html#discrete-билет-3-минимальные-и-максимальные-элементы-dag-топологическая-сортировка",
       "file": "discrete-tickets.html",
       "theory": null
     },
@@ -1202,7 +1202,7 @@
       "subject": "discrete",
       "n": 4,
       "title": "Расписания, длина, высота и критический путь",
-      "href": "./notebooks/discrete-tickets.html#discrete-билет-4",
+      "href": "./notebooks/discrete-tickets.html#discrete-билет-4-моделирование-расписаний-параллельные-вычисления-цепи-и-критические-пути",
       "file": "discrete-tickets.html",
       "theory": null
     },
@@ -1211,7 +1211,7 @@
       "subject": "discrete",
       "n": 5,
       "title": "Антицепи. Теорема о существовании разбиения на антицепи.",
-      "href": "./notebooks/discrete-tickets.html#discrete-билет-5",
+      "href": "./notebooks/discrete-tickets.html#discrete-билет-5-антицепи-поуровневое-разбиение-на-антицепи-и-теорема-о-высоте",
       "file": "discrete-tickets.html",
       "theory": null
     },
@@ -1220,7 +1220,7 @@
       "subject": "discrete",
       "n": 6,
       "title": "Наибольшая возрастающая подпоследовательность",
-      "href": "./notebooks/discrete-tickets.html#discrete-билет-6",
+      "href": "./notebooks/discrete-tickets.html#discrete-билет-6-задача-о-наибольшей-возрастающей-подпоследовательности-lis-и-алгоритм-on-log-n",
       "file": "discrete-tickets.html",
       "theory": null
     },
@@ -1229,7 +1229,7 @@
       "subject": "discrete",
       "n": 7,
       "title": "Теорема Дилуорса (первое доказательство).",
-      "href": "./notebooks/discrete-tickets.html#discrete-билет-7",
+      "href": "./notebooks/discrete-tickets.html#discrete-билет-7-теорема-дилуорса-dilworths-theorem",
       "file": "discrete-tickets.html",
       "theory": null
     },
@@ -1238,7 +1238,7 @@
       "subject": "discrete",
       "n": 8,
       "title": "Комбинаторное доказательство. Перестановки, размещения и сочетания. Факториальная система счисления.",
-      "href": "./notebooks/discrete-tickets.html#discrete-билет-8",
+      "href": "./notebooks/discrete-tickets.html#discrete-билет-8-перестановки-размещения-сочетания-факториальная-система-счисления-и-код-лемера",
       "file": "discrete-tickets.html",
       "theory": null
     },
@@ -1247,7 +1247,7 @@
       "subject": "discrete",
       "n": 9,
       "title": "Способы нумерации перестановок и перечисления. Биномиальные и мультиномиальные коэффициенты и их свойства.",
-      "href": "./notebooks/discrete-tickets.html#discrete-билет-9",
+      "href": "./notebooks/discrete-tickets.html#discrete-билет-9-способы-нумерации-перестановок-биномиальные-и-мультиномиальные-коэффициенты",
       "file": "discrete-tickets.html",
       "theory": null
     },
@@ -1256,7 +1256,7 @@
       "subject": "discrete",
       "n": 10,
       "title": "Формула включений–исключений",
-      "href": "./notebooks/discrete-tickets.html#discrete-билет-10",
+      "href": "./notebooks/discrete-tickets.html#discrete-билет-10-формула-включений-исключений-pie-и-задача-о-беспорядках",
       "file": "discrete-tickets.html",
       "theory": null
     },
@@ -1265,7 +1265,7 @@
       "subject": "discrete",
       "n": 11,
       "title": "Числа Стирлинга второго рода и числа Белла",
-      "href": "./notebooks/discrete-tickets.html#discrete-билет-11",
+      "href": "./notebooks/discrete-tickets.html#discrete-билет-11-числа-стирлинга-ii-рода-числа-стирлинга-i-рода-числа-белла",
       "file": "discrete-tickets.html",
       "theory": null
     },
@@ -1274,7 +1274,7 @@
       "subject": "discrete",
       "n": 12,
       "title": "Производящие функции и извлечение коэффициента",
-      "href": "./notebooks/discrete-tickets.html#discrete-билет-12",
+      "href": "./notebooks/discrete-tickets.html#discrete-билет-12-алгебра-формальных-степенных-рядов-и-метод-производящих-функций",
       "file": "discrete-tickets.html",
       "theory": null
     },
@@ -1283,7 +1283,7 @@
       "subject": "discrete",
       "n": 13,
       "title": "Парадокс Монти Холла. Эксперимент, исход, событие, вероятность. Условная вероятность.",
-      "href": "./notebooks/discrete-tickets.html#discrete-билет-13",
+      "href": "./notebooks/discrete-tickets.html#discrete-билет-13-аксиоматика-колмогорова-условная-вероятность-независимость-и-парадокс-монти-холла",
       "file": "discrete-tickets.html",
       "theory": null
     },
@@ -1292,7 +1292,7 @@
       "subject": "discrete",
       "n": 14,
       "title": "Полная вероятность, Байес и дискретные случайные величины",
-      "href": "./notebooks/discrete-tickets.html#discrete-билет-14",
+      "href": "./notebooks/discrete-tickets.html#discrete-билет-14-формула-полной-вероятности-и-формула-байеса",
       "file": "discrete-tickets.html",
       "theory": null
     },
@@ -1301,7 +1301,7 @@
       "subject": "discrete",
       "n": 15,
       "title": "Ожидание, дисперсия и схема Бернулли",
-      "href": "./notebooks/discrete-tickets.html#discrete-билет-15",
+      "href": "./notebooks/discrete-tickets.html#discrete-билет-15-случайные-величины-математическое-ожидание-дисперсия-и-схема-испытаний-бернулли",
       "file": "discrete-tickets.html",
       "theory": null
     },
@@ -1310,7 +1310,7 @@
       "subject": "discrete",
       "n": 16,
       "title": "Датчик случайных чисел, псевдослучайные числа. Моделирование дискретного распределения (табличный метод).",
-      "href": "./notebooks/discrete-tickets.html#discrete-билет-16",
+      "href": "./notebooks/discrete-tickets.html#discrete-билет-16-моделирование-дискретного-распределения-метод-обратной-функции-табличный-метод",
       "file": "discrete-tickets.html",
       "theory": null
     },
@@ -1319,7 +1319,7 @@
       "subject": "discrete",
       "n": 17,
       "title": "Alias-метод дискретного моделирования",
-      "href": "./notebooks/discrete-tickets.html#discrete-билет-17",
+      "href": "./notebooks/discrete-tickets.html#discrete-билет-17-alias-метод-вокера-walkers-alias-method-за-o1",
       "file": "discrete-tickets.html",
       "theory": null
     },
@@ -1328,7 +1328,7 @@
       "subject": "discrete",
       "n": 18,
       "title": "Моделирование с помощью случайных битов",
-      "href": "./notebooks/discrete-tickets.html#discrete-билет-18",
+      "href": "./notebooks/discrete-tickets.html#discrete-билет-18-моделирование-дискретного-распределения-из-потока-случайных-бит",
       "file": "discrete-tickets.html",
       "theory": null
     }
