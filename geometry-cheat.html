@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ru" data-nb-id="geometry-cheat" data-nb-title="Геометрия · шпаргалка A4" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Геометрия · шпаргалка A4 · КР</title>
+<link rel="stylesheet" href="./vendor/katex/katex.min.css">
+<script defer src="./vendor/katex/katex.min.js"></script>
+<script defer src="./vendor/katex/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});"></script>
+<style>
+:root { --ink:#111; --muted:#555; --rule:#bbb; --bg:#fff; }
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0; background: var(--bg); color: var(--ink);
+  font: 7.5pt/1.22 "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+.wrap { max-width: 210mm; margin: 0 auto; padding: 4.5mm 4mm 5mm; }
+h1 { font-size: 9.5pt; margin: 0 0 0.8mm; text-align: center; font-weight: 700; }
+.sub { text-align: center; font-size: 6.2pt; color: var(--muted); margin: 0 0 1.5mm; }
+.columns { column-count: 3; column-gap: 2.8mm; column-rule: 0.3pt solid var(--rule); }
+section { break-inside: avoid; margin: 0 0 1.6mm; padding: 0 0 1mm; border-bottom: 0.3pt solid #ddd; }
+section:last-child { border-bottom: 0; }
+h2 {
+  font-size: 7pt; margin: 0 0 0.5mm; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.02em;
+}
+.row { margin: 0 0 0.3mm; }
+.lab { color: var(--muted); font-size: 6.3pt; display: block; margin-bottom: 0.15mm; }
+.katex { font-size: 0.9em !important; }
+.katex-display { margin: 0.25mm 0 !important; }
+.katex-display > .katex { font-size: 0.84em !important; }
+.noprint { margin-top: 2.5mm; font-size: 7pt; color: var(--muted); }
+@media print {
+  @page { size: A4; margin: 4.5mm; }
+  html, body { font-size: 6.1pt; line-height: 1.14; }
+  .wrap { max-width: none; padding: 0; }
+  .columns { column-count: 3; column-gap: 2.2mm; }
+  h1 { font-size: 8pt; }
+  .sub, .noprint { display: none !important; }
+  h2 { font-size: 6.2pt; }
+  .lab { font-size: 5.6pt; }
+  .katex { font-size: 0.84em !important; }
+  section { margin-bottom: 1.1mm; padding-bottom: 0.7mm; }
+}
+@media screen and (max-width: 900px) { .columns { column-count: 2; } }
+@media screen and (max-width: 560px) { .columns { column-count: 1; } }
+</style>
+  <meta name="theme-color" content="#0d1117">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="тетради">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./site.css?v=27">
+</head>
+<body>
+<div class="wrap">
+<h1>Геометрия · углы, расстояния, площадь, объём</h1>
+<p class="sub">печать Ctrl+P · A4 · \(\vec s\) — направляющий прямой · \(\vec n\) — нормаль плоскости</p>
+
+<div class="columns">
+
+<section>
+<h2>Обозначения</h2>
+<div class="row"><span class="lab">вектор из \(A\) в \(B\):</span>
+\(\overrightarrow{AB}=(x_B-x_A,\,y_B-y_A,\,z_B-z_A)\),
+\(|\vec a|=\sqrt{a_1^2+a_2^2+a_3^2}\)</div>
+<div class="row"><span class="lab">скалярное / векторное / смешанное:</span>
+\(\vec a\cdot\vec b=a_1b_1+a_2b_2+a_3b_3\);
+\(\vec a\times\vec b=\begin{vmatrix}\vec i&\vec j&\vec k\\ a_1&a_2&a_3\\ b_1&b_2&b_3\end{vmatrix}\);
+\((\vec a,\vec b,\vec c)=\vec a\cdot(\vec b\times\vec c)\)</div>
+<div class="row"><span class="lab">плоскость:</span> \(Ax+By+Cz+D=0\), \(\vec n=(A,B,C)\);
+\(\vec n=\overrightarrow{AB}\times\overrightarrow{AC}\)</div>
+<div class="row"><span class="lab">прямая: точка \(M_0\), \(\vec s=(\ell,m,n)\):</span>
+\(\dfrac{x-x_0}{\ell}=\dfrac{y-y_0}{m}=\dfrac{z-z_0}{n}\);
+через \(M_1,M_2\): \(\dfrac{x-x_1}{x_2-x_1}=\dfrac{y-y_1}{y_2-y_1}=\dfrac{z-z_1}{z_2-z_1}\)</div>
+</section>
+
+<section>
+<h2>Углы</h2>
+
+<div class="row"><span class="lab">между двумя векторами \(\vec a\), \(\vec b\):</span>
+\(\cos\alpha=\dfrac{\vec a\cdot\vec b}{|\vec a|\,|\vec b|}\), \(\alpha\in[0,\pi]\)</div>
+
+<div class="row"><span class="lab">между двумя прямыми с направляющими \(\vec s_1\), \(\vec s_2\):</span>
+\(\cos\angle(s_1,s_2)=\dfrac{\vec s_1\cdot\vec s_2}{|\vec s_1|\,|\vec s_2|}\);
+острый: \(\cos=\dfrac{|\vec s_1\cdot\vec s_2|}{|\vec s_1|\,|\vec s_2|}\)</div>
+
+<div class="row"><span class="lab">между прямой \(\vec s\) и плоскостью с нормалью \(\vec n\) (угол \(\theta\) прямой с плоскостью):</span>
+\(\sin\theta=\dfrac{|\vec s\cdot\vec n|}{|\vec s|\,|\vec n|}\), \(\theta\in\bigl[0,\tfrac\pi2\bigr]\)</div>
+
+<div class="row"><span class="lab">между прямой и нормалью плоскости (это не угол с плоскостью):</span>
+\(\cos\angle(\vec s,\vec n)=\dfrac{|\vec s\cdot\vec n|}{|\vec s|\,|\vec n|}\)</div>
+
+<div class="row"><span class="lab">между двумя плоскостями с нормалями \(\vec n_1\), \(\vec n_2\) (двугранный):</span>
+\(\cos\varphi=\dfrac{|\vec n_1\cdot\vec n_2|}{|\vec n_1|\,|\vec n_2|}\)</div>
+
+<div class="row"><span class="lab">прямая \(\perp\) плоскости:</span> \(\vec s\parallel\vec n\)
+\(\iff\vec s\times\vec n=\vec0\);
+<span class="lab">прямая \(\parallel\) плоскости:</span> \(\vec s\cdot\vec n=0\)</div>
+
+<div class="row"><span class="lab">плоскости \(\perp\):</span> \(\vec n_1\cdot\vec n_2=0\);
+<span class="lab">плоскости \(\parallel\):</span> \(\vec n_1\times\vec n_2=\vec0\)</div>
+</section>
+
+<section>
+<h2>Расстояния</h2>
+
+<div class="row"><span class="lab">между двумя точками \(A\) и \(B\):</span>
+\(\rho(A,B)=|\overrightarrow{AB}|=\sqrt{(x_B-x_A)^2+(y_B-y_A)^2+(z_B-z_A)^2}\)</div>
+
+<div class="row"><span class="lab">от точки \(M_0\) до плоскости \(Ax+By+Cz+D=0\):</span>
+\(\rho(M_0,\pi)=\dfrac{|Ax_0+By_0+Cz_0+D|}{\sqrt{A^2+B^2+C^2}}\)</div>
+<div class="row"><span class="lab">то же через точку \(N\) на плоскости и нормаль \(\vec n\):</span>
+\(\rho=\dfrac{|\overrightarrow{NM_0}\cdot\vec n|}{|\vec n|}\)</div>
+
+<div class="row"><span class="lab">от точки \(M_0\) до прямой: точка \(A\) на прямой, направляющий \(\vec s\):</span>
+\(\rho(M_0,\ell)=\dfrac{|\overrightarrow{AM_0}\times\vec s|}{|\vec s|}\)</div>
+
+<div class="row"><span class="lab">между параллельными прямыми (\(\vec s_1\parallel\vec s_2\)): точка \(A\) на 1-й, \(B\) на 2-й, \(\vec s=\vec s_1\):</span>
+\(\rho=\dfrac{|\overrightarrow{AB}\times\vec s|}{|\vec s|}\)</div>
+
+<div class="row"><span class="lab">между скрещивающимися: \(A\) на 1-й (\(\vec s_1\)), \(B\) на 2-й (\(\vec s_2\)):</span>
+\(\rho=\dfrac{|(\overrightarrow{AB},\vec s_1,\vec s_2)|}{|\vec s_1\times\vec s_2|}=\dfrac{|\overrightarrow{AB}\cdot(\vec s_1\times\vec s_2)|}{|\vec s_1\times\vec s_2|}\)</div>
+
+<div class="row"><span class="lab">между параллельными плоскостями \(Ax+By+Cz+D_1=0\) и \(Ax+By+Cz+D_2=0\):</span>
+\(\rho=\dfrac{|D_1-D_2|}{\sqrt{A^2+B^2+C^2}}\)</div>
+</section>
+
+<section>
+<h2>Площадь и объём</h2>
+<div class="row"><span class="lab">площадь \(\triangle ABC\):</span>
+\(S=\dfrac12\bigl|\overrightarrow{AB}\times\overrightarrow{AC}\bigr|\)</div>
+<div class="row"><span class="lab">площадь параллелограмма на \(\vec a,\vec b\):</span>
+\(S=|\vec a\times\vec b|\)</div>
+<div class="row"><span class="lab">объём параллелепипеда на \(\vec a,\vec b,\vec c\):</span>
+\(V=\bigl|(\vec a,\vec b,\vec c)\bigr|\)</div>
+<div class="row"><span class="lab">объём тетраэдра с вершиной \(A\) и основанием \(BCD\):</span>
+\(V=\dfrac16\bigl|(\overrightarrow{AB},\overrightarrow{AC},\overrightarrow{AD})\bigr|\)</div>
+<div class="row">\(=\dfrac16\left|\begin{vmatrix}x_B-x_A&y_B-y_A&z_B-z_A\\ x_C-x_A&y_C-y_A&z_C-z_A\\ x_D-x_A&y_D-y_A&z_D-z_A\end{vmatrix}\right|\)</div>
+</section>
+
+<section>
+<h2>На КР (соответствие)</h2>
+<div class="row"><span class="lab">К1 → расстояние точка–точка (\(LQ\))</span></div>
+<div class="row"><span class="lab">К2 → угол прямая–прямая</span></div>
+<div class="row"><span class="lab">К3 → угол прямая–плоскость</span></div>
+<div class="row"><span class="lab">К4 → угол плоскость–плоскость</span></div>
+<div class="row"><span class="lab">К5 → расстояние точка–плоскость</span></div>
+<div class="row"><span class="lab">К6 → расстояние скрещивающиеся</span></div>
+<div class="row"><span class="lab">К7 → площадь \(\triangle\)</span></div>
+<div class="row"><span class="lab">К8 → объём тетраэдра</span></div>
+</section>
+
+</div>
+
+<p class="noprint">Код <code>ГП-Ш</code>. Разборы: <code>ГП-КР1</code>.</p>
+</div>
+  <script src="./site.js?v=27"></script>
+</body>
+</html>

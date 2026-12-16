@@ -1,20 +1,20 @@
 /* Notebooks PWA — offline-first shell + notebooks + local/CDN KaTeX. */
-const CACHE = "notebooks-shell-v26";
+const CACHE = "notebooks-shell-v27";
 const NETWORK_MS = 3000;
 
 const SHELL = [
   "./",
   "./index.html",
   "./site.css",
-  "./site.css?v=26",
+  "./site.css?v=27",
   "./site.js",
-  "./site.js?v=26",
+  "./site.js?v=27",
   "./theme.js",
-  "./theme.js?v=26",
+  "./theme.js?v=27",
   "./session.css",
-  "./session.css?v=26",
+  "./session.css?v=27",
   "./session.js",
-  "./session.js?v=26",
+  "./session.js?v=27",
   "./session/plan.json",
   "./session/catalog.json",
   "./session/my-progress.json",
@@ -83,7 +83,9 @@ const PRECACHE = [
   "./english-media/img-035.jpg",
   "./english.html",
   "./favicon.ico",
+  "./geometry-cheat.html",
   "./geometry-exam.html",
+  "./geometry-kr1.html",
   "./geometry-practice.html",
   "./geometry-theory.html",
   "./icons/home.png",
@@ -155,9 +157,9 @@ const PRECACHE = [
   "./общее/icons/sun.png",
   "./общее/тетрадь.css",
   "./общее/тетрадь.js",
-  "./site.css?v=26",
-  "./site.js?v=26",
-  "./theme.js?v=26"
+  "./site.css?v=27",
+  "./site.js?v=27",
+  "./theme.js?v=27"
 ];
 
 const KATEX = "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist";

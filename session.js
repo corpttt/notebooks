@@ -30,6 +30,14 @@
   let calendarRoot = null;
   /** @type {(name: string) => void} */
   let activateTab = () => {};
+  /** @type {Map<string, Document>} exam HTML cache by page URL */
+  const examDocCache = new Map();
+  /** @type {Map<string, string>} ticketId → extracted HTML */
+  const ticketHtmlCache = new Map();
+  /** @type {Promise<void> | null} */
+  let katexReady = null;
+  /** Currently open accordion ticket id */
+  let openTicketId = "";
 
   function todayStr() {
     const d = new Date();
@@ -670,17 +678,191 @@
     return href || "#";
   }
 
+  function splitHref(href) {
+    const raw = String(href || "#");
+    const i = raw.indexOf("#");
+    if (i < 0) return { path: raw, hash: "" };
+    return { path: raw.slice(0, i) || "./", hash: raw.slice(i + 1) };
+  }
+
+  function loadScript(src) {
+    return new Promise((resolve, reject) => {
+      const s = document.createElement("script");
+      s.src = src;
+      s.onload = () => resolve();
+      s.onerror = () => reject(new Error("script " + src));
+      document.head.appendChild(s);
+    });
+  }
+
+  function ensureKatex() {
+    if (global.renderMathInElement && global.katex) return Promise.resolve();
+    if (katexReady) return katexReady;
+    const localBase = "./vendor/katex";
+    const cdnBase = "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist";
+    katexReady = (async () => {
+      const bases = [localBase, cdnBase];
+      let lastErr = null;
+      for (const base of bases) {
+        try {
+          if (![...document.querySelectorAll("link[rel=stylesheet]")].some((l) =>
+            (l.href || "").includes("katex")
+          )) {
+            const link = document.createElement("link");
+            link.rel = "stylesheet";
+            link.href = base + "/katex.min.css";
+            document.head.appendChild(link);
+          }
+          if (!global.katex) await loadScript(base + "/katex.min.js");
+          if (!global.renderMathInElement) {
+            await loadScript(base + "/contrib/auto-render.min.js");
+          }
+          return;
+        } catch (err) {
+          lastErr = err;
+        }
+      }
+      throw lastErr || new Error("katex");
+    })().catch((err) => {
+      katexReady = null;
+      throw err;
+    });
+    return katexReady;
+  }
+
+  function renderKatexIn(el) {
+    if (!el || !global.renderMathInElement) return;
+    try {
+      global.renderMathInElement(el, {
+        delimiters: [
+          { left: "$$", right: "$$", display: true },
+          { left: "\\(", right: "\\)", display: false },
+          { left: "\\[", right: "\\]", display: true },
+          { left: "$", right: "$", display: false },
+        ],
+        throwOnError: false,
+      });
+    } catch (_) {}
+  }
+
+  function rewriteRelativeUrls(root, pageUrl) {
+    const base = new URL(String(pageUrl).split("#")[0], location.href);
+    root.querySelectorAll("[src], [href]").forEach((node) => {
+      ["src", "href"].forEach((attr) => {
+        const v = node.getAttribute(attr);
+        if (
+          !v ||
+          v.startsWith("#") ||
+          v.startsWith("data:") ||
+          /^(https?:|mailto:|javascript:)/i.test(v)
+        ) {
+          return;
+        }
+        try {
+          node.setAttribute(attr, new URL(v, base).href);
+        } catch (_) {}
+      });
+    });
+  }
+
+  async function fetchExamDoc(pagePath) {
+    if (examDocCache.has(pagePath)) return examDocCache.get(pagePath);
+    const res = await fetch(pagePath, { cache: "force-cache" });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const html = await res.text();
+    const doc = new DOMParser().parseFromString(html, "text/html");
+    examDocCache.set(pagePath, doc);
+    return doc;
+  }
+
+  function extractTicketHtml(doc, hash, pagePath) {
+    const id = decodeURIComponent(String(hash || "").replace(/^#/, ""));
+    if (!id) return "";
+    const start = doc.getElementById(id);
+    if (!start) return "";
+    const box = doc.createElement("div");
+    box.appendChild(start.cloneNode(true));
+    let el = start.nextElementSibling;
+    while (el && String(el.tagName || "").toUpperCase() !== "H2") {
+      box.appendChild(el.cloneNode(true));
+      el = el.nextElementSibling;
+    }
+    rewriteRelativeUrls(box, pagePath);
+    return box.innerHTML;
+  }
+
+  async function loadTicketBody(ticketId, meta) {
+    if (ticketHtmlCache.has(ticketId)) return ticketHtmlCache.get(ticketId);
+    const href = ticketHref(meta);
+    const { path, hash } = splitHref(href);
+    const doc = await fetchExamDoc(path);
+    const html = extractTicketHtml(doc, hash, path);
+    if (!html) throw new Error("билет не найден в " + path);
+    ticketHtmlCache.set(ticketId, html);
+    return html;
+  }
+
+  function closeAllAccordions(exceptId) {
+    if (!todayRoot) return;
+    todayRoot.querySelectorAll(".ss-card.is-open").forEach((card) => {
+      if (exceptId && card.getAttribute("data-id") === exceptId) return;
+      card.classList.remove("is-open");
+      const btn = card.querySelector('[data-act="toggle"]');
+      if (btn) btn.setAttribute("aria-expanded", "false");
+    });
+    if (!exceptId) openTicketId = "";
+  }
+
+  async function openAccordion(card) {
+    const id = card.getAttribute("data-id");
+    const meta = catalog.get(id) || {};
+    const body = card.querySelector(".ss-ticket-body");
+    const toggle = card.querySelector('[data-act="toggle"]');
+    if (!body) return;
+
+    closeAllAccordions(id);
+    card.classList.add("is-open");
+    if (toggle) toggle.setAttribute("aria-expanded", "true");
+    openTicketId = id;
+
+    if (!body.getAttribute("data-loaded")) {
+      body.innerHTML = `<p class="ss-empty">Загрузка билета…</p>`;
+      try {
+        await ensureKatex();
+        const html = await loadTicketBody(id, meta);
+        body.innerHTML = html;
+        body.setAttribute("data-loaded", "1");
+        renderKatexIn(body);
+      } catch (e) {
+        const href = ticketHref(meta);
+        body.innerHTML = `<p class="ss-empty">Не удалось встроить билет. <a href="${esc(
+          href
+        )}">Открыть отдельно</a></p>`;
+      }
+    } else {
+      renderKatexIn(body);
+    }
+
+    requestAnimationFrame(() => {
+      try {
+        card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      } catch (_) {}
+    });
+  }
+
+  function toggleAccordion(card) {
+    if (card.classList.contains("is-open")) {
+      closeAllAccordions();
+      return;
+    }
+    openAccordion(card);
+  }
+
   function renderLearnItem(it, state, dateIso, opts) {
     const meta = catalog.get(it.id) || {};
     const title = meta.title || "Билет " + it.n;
     const done =
       !!ticketState(state, it.id).firstDone || isChecked(state, dateIso, it.id);
-    const theory =
-      meta.theory && meta.theory.href
-        ? `<a class="ss-btn ss-btn-ghost" href="${esc(
-            ticketHref({ href: meta.theory.href })
-          )}">Теория</a>`
-        : "";
     let debtChip = "";
     if (opts && opts.debt && it.planned) {
       const lag = Math.round(
@@ -689,20 +871,42 @@
       const lagNote = lag > 0 ? ` · ${lag} дн` : "";
       debtChip = `<span class="ss-chip ss-chip-debt">долг с ${esc(fmtShort(it.planned))}${lagNote}</span>`;
     }
-    return `<div class="ss-item${done ? " is-done" : ""}" data-id="${esc(it.id)}">
-      <div class="ss-item-main">
+    const open = openTicketId === it.id ? " is-open" : "";
+    return `<article class="ss-card ss-item${done ? " is-done" : ""}${open}" data-id="${esc(
+      it.id
+    )}" data-kind="learn">
+      <div class="ss-card-head">
         <div class="ss-item-tags">
           <span class="${chipClass(it.subject)}">${esc(SUBJECT_TITLE[it.subject] || it.subject)}</span>
           ${debtChip}
         </div>
-        <a class="ss-item-title" href="${esc(ticketHref(meta))}">№ ${it.n}. ${esc(title)}</a>
-        <div class="ss-item-actions">
-          <a class="ss-btn ss-btn-primary" href="${esc(ticketHref(meta))}">Открыть</a>
-          ${theory}
-          <button type="button" class="ss-btn${done ? " ss-btn-done" : ""}" data-act="done"${done ? " disabled" : ""}>Пройден</button>
+        <button type="button" class="ss-expand" data-act="toggle" aria-expanded="${
+          open ? "true" : "false"
+        }">
+          <span class="ss-item-title">№ ${it.n}. ${esc(title)}</span>
+          <span class="ss-chevron" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="ss-corner-done${done ? " is-done" : ""}" data-act="done" ${
+          done ? "disabled" : ""
+        } title="Пройден" aria-label="Пройден">✓</button>
+      </div>
+      <div class="ss-expand-panel">
+        <div class="ss-expand-panel-inner">
+          <div class="ss-ticket-body"${
+            openTicketId === it.id && ticketHtmlCache.has(it.id) ? ' data-loaded="1"' : ""
+          }>${
+            openTicketId === it.id && ticketHtmlCache.has(it.id)
+              ? ticketHtmlCache.get(it.id)
+              : ""
+          }</div>
         </div>
       </div>
-    </div>`;
+      <div class="ss-sticky-bar" aria-hidden="${open ? "false" : "true"}">
+        <button type="button" class="ss-btn ss-btn-done-wide${done ? " ss-btn-done" : ""}" data-act="done"${
+          done ? " disabled" : ""
+        }>Пройден</button>
+      </div>
+    </article>`;
   }
 
   function renderRecall(list, opts) {
@@ -715,19 +919,40 @@
       .slice(0, 16)
       .map(({ id, meta, st, accent }) => {
         const title = meta.title || id;
-        return `<div class="ss-recall${accent ? " is-accent" : ""}" data-id="${esc(id)}">
-          <div class="ss-item-tags">
-            <span class="${chipClass(meta.subject)}">${esc(SUBJECT_TITLE[meta.subject] || meta.subject)}</span>
-            ${accent ? '<span class="ss-chip ss-chip-accent">акцент</span>' : ""}
+        const open = openTicketId === id ? " is-open" : "";
+        return `<article class="ss-card ss-recall${accent ? " is-accent" : ""}${open}" data-id="${esc(
+          id
+        )}" data-kind="recall">
+          <div class="ss-card-head">
+            <div class="ss-item-tags">
+              <span class="${chipClass(meta.subject)}">${esc(SUBJECT_TITLE[meta.subject] || meta.subject)}</span>
+              ${accent ? '<span class="ss-chip ss-chip-accent">акцент</span>' : ""}
+              <span class="ss-chip">due ${esc(st.due || "—")} · ур. ${st.level}</span>
+            </div>
+            <button type="button" class="ss-expand" data-act="toggle" aria-expanded="${
+              open ? "true" : "false"
+            }">
+              <span class="ss-item-title">№ ${meta.n}. ${esc(title)}</span>
+              <span class="ss-chevron" aria-hidden="true"></span>
+            </button>
           </div>
-          <strong class="ss-item-title">№ ${meta.n}. ${esc(title)}</strong>
-          <div class="ss-item-actions">
-            <a class="ss-btn ss-btn-primary" href="${esc(ticketHref(meta))}">Открыть билет</a>
-            <button type="button" class="ss-btn" data-grade="again">Не вспомнил</button>
-            <button type="button" class="ss-btn" data-grade="hard">Шатко</button>
-            <button type="button" class="ss-btn" data-grade="good">Вспомнил</button>
+          <div class="ss-expand-panel">
+            <div class="ss-expand-panel-inner">
+              <div class="ss-ticket-body"${
+                openTicketId === id && ticketHtmlCache.has(id) ? ' data-loaded="1"' : ""
+              }>${
+                openTicketId === id && ticketHtmlCache.has(id)
+                  ? ticketHtmlCache.get(id)
+                  : ""
+              }</div>
+            </div>
           </div>
-        </div>`;
+          <div class="ss-sticky-bar ss-lights" aria-hidden="${open ? "false" : "true"}">
+            <button type="button" class="ss-light ss-light-again" data-grade="again">Не вспомнил</button>
+            <button type="button" class="ss-light ss-light-hard" data-grade="hard">Шатко</button>
+            <button type="button" class="ss-light ss-light-good" data-grade="good">Вспомнил</button>
+          </div>
+        </article>`;
       })
       .join("");
   }
@@ -1014,28 +1239,46 @@
         const v = btn.getAttribute("data-nav");
         if (v === "today") viewDate = todayStr();
         else viewDate = addDays(viewDate, Number(v));
+        openTicketId = "";
         refreshAll();
       });
     });
 
-    root.querySelectorAll(".ss-item").forEach((row) => {
-      const id = row.getAttribute("data-id");
-      row.querySelector('[data-act="done"]')?.addEventListener("click", () => {
-        setChecked(viewDate, id, true);
-        markFirstDone(id, viewDate);
-        refreshAll();
+    root.querySelectorAll(".ss-card").forEach((card) => {
+      const id = card.getAttribute("data-id");
+      const kind = card.getAttribute("data-kind");
+      card.querySelector('[data-act="toggle"]')?.addEventListener("click", (e) => {
+        e.preventDefault();
+        toggleAccordion(card);
       });
-    });
-
-    root.querySelectorAll(".ss-recall").forEach((box) => {
-      const id = box.getAttribute("data-id");
-      box.querySelectorAll("[data-grade]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          gradeTicket(id, btn.getAttribute("data-grade"));
+      card.querySelectorAll('[data-act="done"]').forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          openTicketId = "";
+          setChecked(viewDate, id, true);
+          markFirstDone(id, viewDate);
           refreshAll();
         });
       });
+      if (kind === "recall") {
+        card.querySelectorAll("[data-grade]").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            openTicketId = "";
+            gradeTicket(id, btn.getAttribute("data-grade"));
+            refreshAll();
+          });
+        });
+      }
     });
+
+    // Restore KaTeX if an open card was re-rendered with cached HTML
+    const openCard = root.querySelector(".ss-card.is-open .ss-ticket-body[data-loaded]");
+    if (openCard) {
+      ensureKatex().then(() => renderKatexIn(openCard)).catch(() => {});
+    }
   }
 
   async function fetchJson(url) {

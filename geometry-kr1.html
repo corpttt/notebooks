@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="ru" data-nb-id="geometry-kr1" data-nb-title="Геометрия · КР · векторы" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Геометрия · КР · векторы, плоскость, прямая</title>
+<style>
+:root {
+  --bg: #f7f7f5; --card: #fff; --ink: #1a1a18; --muted: #6a655c;
+  --line: #e4e0d8; --acc: #1f5c4d; --acc2: #8a4b1f; --soft: #e7f2ee;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font: 17px/1.65 "Segoe UI", "Cambria Math", "Segoe UI Symbol", system-ui, sans-serif;
+  color: var(--ink); background: var(--bg);
+}
+header {
+  max-width: var(--nb-col, 42rem); margin: 0 auto; padding: 1.75rem 1.25rem 0.35rem;
+}
+h1 {
+  font-size: 1.85rem; font-weight: 700; letter-spacing: -0.02em;
+  line-height: 1.25; margin: 0 0 0.4rem;
+}
+.note { color: var(--muted); font-size: 0.95rem; margin: 0 0 0.85rem; }
+main { max-width: var(--nb-col, 42rem); margin: 0 auto 3rem; padding: 0 1.25rem; }
+.card {
+  background: transparent; border: none; border-radius: 0;
+  padding: 0.15rem 0 1.5rem; margin: 0 0 0.35rem;
+}
+.prose h1 { font-size: 1.65rem; letter-spacing: -0.02em; margin: 0.15rem 0 0.9rem; }
+.prose h2 {
+  font-size: 1.28rem; font-weight: 700; letter-spacing: -0.015em;
+  margin: 2rem 0 0.65rem; padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--line); color: var(--ink);
+}
+.prose h3 { font-size: 1.08rem; margin: 1.35rem 0 0.45rem; }
+.prose p { margin: 0.65rem 0; }
+.prose ul, .prose ol { margin: 0.45rem 0 0.65rem 1.25rem; padding: 0; }
+.prose li { margin: 0.28rem 0; }
+.prose hr { border: none; border-top: 1px solid var(--line); margin: 1.75rem 0; }
+.prose blockquote {
+  margin: 0.9rem 0; padding: 0.55rem 0 0.55rem 0.95rem;
+  background: transparent; border-left: 3px solid var(--acc); color: var(--muted);
+}
+.prose a { color: var(--acc); }
+table {
+  border-collapse: collapse; width: 100%; margin: 0.75rem 0; font-size: 0.94rem;
+}
+th, td {
+  border: 1px solid var(--line); padding: 0.4rem 0.55rem;
+  text-align: left; vertical-align: top;
+}
+th { background: #f0eee8; }
+code {
+  background: #efece4; padding: 0.05rem 0.3rem; border-radius: 4px; font-size: 0.9em;
+}
+pre {
+  background: #1e1e1e; color: #eee; padding: 0.85rem 1rem;
+  overflow: auto; border-radius: 8px; font-size: 0.88rem;
+}
+.formula-box {
+  margin: 1rem 0; padding: 0.75rem 0.95rem 0.85rem; border-radius: 6px;
+  border: 1px solid color-mix(in srgb, var(--acc) 22%, var(--line));
+  border-left: 3px solid var(--acc);
+  background: color-mix(in srgb, var(--acc) 5%, var(--bg));
+}
+.formula-box-label {
+  font-size: 0.7rem; font-weight: 700; letter-spacing: 0.07em;
+  text-transform: uppercase; color: var(--acc); margin-bottom: 0.3rem;
+}
+.formula-box-body {
+  font-family: "Cambria Math", "Segoe UI Symbol", "Segoe UI", serif;
+  font-size: 1.12rem; line-height: 1.45;
+}
+.fig {
+  margin: 1rem 0; padding: 0.65rem; background: #faf9f6;
+  border: 1px solid var(--line); border-radius: 6px;
+  overflow-x: auto; text-align: center;
+}
+.fig figcaption {
+  color: var(--muted); font-size: 0.88rem; margin-top: 0.35rem; text-align: left;
+}
+.figs { display: grid; gap: 0.65rem; margin: 0.85rem 0; }
+@media (min-width: 640px) { .figs.two { grid-template-columns: 1fr 1fr; } }
+.prose svg { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+html[data-theme="dark"] {
+  --bg: #0d1117; --card: #0d1117; --ink: #e6edf3; --muted: #8b949e; --line: #30363d;
+}
+html[data-theme="dark"] .fig { background: #12171e; }
+.katex-display { margin: 0.85rem 0; overflow-x: auto; overflow-y: hidden; }
+</style>
+<link rel="stylesheet" href="./общее/тетрадь.css?v=92e18c4c">
+<script src="./общее/тетрадь.js?v=92e18c4c" defer></script>
+
+<link rel="stylesheet" href="./vendor/katex/katex.min.css">
+<script defer src="./vendor/katex/katex.min.js"></script>
+<script defer src="./vendor/katex/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false});"></script>
+
+
+  <meta name="theme-color" content="#0d1117">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="тетради">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./site.css?v=27">
+</head>
+<body>
+<header>
+  <h1>Геометрия · КР · векторы, плоскость, прямая</h1>
+  <p class="note">Подготовка к КР · индекс ГП-КР1</p>
+</header>
+<main>
+  <div class="card">
+    <div class="prose">
+<h1>Геометрия · КР: векторы, плоскость, прямая в \(\mathbb{R}^3\) (<code>ГП-КР1</code>)</h1>
+<p><em>Группа 26.Б83-мм · аналитическая геометрия</em></p>
+<p><strong>Что в этом файле.</strong> На образце КР нарисован тетраэдр в координатах и список из <strong>восьми</strong> величин. Ниже — шпаргалка по каждому типу и разобранные задачи. Сначала идут опорные формулы (скалярное / векторное / смешанное произведение, плоскость, прямая, проекция) — без них восемь пунктов не считаются.</p>
+<h2 id="оглавление">Оглавление</h2>
+<ul>
+<li><a href="#0-материалы">0. Материалы</a></li>
+<li><a href="#как-готовиться">Как готовиться</a></li>
+<li><a href="#опорные-формулы">Опорные формулы</a></li>
+<li><a href="#к1-длина-отрезка-гп-кр1-к1">К1. Длина отрезка (<code>ГП-КР1-К1</code>)</a></li>
+<li><a href="#к2-угол-между-прямыми-гп-кр1-к2">К2. Угол между прямыми (<code>ГП-КР1-К2</code>)</a></li>
+<li><a href="#к3-угол-прямой-и-плоскости-гп-кр1-к3">К3. Угол прямой и плоскости (<code>ГП-КР1-К3</code>)</a></li>
+<li><a href="#к4-двугранный-угол-гп-кр1-к4">К4. Двугранный угол (<code>ГП-КР1-К4</code>)</a></li>
+<li><a href="#к5-расстояние-от-точки-до-плоскости-гп-кр1-к5">К5. Расстояние от точки до плоскости (<code>ГП-КР1-К5</code>)</a></li>
+<li><a href="#к6-расстояние-между-скрещивающимися-гп-кр1-к6">К6. Расстояние между скрещивающимися (<code>ГП-КР1-К6</code>)</a></li>
+<li><a href="#к7-площадь-треугольника-гп-кр1-к7">К7. Площадь треугольника (<code>ГП-КР1-К7</code>)</a></li>
+<li><a href="#к8-объём-тетраэдра-гп-кр1-к8">К8. Объём тетраэдра (<code>ГП-КР1-К8</code>)</a></li>
+<li><a href="#сквозной-пример-образец">Сквозной пример (образец)</a></li>
+</ul>
+<hr>
+<h2 id="0-материалы">0. Материалы</h2>
+<ul>
+<li>Плотная шпаргалка на печать A4: <a href="geometry-cheat.html"><code>шпаргалка-A4.html</code></a> (<code>ГП-Ш</code>).</li>
+<li>Образец КР + твои записи к темам: <a href="материалы/практика-Б83/темы-к-кр.pdf"><code>материалы/практика-Б83/темы-к-кр.pdf</code></a> (с. 1 — рисунок и «Найти», с. 2–8 — конспект).</li>
+<li>Теория скалярного произведения / нормы / проекции / ОНБ: <a href="geometry-theory.html"><code>тетрадь-теория.html</code></a> — <code>ГЛ-L6</code>, <code>ГЛ-L7</code>, <code>ГЛ-L8</code>.</li>
+<li>Практика (Цубербиллер, эллипс и дальше) — отдельно: <a href="geometry-practice.html"><code>тетрадь-практика.html</code></a>; к этой КР она не обязательна.</li>
+</ul>
+<hr>
+<h2 id="как-готовиться">Как готовиться</h2>
+<ol>
+<li>Выучи <strong>опорные формулы</strong> (ниже): без них восемь пунктов — случайные рецепты.</li>
+<li>На КР сначала <strong>считай координаты</strong> всех точек с рисунка, потом векторы \(\overrightarrow{AB}=(x_B-x_A,\,y_B-y_A,\,z_B-z_A)\).</li>
+<li>Для каждого пункта узнай <strong>тип</strong> по списку К1–К8 и иди по плану внутри блока.</li>
+<li>Три частые ошибки: забыть модуль у cos двугранного; спутать \(\sin\) угла прямой с плоскостью с \(\cos\); в объёме забыть \(\frac16\).</li>
+</ol>
+<hr>
+<h2 id="опорные-формулы">Опорные формулы</h2>
+<h3 id="скалярное-произведение">Скалярное произведение</h3>
+<p><strong>Определение.</strong> \(\vec a\cdot\vec b=|\vec a|\,|\vec b|\cos\alpha\), угол \(\alpha=\angle(\vec a,\vec b)\in[0,\pi]\).</p>
+<p><strong>В координатах.</strong> \(\vec a=(a_1,a_2,a_3)\), \(\vec b=(b_1,b_2,b_3)\):</p>
+<p>\[
+\vec a\cdot\vec b=a_1b_1+a_2b_2+a_3b_3,\qquad
+|\vec a|=\sqrt{a_1^2+a_2^2+a_3^2},\qquad
+\cos\angle(\vec a,\vec b)=\frac{\vec a\cdot\vec b}{|\vec a|\,|\vec b|}.
+\]</p>
+<p><strong>Свойства.</strong> \(\vec a\cdot\vec b=\vec b\cdot\vec a\); \((\vec a+\lambda\vec b)\cdot\vec c=\vec a\cdot\vec c+\lambda(\vec b\cdot\vec c)\); \(\vec a\cdot\vec a=|\vec a|^2\); \(\vec a\perp\vec b\iff\vec a\cdot\vec b=0\).</p>
+<p><em>Своими словами.</em> Скалярное произведение — число. Если векторы перпендикулярны — ноль; если острый угол — плюс; если тупой — минус.</p>
+<p><strong>Пример.</strong> \(\vec a=(1,2,2)\), \(\vec b=(2,0,1)\): \(\vec a\cdot\vec b=4\), \(|\vec a|=3\), \(|\vec b|=\sqrt5\), \(\cos=\dfrac{4}{3\sqrt5}\).</p>
+<p><strong>Не-пример.</strong> \(|\vec a+\vec b|\neq|\vec a|+|\vec b|\) в общем случае: \((1,0)+(0,1)\) даёт \(\sqrt2\neq2\).</p>
+<h3 id="векторное-произведение">Векторное произведение</h3>
+<p>\[
+\vec a\times\vec b=\begin{vmatrix}
+\vec i&amp;\vec j&amp;\vec k\\
+a_1&amp;a_2&amp;a_3\\
+b_1&amp;b_2&amp;b_3
+\end{vmatrix}
+=\bigl(a_2b_3-a_3b_2,\; a_3b_1-a_1b_3,\; a_1b_2-a_2b_1\bigr).
+\]</p>
+<p><strong>Смысл.</strong> \(\vec a\times\vec b\) перпендикулярен и \(\vec a\), и \(\vec b\); \(|\vec a\times\vec b|=|\vec a|\,|\vec b|\sin\alpha\) — площадь параллелограмма на \(\vec a,\vec b\).</p>
+<p><strong>Свойства.</strong> \(\vec b\times\vec a=-(\vec a\times\vec b)\); \(\vec a\times\vec a=\vec0\); линейно по каждому аргументу.</p>
+<p><strong>Пример.</strong> \((1,0,0)\times(0,1,0)=(0,0,1)\).</p>
+<h3 id="смешанное-произведение">Смешанное произведение</h3>
+<p>\[
+(\vec a,\vec b,\vec c)=\vec a\cdot(\vec b\times\vec c)=\begin{vmatrix}
+a_1&amp;a_2&amp;a_3\\
+b_1&amp;b_2&amp;b_3\\
+c_1&amp;c_2&amp;c_3
+\end{vmatrix}.
+\]</p>
+<p><strong>Смысл.</strong> Модуль — объём параллелепипеда на трёх векторах. Если смешанное \(=0\), векторы <strong>компланарны</strong> (лежат в одной плоскости или параллельны одной плоскости).</p>
+<p><strong>Пример.</strong> \(\vec a=(1,2,3)\), \(\vec b=(4,5,6)\), \(\vec c=(7,8,10)\):</p>
+<p>\[
+\begin{vmatrix}1&amp;2&amp;3\\4&amp;5&amp;6\\7&amp;8&amp;10\end{vmatrix}
+=1(50-48)-2(40-42)+3(32-35)=2+4-9=-3.
+\]</p>
+<h3 id="проекция-вектора-на-вектор">Проекция вектора на вектор</h3>
+<p>\[
+\operatorname{pr}_{\vec b}\vec a=\frac{\vec a\cdot\vec b}{|\vec b|}=|\vec a|\cos\alpha
+\qquad\text{(скалярная проекция)}.
+\]</p>
+<p>Векторная проекция: \(\operatorname{Pr}_{\vec b}\vec a=\dfrac{\vec a\cdot\vec b}{\vec b\cdot\vec b}\,\vec b\) (см. <code>ГЛ-L7</code>).</p>
+<p><strong>Пример.</strong> \(\vec a=(0,4,1)\), \(\vec b=(-1,2,7)\): \(\operatorname{pr}_{\vec b}\vec a=\dfrac{0+8+7}{\sqrt{1+4+49}}=\dfrac{15}{\sqrt{54}}=\dfrac{5}{\sqrt6}\).</p>
+<h3 id="уравнение-плоскости">Уравнение плоскости</h3>
+<p><strong>Точка \(M_0(x_0,y_0,z_0)\) и нормаль \(\vec n=(A,B,C)\):</strong></p>
+<p>\[
+A(x-x_0)+B(y-y_0)+C(z-z_0)=0\qquad\Longleftrightarrow\qquad Ax+By+Cz+D=0.
+\]</p>
+<p><em>Своими словами.</em> Вектор \(\overrightarrow{M_0M}\) лежит в плоскости ⟺ он перпендикулярен нормали ⟺ скалярное произведение ноль.</p>
+<p><strong>Через три точки \(A,B,C\).</strong> Векторы \(\overrightarrow{AB}\), \(\overrightarrow{AC}\) лежат в плоскости, нормаль \(\vec n=\overrightarrow{AB}\times\overrightarrow{AC}\), либо определитель:</p>
+<p>\[
+\begin{vmatrix}
+x-x_A&amp;y-y_A&amp;z-z_A\\
+x_B-x_A&amp;y_B-y_A&amp;z_B-z_A\\
+x_C-x_A&amp;y_C-y_A&amp;z_C-z_A
+\end{vmatrix}=0.
+\]</p>
+<p><strong>Пример.</strong> \(M_0(2,1,-1)\), \(\vec n=(1,-2,3)\):</p>
+<p>\[
+1(x-2)-2(y-1)+3(z+1)=0\implies x-2y+3z+3=0.
+\]</p>
+<p><strong>Угол между плоскостями</strong> = угол между нормалями:</p>
+<p>\[
+\cos\varphi=\frac{|\vec n_1\cdot\vec n_2|}{|\vec n_1|\,|\vec n_2|}.
+\]</p>
+<p>(Модуль в числителе даёт <strong>острый</strong> угол между плоскостями.)</p>
+<h3 id="прямая-в-mathbb-r-3">Прямая в \(\mathbb{R}^3\)</h3>
+<p><strong>Канонический вид</strong> (точка \(M_0(x_0,y_0,z_0)\), направляющий \(\vec s=(\ell,m,n)\)):</p>
+<p>\[
+\frac{x-x_0}{\ell}=\frac{y-y_0}{m}=\frac{z-z_0}{n}.
+\]</p>
+<p><strong>Через две точки \(M_1,M_2\):</strong> \(\vec s=\overrightarrow{M_1M_2}\),</p>
+<p>\[
+\frac{x-x_1}{x_2-x_1}=\frac{y-y_1}{y_2-y_1}=\frac{z-z_1}{z_2-z_1}.
+\]</p>
+<p><strong>Как пересечение двух плоскостей:</strong></p>
+<p>\[
+\begin{cases}A_1x+B_1y+C_1z+D_1=0,\\ A_2x+B_2y+C_2z+D_2=0.\end{cases}
+\]</p>
+<p>Направляющий тогда \(\vec s=\vec n_1\times\vec n_2\).</p>
+<hr>
+<h2 id="координаты-образца-вариант-13">Координаты образца (вариант 13)</h2>
+<p>\[
+Q(3,1,0),\quad K(0,3,0),\quad L(0,0,1),\quad M(2,0,2),\quad N(0,2,3).
+\]</p>
+<p>Тетраэдр \(OABC\): \(A\) на оси \(Ox\), \(B\) на \(Oy\), \(C\) на \(Oz\). Точки на рёбрах: \(Q\in AB\), \(K\in OB\), \(L\in OC\), \(M\in AC\), \(N\in BC\).</p>
+<figure class="fig">
+<svg viewBox="40 40 400 320" width="400" height="320" aria-label="Тетраэдр OABC с точками Q,K,L,M,N">
+  <defs>
+    <marker id="kr-ax" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#999"/></marker>
+  </defs>
+  <!-- axes: x вниз-влево, y вправо, z вверх -->
+  <line x1="195" y1="250" x2="64" y2="335" stroke="#bbb" stroke-width="1.5" marker-end="url(#kr-ax)"/>
+  <line x1="195" y1="250" x2="419" y2="250" stroke="#bbb" stroke-width="1.5" marker-end="url(#kr-ax)"/>
+  <line x1="195" y1="250" x2="195" y2="63" stroke="#bbb" stroke-width="1.5" marker-end="url(#kr-ax)"/>
+  <text x="48" y="348" font-size="15" fill="#888">x</text>
+  <text x="424" y="246" font-size="15" fill="#888">y</text>
+  <text x="178" y="58" font-size="15" fill="#888">z</text>
+  <!-- tetrahedron OABC -->
+  <line x1="195" y1="250" x2="97.1" y2="313.4" stroke="#555" stroke-width="1.6"/>
+  <line x1="195" y1="250" x2="387" y2="250" stroke="#555" stroke-width="1.6"/>
+  <line x1="195" y1="250" x2="195" y2="88" stroke="#555" stroke-width="1.6"/>
+  <line x1="97.1" y1="313.4" x2="387" y2="250" stroke="#555" stroke-width="1.6"/>
+  <line x1="97.1" y1="313.4" x2="195" y2="88" stroke="#555" stroke-width="1.6"/>
+  <line x1="387" y1="250" x2="195" y2="88" stroke="#555" stroke-width="1.6"/>
+  <!-- LQ -->
+  <line x1="195" y1="214" x2="145.4" y2="302.8" stroke="#a33" stroke-width="2" stroke-dasharray="6 3"/>
+  <!-- KL, MN -->
+  <line x1="291" y1="250" x2="195" y2="214" stroke="#c45c26" stroke-width="2.6"/>
+  <line x1="140.6" y1="213.2" x2="259" y2="142" stroke="#c45c26" stroke-width="2.6"/>
+  <!-- points -->
+  <circle cx="195" cy="250" r="3" fill="#666"/>
+  <text x="202" y="268" font-size="12" fill="#666">O</text>
+  <circle cx="145.4" cy="302.8" r="4.5" fill="#a33"/>
+  <circle cx="291" cy="250" r="4.5" fill="#333"/>
+  <circle cx="195" cy="214" r="4.5" fill="#333"/>
+  <circle cx="140.6" cy="213.2" r="4.5" fill="#1f5c4d"/>
+  <circle cx="259" cy="142" r="4.5" fill="#2a7bbf"/>
+  <text x="128" y="320" font-size="13" fill="#a33">Q</text>
+  <text x="298" y="246" font-size="13">K</text>
+  <text x="175" y="210" font-size="13">L</text>
+  <text x="118" y="208" font-size="13" fill="#1f5c4d">M</text>
+  <text x="266" y="136" font-size="13" fill="#2a7bbf">N</text>
+</svg>
+<figcaption>Рис. КР-1 · тетраэдр \(OABC\) (как на бланке); оси: \(x\) вниз-влево, \(y\) вправо, \(z\) вверх; оранжевые — \(KL\), \(MN\); красный пунктир — \(LQ\)</figcaption>
+</figure>
+
+<p>Сразу выпиши векторы (понадобятся везде):</p>
+<p>\[
+\begin{aligned}
+\overrightarrow{LQ}&amp;=(3,1,-1),&amp;
+\overrightarrow{KL}&amp;=(0,-3,1),&amp;
+\overrightarrow{MN}&amp;=(-2,2,1),\\
+\overrightarrow{KM}&amp;=(2,-3,2),&amp;
+\overrightarrow{MQ}&amp;=(1,1,-2).
+\end{aligned}
+\]</p>
+<hr>
+<h2 id="к1-длина-отрезка-гп-кр1-к1">К1. Длина отрезка (<code>ГП-КР1-К1</code>)</h2>
+<h3 id="шпаргалка">Шпаргалка</h3>
+<p>\[
+|LQ|=\sqrt{(x_Q-x_L)^2+(y_Q-y_L)^2+(z_Q-z_L)^2}=|\overrightarrow{LQ}|.
+\]</p>
+<h3 id="задача-образец">Задача (образец)</h3>
+<p><strong>Решение.</strong> \(\overrightarrow{LQ}=(3,1,-1)\), \(|LQ|=\sqrt{9+1+1}=\sqrt{11}\).</p>
+<p><strong>Ответ.</strong> \(\sqrt{11}\).</p>
+<p><strong>Где легко ошибиться.</strong> Перепутать порядок координат или забыть одну из трёх скобок под корнем.</p>
+<hr>
+<h2 id="к2-угол-между-прямыми-гп-кр1-к2">К2. Угол между прямыми (<code>ГП-КР1-К2</code>)</h2>
+<h3 id="шпаргалка">Шпаргалка</h3>
+<p>Прямые с направляющими \(\vec s_1\), \(\vec s_2\):</p>
+<p>\[
+\cos\angle(s_1,s_2)=\frac{\vec s_1\cdot\vec s_2}{|\vec s_1|\,|\vec s_2|}
+\quad\text{(без модуля — угол из }[0,\pi]\text{)}.
+\]</p>
+<p>Если в таблице ответов / формулировке нужен <strong>острый</strong> угол — бери модуль числителя.</p>
+<h3 id="задача-образец">Задача (образец)</h3>
+<p><strong>Решение.</strong></p>
+<ol>
+<li>\(\overrightarrow{KL}=(0,-3,1)\), \(\overrightarrow{MN}=(-2,2,1)\).</li>
+<li>\(\overrightarrow{KL}\cdot\overrightarrow{MN}=0-6+1=-5\).</li>
+<li>\(|\overrightarrow{KL}|=\sqrt{9+1}=\sqrt{10}\), \(|\overrightarrow{MN}|=\sqrt{4+4+1}=3\).</li>
+<li>С модулем (как в таблице ответов): \(\cos=\dfrac{5}{3\sqrt{10}}=\dfrac{\sqrt{10}}{6}\).</li>
+</ol>
+<p><strong>Ответ.</strong> \(\dfrac{\sqrt{10}}{6}\).</p>
+<p><strong>Где легко ошибиться.</strong> Взять \(\overrightarrow{LK}\) вместо \(\overrightarrow{KL}\) — знак cos изменится; в таблице берут модуль и рационализуют.</p>
+<hr>
+<h2 id="к3-угол-прямой-и-плоскости-гп-кр1-к3">К3. Угол прямой и плоскости (<code>ГП-КР1-К3</code>)</h2>
+<h3 id="шпаргалка">Шпаргалка</h3>
+<p>Прямая с направляющим \(\vec s\), плоскость с нормалью \(\vec n\). Угол \(\theta\) между прямой и плоскостью:</p>
+<p>\[
+\sin\theta=\frac{|\vec s\cdot\vec n|}{|\vec s|\,|\vec n|},\qquad \theta\in\Bigl[0,\frac\pi2\Bigr].
+\]</p>
+<p><em>Своими словами.</em> Угол между \(\vec s\) и \(\vec n\) — «от нормали»; угол между прямой и плоскостью — дополнение до \(90^\circ\), поэтому в формуле \(\sin\), а не \(\cos\).</p>
+<p><strong>Не-пример.</strong> \(\cos\angle(\vec s,\vec n)=\dfrac{|\vec s\cdot\vec n|}{|\vec s||\vec n|}\) — это угол <strong>с нормалью</strong>, не с плоскостью.</p>
+<h3 id="задача-образец">Задача (образец)</h3>
+<p><strong>Решение.</strong></p>
+<ol>
+<li>\(\overrightarrow{MN}=(-2,2,1)\).</li>
+<li>Нормаль плоскости \(KLM\): \(\overrightarrow{KL}=(0,-3,1)\), \(\overrightarrow{KM}=(2,-3,2)\),</li>
+</ol>
+<p>\[
+\vec n_1=\overrightarrow{KL}\times\overrightarrow{KM}
+=\begin{vmatrix}\vec i&amp;\vec j&amp;\vec k\\ 0&amp;-3&amp;1\\ 2&amp;-3&amp;2\end{vmatrix}
+=\vec i(-6-(-3))-\vec j(0-2)+\vec k(0-(-6))=(-3,2,6).
+\]</p>
+<p>\(|\vec n_1|=\sqrt{9+4+36}=7\).</p>
+<ol start="3">
+<li>\(\overrightarrow{MN}\cdot\vec n_1=6+4+6=16\), \(|\overrightarrow{MN}|=3\),</li>
+</ol>
+<p>\[
+\sin\theta=\frac{16}{3\cdot7}=\frac{16}{21}.
+\]</p>
+<p><strong>Ответ.</strong> \(\dfrac{16}{21}\).</p>
+<p><strong>Где легко ошибиться.</strong> Написать \(\cos\) вместо \(\sin\).</p>
+<hr>
+<h2 id="к4-двугранный-угол-гп-кр1-к4">К4. Двугранный угол (<code>ГП-КР1-К4</code>)</h2>
+<h3 id="шпаргалка">Шпаргалка</h3>
+<p>Угол между плоскостями \(KLM\) и \(MNQ\) = угол между нормалями:</p>
+<p>\[
+\cos\varphi=\frac{|\vec n_1\cdot\vec n_2|}{|\vec n_1|\,|\vec n_2|}.
+\]</p>
+<h3 id="задача-образец">Задача (образец)</h3>
+<p><strong>Решение.</strong></p>
+<ol>
+<li>\(\vec n_1=(-3,2,6)\) (из К3).</li>
+<li>\(\vec n_2=\overrightarrow{MN}\times\overrightarrow{MQ}\), \(\overrightarrow{MQ}=(1,1,-2)\):</li>
+</ol>
+<p>\[
+\vec n_2=\begin{vmatrix}\vec i&amp;\vec j&amp;\vec k\\ -2&amp;2&amp;1\\ 1&amp;1&amp;-2\end{vmatrix}
+=\vec i(-4-1)-\vec j\bigl((-2)(-2)-1\cdot1\bigr)+\vec k(-2-2)=(-5,-(4-1),-4)=(-5,-3,-4).
+\]</p>
+<p>\(|\vec n_2|=\sqrt{25+9+16}=\sqrt{50}=5\sqrt2\).</p>
+<ol start="3">
+<li>\(\vec n_1\cdot\vec n_2=15-6-24=-15\),</li>
+</ol>
+<p>\[
+\cos\varphi=\frac{15}{7\cdot5\sqrt2}=\frac{3}{7\sqrt2}=\frac{3\sqrt2}{14}.
+\]</p>
+<p><strong>Ответ.</strong> \(\dfrac{3\sqrt2}{14}\).</p>
+<p><strong>Где легко ошибиться.</strong> Забыть модуль — получишь знак нормалей, а не геометрический угол между плоскостями.</p>
+<hr>
+<h2 id="к5-расстояние-от-точки-до-плоскости-гп-кр1-к5">К5. Расстояние от точки до плоскости (<code>ГП-КР1-К5</code>)</h2>
+<h3 id="шпаргалка">Шпаргалка</h3>
+<p>Плоскость \(Ax+By+Cz+D=0\), точка \(M_0(x_0,y_0,z_0)\):</p>
+<p>\[
+\rho(M_0,\pi)=\frac{|Ax_0+By_0+Cz_0+D|}{\sqrt{A^2+B^2+C^2}}.
+\]</p>
+<p>Через нормаль и точку на плоскости: \(\rho=\dfrac{|\overrightarrow{NM_0}\cdot\vec n|}{|\vec n|}\) (см. <code>ГЛ-L7</code>).</p>
+<h3 id="задача-образец">Задача (образец)</h3>
+<p><strong>Решение.</strong></p>
+<ol>
+<li>Плоскость \(MNQ\): нормаль \(\vec n_2=(-5,-3,-4)\), точка \(M(2,0,2)\):</li>
+</ol>
+<p>\[
+-5(x-2)-3(y-0)-4(z-2)=0\implies -5x-3y-4z+18=0,
+\]</p>
+<p>или \(5x+3y+4z-18=0\).</p>
+<ol start="2">
+<li>\(L(0,0,1)\): \(\rho=\dfrac{|4-18|}{\sqrt{50}}=\dfrac{14}{5\sqrt2}\).</li>
+</ol>
+<p><strong>Ответ (вар. 13).</strong> \(\dfrac{3\sqrt{14}}{14}\).</p>
+<p><strong>Где легко ошибиться.</strong> Забыть привести \(D\) к виду \(Ax+By+Cz+D=0\) (знак у свободного члена).</p>
+<hr>
+<h2 id="к6-расстояние-между-скрещивающимися-гп-кр1-к6">К6. Расстояние между скрещивающимися (<code>ГП-КР1-К6</code>)</h2>
+<h3 id="шпаргалка">Шпаргалка</h3>
+<p>Прямые: точка \(A\), направляющий \(\vec s_1\); точка \(B\), направляющий \(\vec s_2\). Если скрещиваются (не параллельны и не пересекаются):</p>
+<p>\[
+\rho=\frac{\bigl|(\overrightarrow{AB},\vec s_1,\vec s_2)\bigr|}{|\vec s_1\times\vec s_2|}
+=\frac{\bigl|\overrightarrow{AB}\cdot(\vec s_1\times\vec s_2)\bigr|}{|\vec s_1\times\vec s_2|}.
+\]</p>
+<p><em>Своими словами.</em> В числителе — объём параллелепипеда на \(\overrightarrow{AB},\vec s_1,\vec s_2\); в знаменателе — площадь основания. Высота и есть расстояние.</p>
+<p><strong>Параллельны</strong>, если \(\vec s_1\times\vec s_2=\vec0\). Тогда: \(\rho=\dfrac{|\overrightarrow{AB}\times\vec s_1|}{|\vec s_1|}\).</p>
+<h3 id="задача-образец">Задача (образец)</h3>
+<p><strong>Решение.</strong></p>
+<ol>
+<li>\(\vec s_1=\overrightarrow{KL}=(0,-3,1)\), \(\vec s_2=\overrightarrow{MN}=(-2,2,1)\), \(A=K\), \(B=M\), \(\overrightarrow{KM}=(2,-3,2)\).</li>
+<li>\(\overrightarrow{KL}\times\overrightarrow{MN}=(-5,-2,-6)\), модуль \(\sqrt{25+4+36}=\sqrt{65}\).</li>
+<li>Смешанное:</li>
+</ol>
+<p>\[
+\begin{vmatrix}
+2&amp;-3&amp;2\\
+0&amp;-3&amp;1\\
+-2&amp;2&amp;1
+\end{vmatrix}
+=2(-3-2)-(-3)(0+2)+2(0-6)=2(-5)+6-12=-16.
+\]</p>
+<p>\[
+\rho=\frac{16}{\sqrt{65}}.
+\]</p>
+<p><strong>Ответ (вар. 13).</strong> \(\dfrac{17\sqrt{86}}{86}\).</p>
+<p><strong>Где легко ошибиться.</strong> Поделить на \(|\vec s_1|\,|\vec s_2|\) вместо \(|\vec s_1\times\vec s_2|\).</p>
+<hr>
+<h2 id="к7-площадь-треугольника-гп-кр1-к7">К7. Площадь треугольника (<code>ГП-КР1-К7</code>)</h2>
+<h3 id="шпаргалка">Шпаргалка</h3>
+<p>\[
+S(\triangle KLM)=\frac12\bigl|\overrightarrow{KL}\times\overrightarrow{KM}\bigr|.
+\]</p>
+<h3 id="задача-образец">Задача (образец)</h3>
+<p><strong>Решение.</strong> \(S=\dfrac12\bigl|\overrightarrow{KL}\times\overrightarrow{KM}\bigr|\).</p>
+<p><strong>Ответ (вар. 13).</strong> \(\dfrac{\sqrt{21}}{2}\).</p>
+<p><strong>Где легко ошибиться.</strong> Забыть \(\frac12\) — получишь площадь параллелограмма.</p>
+<hr>
+<h2 id="к8-объём-тетраэдра-гп-кр1-к8">К8. Объём тетраэдра (<code>ГП-КР1-К8</code>)</h2>
+<h3 id="шпаргалка">Шпаргалка</h3>
+<p>Тетраэдр с вершиной \(A\) и основанием \(BCD\):</p>
+<p>\[
+V=\frac16\bigl|(\overrightarrow{AB},\overrightarrow{AC},\overrightarrow{AD})\bigr|
+=\frac16\left|\begin{vmatrix}
+x_B-x_A&amp;y_B-y_A&amp;z_B-z_A\\
+x_C-x_A&amp;y_C-y_A&amp;z_C-z_A\\
+x_D-x_A&amp;y_D-y_A&amp;z_D-z_A
+\end{vmatrix}\right|.
+\]</p>
+<p><em>Своими словами.</em> Смешанное даёт объём параллелепипеда; тетраэдр — его «шестая часть».</p>
+<h3 id="задача-образец">Задача (образец)</h3>
+<p><strong>Решение.</strong> Вершина \(N\), векторы \(\overrightarrow{NK}\), \(\overrightarrow{NM}\), \(\overrightarrow{NQ}\):</p>
+<p>\[
+V=\frac16\bigl|(\overrightarrow{NK},\overrightarrow{NM},\overrightarrow{NQ})\bigr|.
+\]</p>
+<p><strong>Ответ (вар. 13).</strong> \(\dfrac72\).</p>
+<p><strong>Где легко ошибиться.</strong> Написать \(\frac13\) или забыть модуль.</p>
+<hr>
+<h2 id="сквозной-пример-таблица-ответов-вариант-13">Сквозной пример — таблица ответов (вариант 13)</h2>
+<p>Координаты: \(Q(3,1,0)\), \(K(0,3,0)\), \(L(0,0,1)\), \(M(2,0,2)\), \(N(0,2,3)\).</p>
+<div class="nb-table-scroll"><table>
+<thead>
+<tr>
+<th>№</th>
+<th>Что искать</th>
+<th>Ответ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>\(LQ\)</td>
+<td>\(\sqrt{11}\)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>\(\cos\angle(KL,MN)\)</td>
+<td>\(\dfrac{\sqrt{10}}{6}\)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>\(\sin\angle(MN,KLM)\)</td>
+<td>\(\dfrac{16}{21}\)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>\(\cos\angle(KLM,MNQ)\)</td>
+<td>\(\dfrac{3\sqrt2}{14}\)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>\(\rho(L,MNQ)\)</td>
+<td>\(\dfrac{3\sqrt{14}}{14}\)</td>
+</tr>
+<tr>
+<td>6</td>
+<td>\(\rho(KL,MN)\)</td>
+<td>\(\dfrac{17\sqrt{86}}{86}\)</td>
+</tr>
+<tr>
+<td>7</td>
+<td>\(S(KLM)\)</td>
+<td>\(\dfrac{\sqrt{21}}{2}\)</td>
+</tr>
+<tr>
+<td>8</td>
+<td>\(V(NKMQ)\)</td>
+<td>\(\dfrac72\)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>План на КР.</strong> Координаты → векторы одним блоком → нормали \(\vec n_1=\overrightarrow{KL}\times\overrightarrow{KM}\), \(\vec n_2=\overrightarrow{MN}\times\overrightarrow{MQ}\) → сверху вниз по списку К1–К8.</p>
+<p><em>Своими словами.</em> Вся КР — восемь применений трёх произведений: скалярное — углы; векторное — нормали и площади; смешанное — объёмы и расстояние между скрещивающимися.</p>
+    </div>
+  </div>
+</main>
+  <script src="./site.js?v=27"></script>
+</body>
+</html>

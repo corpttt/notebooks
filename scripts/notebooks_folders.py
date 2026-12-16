@@ -78,6 +78,8 @@ FOLDER_BY_ID: dict[str, str] = {
     "geometry-theory": "geometry",
     "geometry-practice": "geometry",
     "geometry-exam": "geometry",
+    "geometry-kr1": "geometry",
+    "geometry-cheat": "geometry",
     "discrete-theory": "discrete",
     "discrete": "discrete",
     "algorithms": "algorithms",

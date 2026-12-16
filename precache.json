@@ -51,7 +51,9 @@
   "./english-media/img-035.jpg",
   "./english.html",
   "./favicon.ico",
+  "./geometry-cheat.html",
   "./geometry-exam.html",
+  "./geometry-kr1.html",
   "./geometry-practice.html",
   "./geometry-theory.html",
   "./icons/home.png",
@@ -123,7 +125,7 @@
   "./общее/icons/sun.png",
   "./общее/тетрадь.css",
   "./общее/тетрадь.js",
-  "./site.css?v=26",
-  "./site.js?v=26",
-  "./theme.js?v=26"
+  "./site.css?v=27",
+  "./site.js?v=27",
+  "./theme.js?v=27"
 ]
