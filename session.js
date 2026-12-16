@@ -802,26 +802,33 @@
     return html;
   }
 
+  function shellOf(el) {
+    return el && el.closest ? el.closest(".ss-card-shell") : null;
+  }
+
   function closeAllAccordions(exceptId) {
     if (!todayRoot) return;
-    todayRoot.querySelectorAll(".ss-card.is-open").forEach((card) => {
-      if (exceptId && card.getAttribute("data-id") === exceptId) return;
-      card.classList.remove("is-open");
-      const btn = card.querySelector('[data-act="toggle"]');
+    todayRoot.querySelectorAll(".ss-card-shell.is-open").forEach((shell) => {
+      if (exceptId && shell.getAttribute("data-id") === exceptId) return;
+      shell.classList.remove("is-open");
+      shell.querySelector(".ss-card")?.classList.remove("is-open");
+      const btn = shell.querySelector('[data-act="toggle"]');
       if (btn) btn.setAttribute("aria-expanded", "false");
     });
     if (!exceptId) openTicketId = "";
   }
 
-  async function openAccordion(card) {
-    const id = card.getAttribute("data-id");
+  async function openAccordion(el) {
+    const shell = shellOf(el) || el;
+    const id = shell.getAttribute("data-id");
     const meta = catalog.get(id) || {};
-    const body = card.querySelector(".ss-ticket-body");
-    const toggle = card.querySelector('[data-act="toggle"]');
+    const body = shell.querySelector(".ss-ticket-body");
+    const toggle = shell.querySelector('[data-act="toggle"]');
     if (!body) return;
 
     closeAllAccordions(id);
-    card.classList.add("is-open");
+    shell.classList.add("is-open");
+    shell.querySelector(".ss-card")?.classList.add("is-open");
     if (toggle) toggle.setAttribute("aria-expanded", "true");
     openTicketId = id;
 
@@ -845,17 +852,18 @@
 
     requestAnimationFrame(() => {
       try {
-        card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        shell.scrollIntoView({ behavior: "smooth", block: "nearest" });
       } catch (_) {}
     });
   }
 
-  function toggleAccordion(card) {
-    if (card.classList.contains("is-open")) {
+  function toggleAccordion(el) {
+    const shell = shellOf(el) || el;
+    if (shell.classList.contains("is-open")) {
       closeAllAccordions();
       return;
     }
-    openAccordion(card);
+    openAccordion(shell);
   }
 
   function renderLearnItem(it, state, dateIso, opts) {
@@ -872,24 +880,22 @@
       debtChip = `<span class="ss-chip ss-chip-debt">долг с ${esc(fmtShort(it.planned))}${lagNote}</span>`;
     }
     const open = openTicketId === it.id ? " is-open" : "";
-    return `<article class="ss-card ss-item${done ? " is-done" : ""}${open}" data-id="${esc(
-      it.id
-    )}" data-kind="learn">
-      <div class="ss-card-head">
-        <div class="ss-item-tags">
-          <span class="${chipClass(it.subject)}">${esc(SUBJECT_TITLE[it.subject] || it.subject)}</span>
-          ${debtChip}
+    return `<div class="ss-card-shell${open}" data-id="${esc(it.id)}" data-kind="learn">
+      <article class="ss-card ss-item${done ? " is-done" : ""}${open}">
+        <div class="ss-card-head">
+          <div class="ss-item-tags">
+            <span class="${chipClass(it.subject)}">${esc(SUBJECT_TITLE[it.subject] || it.subject)}</span>
+            ${debtChip}
+          </div>
+          <button type="button" class="ss-expand" data-act="toggle" aria-expanded="${
+            open ? "true" : "false"
+          }">
+            <span class="ss-item-title">№ ${it.n}. ${esc(title)}</span>
+            <span class="ss-chevron" aria-hidden="true"></span>
+          </button>
         </div>
-        <button type="button" class="ss-expand" data-act="toggle" aria-expanded="${
-          open ? "true" : "false"
-        }">
-          <span class="ss-item-title">№ ${it.n}. ${esc(title)}</span>
-          <span class="ss-chevron" aria-hidden="true"></span>
-        </button>
-      </div>
-      <div class="ss-expand-panel">
-        <div class="ss-expand-panel-inner">
-          <div class="ss-expand-row">
+        <div class="ss-expand-panel">
+          <div class="ss-expand-panel-inner">
             <div class="ss-ticket-body"${
               openTicketId === it.id && ticketHtmlCache.has(it.id) ? ' data-loaded="1"' : ""
             }>${
@@ -897,15 +903,15 @@
                 ? ticketHtmlCache.get(it.id)
                 : ""
             }</div>
-            <aside class="ss-side-rail" aria-label="Действия">
-              <button type="button" class="ss-side-btn ss-side-done${done ? " is-done" : ""}" data-act="done"${
-                done ? " disabled" : ""
-              } title="Пройден" aria-label="Пройден"><span>✓</span></button>
-            </aside>
           </div>
         </div>
-      </div>
-    </article>`;
+      </article>
+      <aside class="ss-side-rail" aria-label="Действия">
+        <button type="button" class="ss-side-btn ss-side-done${done ? " is-done" : ""}" data-act="done"${
+          done ? " disabled" : ""
+        } title="Пройден" aria-label="Пройден"><span>✓</span></button>
+      </aside>
+    </div>`;
   }
 
   function renderRecall(list, opts) {
@@ -919,25 +925,23 @@
       .map(({ id, meta, st, accent }) => {
         const title = meta.title || id;
         const open = openTicketId === id ? " is-open" : "";
-        return `<article class="ss-card ss-recall${accent ? " is-accent" : ""}${open}" data-id="${esc(
-          id
-        )}" data-kind="recall">
-          <div class="ss-card-head">
-            <div class="ss-item-tags">
-              <span class="${chipClass(meta.subject)}">${esc(SUBJECT_TITLE[meta.subject] || meta.subject)}</span>
-              ${accent ? '<span class="ss-chip ss-chip-accent">акцент</span>' : ""}
-              <span class="ss-chip">due ${esc(st.due || "—")} · ур. ${st.level}</span>
+        return `<div class="ss-card-shell${open}" data-id="${esc(id)}" data-kind="recall">
+          <article class="ss-card ss-recall${accent ? " is-accent" : ""}${open}">
+            <div class="ss-card-head">
+              <div class="ss-item-tags">
+                <span class="${chipClass(meta.subject)}">${esc(SUBJECT_TITLE[meta.subject] || meta.subject)}</span>
+                ${accent ? '<span class="ss-chip ss-chip-accent">акцент</span>' : ""}
+                <span class="ss-chip">due ${esc(st.due || "—")} · ур. ${st.level}</span>
+              </div>
+              <button type="button" class="ss-expand" data-act="toggle" aria-expanded="${
+                open ? "true" : "false"
+              }">
+                <span class="ss-item-title">№ ${meta.n}. ${esc(title)}</span>
+                <span class="ss-chevron" aria-hidden="true"></span>
+              </button>
             </div>
-            <button type="button" class="ss-expand" data-act="toggle" aria-expanded="${
-              open ? "true" : "false"
-            }">
-              <span class="ss-item-title">№ ${meta.n}. ${esc(title)}</span>
-              <span class="ss-chevron" aria-hidden="true"></span>
-            </button>
-          </div>
-          <div class="ss-expand-panel">
-            <div class="ss-expand-panel-inner">
-              <div class="ss-expand-row">
+            <div class="ss-expand-panel">
+              <div class="ss-expand-panel-inner">
                 <div class="ss-ticket-body"${
                   openTicketId === id && ticketHtmlCache.has(id) ? ' data-loaded="1"' : ""
                 }>${
@@ -945,15 +949,15 @@
                     ? ticketHtmlCache.get(id)
                     : ""
                 }</div>
-                <aside class="ss-side-rail ss-side-rail-lights" aria-label="Оценка">
-                  <button type="button" class="ss-side-btn ss-side-again" data-grade="again" title="Не вспомнил" aria-label="Не вспомнил"><span>✕</span></button>
-                  <button type="button" class="ss-side-btn ss-side-hard" data-grade="hard" title="Шатко" aria-label="Шатко"><span>~</span></button>
-                  <button type="button" class="ss-side-btn ss-side-good" data-grade="good" title="Вспомнил" aria-label="Вспомнил"><span>✓</span></button>
-                </aside>
               </div>
             </div>
-          </div>
-        </article>`;
+          </article>
+          <aside class="ss-side-rail ss-side-rail-lights" aria-label="Оценка">
+            <button type="button" class="ss-side-btn ss-side-again" data-grade="again" title="Не вспомнил" aria-label="Не вспомнил"><span>✕</span></button>
+            <button type="button" class="ss-side-btn ss-side-hard" data-grade="hard" title="Шатко" aria-label="Шатко"><span>~</span></button>
+            <button type="button" class="ss-side-btn ss-side-good" data-grade="good" title="Вспомнил" aria-label="Вспомнил"><span>✓</span></button>
+          </aside>
+        </div>`;
       })
       .join("");
   }
@@ -1245,14 +1249,14 @@
       });
     });
 
-    root.querySelectorAll(".ss-card").forEach((card) => {
-      const id = card.getAttribute("data-id");
-      const kind = card.getAttribute("data-kind");
-      card.querySelector('[data-act="toggle"]')?.addEventListener("click", (e) => {
+    root.querySelectorAll(".ss-card-shell").forEach((shell) => {
+      const id = shell.getAttribute("data-id");
+      const kind = shell.getAttribute("data-kind");
+      shell.querySelector('[data-act="toggle"]')?.addEventListener("click", (e) => {
         e.preventDefault();
-        toggleAccordion(card);
+        toggleAccordion(shell);
       });
-      card.querySelectorAll('[data-act="done"]').forEach((btn) => {
+      shell.querySelectorAll('[data-act="done"]').forEach((btn) => {
         btn.addEventListener("click", (e) => {
           e.preventDefault();
           e.stopPropagation();
@@ -1263,7 +1267,7 @@
         });
       });
       if (kind === "recall") {
-        card.querySelectorAll("[data-grade]").forEach((btn) => {
+        shell.querySelectorAll("[data-grade]").forEach((btn) => {
           btn.addEventListener("click", (e) => {
             e.preventDefault();
             e.stopPropagation();
@@ -1276,9 +1280,11 @@
     });
 
     // Restore KaTeX if an open card was re-rendered with cached HTML
-    const openCard = root.querySelector(".ss-card.is-open .ss-ticket-body[data-loaded]");
-    if (openCard) {
-      ensureKatex().then(() => renderKatexIn(openCard)).catch(() => {});
+    const openBody = root.querySelector(
+      ".ss-card-shell.is-open .ss-ticket-body[data-loaded]"
+    );
+    if (openBody) {
+      ensureKatex().then(() => renderKatexIn(openBody)).catch(() => {});
     }
   }
 

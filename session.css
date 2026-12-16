@@ -141,6 +141,7 @@ html[data-theme="light"] {
   padding: 0.85rem 0;
   border-top: 1px solid var(--ss-border-muted);
 }
+.ss-card-shell:first-child .ss-item,
 .ss-item:first-of-type { border-top: 0; padding-top: 0; }
 .ss-item.is-done .ss-item-title {
   text-decoration: line-through;
@@ -154,8 +155,19 @@ html[data-theme="light"] {
   margin: 0 0 0.4rem;
 }
 
+.ss-card-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: 0.7rem;
+  align-items: start;
+  margin: 0.65rem 0;
+}
+.ss-card-shell.is-open {
+  grid-template-columns: minmax(0, 1fr) 2.85rem;
+}
 .ss-card {
   position: relative;
+  min-width: 0;
   transition: background 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 .ss-card-head {
@@ -211,12 +223,6 @@ html[data-theme="light"] {
   overflow: hidden;
   min-height: 0;
 }
-.ss-expand-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 0.65rem;
-  align-items: start;
-}
 .ss-ticket-body {
   min-width: 0;
   padding: 0.85rem 0.95rem;
@@ -237,23 +243,32 @@ html[data-theme="light"] {
 .ss-ticket-body p { margin: 0.55rem 0; }
 .ss-ticket-body .katex-display { margin: 0.75rem 0; overflow-x: auto; overflow-y: hidden; }
 
-/* Side rail: rounded squares sticky while reading the ticket */
+/* Outside the ticket card; sticky until the shell (ticket) ends */
 .ss-side-rail {
   display: none;
   flex-direction: column;
   gap: 0.45rem;
   position: sticky;
   top: 4.6rem;
-  z-index: 6;
-  padding: 0.15rem 0;
+  z-index: 8;
+  justify-self: end;
+  align-self: start;
+  width: 2.85rem;
+  padding: 0;
+  margin: 0;
   animation: ss-rail-in 0.28s ease;
 }
-.ss-card.is-open .ss-side-rail {
+.ss-card-shell.is-open .ss-side-rail {
   display: flex;
 }
 @keyframes ss-rail-in {
-  from { opacity: 0; transform: translateX(10px); }
+  from { opacity: 0; transform: translateX(12px); }
   to { opacity: 1; transform: translateX(0); }
+}
+#session-today,
+.ss-section,
+.ss-debt {
+  overflow: visible;
 }
 .ss-side-btn {
   appearance: none;
@@ -309,10 +324,10 @@ html[data-theme="light"] {
 }
 
 @media (max-width: 720px) {
-  .ss-expand-row {
+  .ss-card-shell.is-open {
     grid-template-columns: minmax(0, 1fr);
   }
-  .ss-card.is-open .ss-side-rail {
+  .ss-card-shell.is-open .ss-side-rail {
     position: fixed;
     right: max(0.7rem, env(safe-area-inset-right));
     top: 42%;
@@ -322,8 +337,9 @@ html[data-theme="light"] {
     border: 1px solid var(--ss-border);
     background: color-mix(in srgb, var(--ss-panel) 92%, transparent);
     backdrop-filter: blur(10px);
+    justify-self: unset;
   }
-  .ss-card.is-open .ss-side-rail .ss-side-btn:hover:not(:disabled) {
+  .ss-card-shell.is-open .ss-side-rail .ss-side-btn:hover:not(:disabled) {
     transform: scale(1.05);
   }
 }
@@ -425,7 +441,7 @@ a.ss-btn:hover { text-decoration: none; color: inherit; }
   border: 1px dashed var(--ss-border);
   border-radius: 12px;
   padding: 0.85rem 0.9rem 0.95rem;
-  margin: 0.65rem 0;
+  margin: 0;
   background: color-mix(in srgb, var(--ss-acc) 6%, var(--ss-panel));
 }
 .ss-recall.is-open {
