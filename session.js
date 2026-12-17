@@ -1712,6 +1712,21 @@
     return dueFactQueue[dueFactIdx] || null;
   }
 
+  function factTicketLabel(card) {
+    const a = String(card?.anchor || "").trim();
+    if (/^(Билет|Вопрос|Вопросы)\b/i.test(a)) return a;
+    const nMatch = a.match(/(\d+)/);
+    return nMatch ? "Билет " + nMatch[1] : "";
+  }
+
+  function factOriginLine(card) {
+    if (!card) return "";
+    const subj = SUBJECT_TITLE[card.subject] || card.subject || "";
+    const ticket = factTicketLabel(card);
+    if (subj && ticket) return subj + " · " + ticket;
+    return subj || ticket || "";
+  }
+
   function renderDueFactsBlock(recallList) {
     ensureDueFactQueue(recallList);
     if (!dueFactQueue.length) {
@@ -1721,14 +1736,13 @@
       return `<p class="ss-empty">Карточки по сегодняшним due пройдены. Ниже — билеты целиком (скелет).</p>`;
     }
     const card = currentDueFact();
-    const nMatch = String(card.anchor || "").match(/(\d+)/);
-    const n = nMatch ? nMatch[1] : "?";
-    const subj = SUBJECT_TITLE[card.subject] || card.subject;
+    const origin = factOriginLine(card);
     return `
       <div class="ss-facts" data-ss-facts="1">
-        <p class="ss-facts-meta">${dueFactIdx + 1} / ${dueFactQueue.length} · ${esc(subj)} · билет ${esc(n)}</p>
+        <p class="ss-facts-meta">${dueFactIdx + 1} / ${dueFactQueue.length}</p>
         <button type="button" class="ss-fact-card" data-act="fact-flip" aria-label="Перевернуть карточку">
           <span class="ss-fact-label">${dueFactFlipped ? "Ответ" : "Вопрос"}</span>
+          <span class="ss-fact-ticket">${esc(origin)}</span>
           <div class="ss-fact-body">${dueFactFlipped ? card.back || "" : card.front || ""}</div>
           <span class="ss-fact-hint">${
             dueFactFlipped ? "нажми, чтобы вернуть вопрос" : "нажми, чтобы перевернуть"
@@ -1751,16 +1765,14 @@
       box.outerHTML = `<p class="ss-empty">Карточки по сегодняшним due пройдены. Ниже — билеты целиком (скелет).</p>`;
       return;
     }
-    const nMatch = String(card.anchor || "").match(/(\d+)/);
-    const n = nMatch ? nMatch[1] : "?";
-    const subj = SUBJECT_TITLE[card.subject] || card.subject;
     const metaEl = box.querySelector(".ss-facts-meta");
+    const ticketEl = box.querySelector(".ss-fact-ticket");
     const body = box.querySelector(".ss-fact-body");
     const label = box.querySelector(".ss-fact-label");
     const hint = box.querySelector(".ss-fact-hint");
     const grade = box.querySelector(".ss-fact-grade");
-    if (metaEl)
-      metaEl.textContent = `${dueFactIdx + 1} / ${dueFactQueue.length} · ${subj} · билет ${n}`;
+    if (metaEl) metaEl.textContent = `${dueFactIdx + 1} / ${dueFactQueue.length}`;
+    if (ticketEl) ticketEl.textContent = factOriginLine(card);
     if (label) label.textContent = dueFactFlipped ? "Ответ" : "Вопрос";
     if (body) body.innerHTML = dueFactFlipped ? card.back || "" : card.front || "";
     if (hint)

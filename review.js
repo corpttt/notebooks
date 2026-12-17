@@ -199,6 +199,23 @@
     return UNIT_WORD[subject] || "билет";
   }
 
+  function factTicketLabel(card) {
+    const a = String(card?.anchor || "").trim();
+    if (/^(Билет|Вопрос|Вопросы)\b/i.test(a)) return a;
+    const n = primaryTicket(card);
+    if (n == null) return "";
+    const word = unitWord(card.subject);
+    return word.charAt(0).toUpperCase() + word.slice(1) + " " + n;
+  }
+
+  function factOriginLine(card) {
+    if (!card) return "";
+    const subj = SUBJECT_TITLE[card.subject] || card.subject || "";
+    const ticket = factTicketLabel(card);
+    if (subj && ticket) return subj + " · " + ticket;
+    return subj || ticket || "";
+  }
+
   function currentUntil() {
     const tickets = ticketsForSubject(examSubject);
     if (!tickets.length) return 0;
@@ -365,6 +382,11 @@
     const card = currentCard();
     if (!card) return;
     els.cardLabel.textContent = flipped ? "Ответ" : "Вопрос";
+    if (els.cardTicket) {
+      const origin = factOriginLine(card);
+      els.cardTicket.textContent = origin;
+      els.cardTicket.classList.toggle("rv-hidden", !origin);
+    }
     els.cardBody.innerHTML = flipped ? card.back || "" : card.front || "";
     paintMedia(card);
     els.cardHint.classList.remove("rv-hidden");
@@ -394,8 +416,10 @@
     const subj = SUBJECT_TITLE[card.subject] || card.subject;
     const until = currentUntil();
     const word = unitWord(card.subject);
-    els.chipSubject.textContent =
-      subj + " · до " + word + "а " + until;
+    const ticket = factTicketLabel(card);
+    els.chipSubject.textContent = ticket
+      ? subj + " · " + ticket + " · до " + word + "а " + until
+      : subj + " · до " + word + "а " + until;
     els.chipSubject.className = "rv-chip rv-chip-" + card.subject;
     els.card.classList.remove("is-flipped", "is-exit", "is-enter", "is-turning");
     if (animateIn) {
@@ -617,6 +641,7 @@
     els.chipSubject = document.getElementById("rv-chip-subject");
     els.card = document.getElementById("rv-card");
     els.cardLabel = document.getElementById("rv-card-label");
+    els.cardTicket = document.getElementById("rv-card-ticket");
     els.cardMedia = document.getElementById("rv-card-media");
     els.cardBody = document.getElementById("rv-card-body");
     els.cardHint = document.getElementById("rv-card-hint");
