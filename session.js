@@ -1449,14 +1449,44 @@
     const focusNote = focus.length
       ? `Акцент: ${focus.map((s) => SUBJECT_TITLE[s] || s).join(", ")}.`
       : "";
-    const lagDays =
-      fp.debtTotal > 0 ? Math.ceil(fp.debtTotal / 1) : 0; /* ~1 билет/день */
-    const lagNote =
-      fp.debtTotal > 0
-        ? `Отставание: ${fp.debtTotal} билет${
-            fp.debtTotal === 1 ? "" : fp.debtTotal < 5 ? "а" : "ов"
-          } · ≈${lagDays} дн. при 1/день.`
-        : "Отставания по плану нет.";
+    function ticketWord(n) {
+      const m10 = n % 10;
+      const m100 = n % 100;
+      if (m10 === 1 && m100 !== 11) return "билет";
+      if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return "билета";
+      return "билетов";
+    }
+    function dayWord(n) {
+      const m10 = n % 10;
+      const m100 = n % 100;
+      if (m10 === 1 && m100 !== 11) return "день";
+      if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return "дня";
+      return "дней";
+    }
+    const leftToPass = Math.max(0, (stats.total || 0) - (stats.done || 0));
+    const anchorIso = plan.firstPassEnd || (plan.exams && plan.exams[0] && plan.exams[0].date) || plan.end;
+    const daysLeft = anchorIso
+      ? Math.ceil((parseIso(anchorIso) - parseIso(viewDate)) / 86400000)
+      : 0;
+    let lagNote = "Отставания по плану нет.";
+    if (fp.debtTotal > 0 || leftToPass > 0) {
+      const parts = [];
+      if (fp.debtTotal > 0) {
+        parts.push(
+          `к плану не закрыто ${fp.debtTotal} ${ticketWord(fp.debtTotal)}`
+        );
+      }
+      parts.push(`всего осталось ${leftToPass} ${ticketWord(leftToPass)}`);
+      if (daysLeft > 0 && leftToPass > 0) {
+        const pace = Math.max(1, Math.ceil(leftToPass / daysLeft));
+        parts.push(
+          `до ${fmtShort(anchorIso)} ≈${daysLeft} ${dayWord(daysLeft)} → ориентир ~${pace} ${ticketWord(pace)}/день (скелет)`
+        );
+      } else if (daysLeft <= 0 && leftToPass > 0) {
+        parts.push("дата первого прохода уже прошла — бери столько, сколько тянешь");
+      }
+      lagNote = parts.join(". ") + ".";
+    }
 
     const firstPassHtml = fp.items.length
       ? fp.items
