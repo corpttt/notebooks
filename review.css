@@ -387,10 +387,13 @@ html[data-theme="light"] .rv-card {
 }
 .rv-card-body {
   width: 100%;
-  font-size: clamp(1.12rem, 2.6vw, 1.35rem);
+  font-size: clamp(1.05rem, 2.4vw, 1.28rem);
   line-height: 1.55;
   overflow-wrap: anywhere;
   padding: 0.85rem 0.15rem 1.8rem;
+  max-height: min(52vh, 28rem);
+  overflow: auto;
+  text-align: left;
 }
 .rv-card-body .katex-display {
   margin: 0.7rem 0;

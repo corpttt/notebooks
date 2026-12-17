@@ -1,20 +1,20 @@
 /* Notebooks PWA — offline-first shell + notebooks + local/CDN KaTeX. */
-const CACHE = "notebooks-shell-v39";
+const CACHE = "notebooks-shell-v40";
 const NETWORK_MS = 3000;
 
 const SHELL = [
   "./",
   "./index.html",
   "./site.css",
-  "./site.css?v=39",
+  "./site.css?v=40",
   "./site.js",
-  "./site.js?v=39",
+  "./site.js?v=40",
   "./theme.js",
-  "./theme.js?v=39",
+  "./theme.js?v=40",
   "./session.css",
-  "./session.css?v=39",
+  "./session.css?v=40",
   "./session.js",
-  "./session.js?v=39",
+  "./session.js?v=40",
   "./session/plan.json",
   "./session/catalog.json",
   "./session/my-progress.json",
@@ -158,9 +158,9 @@ const PRECACHE = [
   "./общее/icons/sun.png",
   "./общее/тетрадь.css",
   "./общее/тетрадь.js",
-  "./site.css?v=39",
-  "./site.js?v=39",
-  "./theme.js?v=39"
+  "./site.css?v=40",
+  "./site.js?v=40",
+  "./theme.js?v=40"
 ];
 
 const KATEX = "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist";
