@@ -120,6 +120,7 @@ const PRECACHE = [
   "./review.js",
   "./session/catalog.json",
   "./session/plan.json",
+  "./session/skeletons.json",
   "./session.css",
   "./session.js",
   "./site.css",

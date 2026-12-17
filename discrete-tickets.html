@@ -158,26 +158,15 @@ html[data-theme="dark"] .katex { color: var(--ink); }
 <hr />
 <h1 id="discrete-глава-1-основы-теории-множеств-разбиения-и-отношения">Глава 1. Основы теории множеств, разбиения и отношения</h1>
 
-<h3 id="discrete-🧭-ликбез-и-инструментарий-темы-кванторы-термины-и-ментальные-модели">🧭 Ликбез и инструментарий темы: кванторы, термины и ментальные модели</h3>
-<div class="callout callout-def"><div class="callout-title">📐 Определение / Важный принцип</div><div class="callout-body"><p><strong>Язык формальной логики в дискретной математике</strong>:
-- <strong>Бинарное отношение</strong>: Отношение $R$ на множестве $A$ — это просто любое подмножество декартова произведения: $R \subseteq A \times A$. Если пара $(a, b) \in R$, пишут $a \, R \, b$.
-- <strong>Свойства отношений</strong>:
-  - <em>Рефлексивность</em>: $\forall x \in A: (x, x) \in R$. (Каждый элемент связан сам с собой).
-  - <em>Антирефлексивность</em>: $\forall x \in A: (x, x) \notin R$.
-  - <em>Симметричность</em>: $\forall x, y \in A: (x \, R \, y \implies y \, R \, x)$.
-  - <em>Антисимметричность</em>: $\forall x, y \in A: (x \, R \, y \land y \, R \, x \implies x = y)$. (Два разных элемента не могут указывать друг на друга).
-  - <em>Асимметричность</em>: $\forall x, y \in A: (x \, R \, y \implies y \, \not R \, x)$ (нет ни петель, ни встречных стрелок).
-  - <em>Транзитивность</em>: $\forall x, y, z \in A: (x \, R \, y \land y \, R \, z \implies x \, R \, z)$.
-- <strong>Ментальная модель</strong>: Отношение — это ориентированный граф! Вершины — элементы множества $A$. Наличие стрелки $x \to y$ означает $x \, R \, y$. Петля у вершины — рефлексивность. Если стрелка туда влечет стрелку обратно — симметричность. Транзитивность — путь длины 2 «стягивается» прямым ребром.</p></div></div>
-
 <hr />
 <h2 id="discrete-билет-1-множества-булеан-разбиения-прямое-произведение-разбиений">[Билет 1] Множества, способы задания и операции над ними. Разбиение множеств. Произведение разбиений, теорема о его существовании. Принцип математической индукции. Мощность множества всех подмножеств. Прямое произведение множеств</h2>
 
 <h4 id="discrete-1-мощность-булеана-множества-всех-подмножеств">1. Мощность булеана (множества всех подмножеств)</h4>
 <p>Пусть $A$ — конечное множество мощности $|A| = n$. Множество всех его подмножеств обозначается $\mathcal{P}(A)$ или $2^A$.
 $$\mathcal{P}(A) = {S \mid S \subseteq A}$$</p>
-<div class="callout callout-thm"><div class="callout-title">⚡ Теорема / Утверждение</div><div class="callout-body"><p><strong>Теорема 1.1</strong>: Мощность булеана $n$-элементного множества равна:
-$$|\mathcal{P}(A)| = 2^n$$</p></div></div>
+<p><strong>Теорема 1.1</strong>: Мощность булеана $n$-элементного множества равна:
+$$|\mathcal{P}(A)| = 2^n$$</p>
+
 
 <details class="proof-box" open>
 <summary><span class="proof-icon">📜</span> <strong>Полное строгое доказательство:</strong> <span class="proof-badge">кликните, чтобы скрыть</span></summary>
@@ -199,19 +188,21 @@ $$|\mathcal{P}(A)| = 2^n$$</p></div></div>
 $$|\mathcal{P}(A)| = \sum_{k=0}^n \binom{n}{k} = \sum_{k=0}^n \binom{n}{k} 1^k 1^{n-k} = (1 + 1)^n = 2^n \quad \blacksquare$$</p>
 <hr />
 <h4 id="discrete-2-разбиения-множества">2. Разбиения множества</h4>
-<div class="callout callout-def"><div class="callout-title">📐 Определение / Важный принцип</div><div class="callout-body"><p><strong>Определение разбиения</strong>:
+<p><strong>Определение разбиения</strong>:
 Семейство подмножеств $\mathcal{P} = {A_1, A_2, \dots, A_k}$ называется <strong>разбиением</strong> множества $A$, если выполнены три аксиомы:
 1. Все блоки непусты: $\forall i \in {1, \dots, k}: A_i \neq \emptyset$.
 2. Блоки попарно не пересекаются: $\forall i \neq j: A_i \cap A_j = \emptyset$.
-3. Объединение всех блоков исчерпывает всё множество: $\bigcup_{i=1}^k A_i = A$.</p></div></div>
+3. Объединение всех блоков исчерпывает всё множество: $\bigcup_{i=1}^k A_i = A$.</p>
+
 
 <h4 id="discrete-3-произведение-разбиений">3. Произведение разбиений</h4>
 <p>Пусть на множестве $A$ заданы два разбиения:
 $$\mathcal{P}_1 = {A_1, A_2, \dots, A_k} \quad \text{и} \quad \mathcal{P}_2 = {B_1, B_2, \dots, B_m}$$
 <strong>Произведением разбиений</strong> $\mathcal{P}_1 \cdot \mathcal{P}_2$ называется семейство непустых попарных пересечений их блоков:
 $$\mathcal{P}_1 \cdot \mathcal{P}_2 = {A_i \cap B_j \mid A_i \in \mathcal{P}_1, \, B_j \in \mathcal{P}_2, \, A_i \cap B_j \neq \emptyset}$$</p>
-<div class="callout callout-thm"><div class="callout-title">⚡ Теорема / Утверждение</div><div class="callout-body"><p><strong>Теорема 1.2 (Корректность произведения разбиений)</strong>:
-Семейство $\mathcal{P} = \mathcal{P}_1 \cdot \mathcal{P}_2$ является корректным разбиением множества $A$.</p></div></div>
+<p><strong>Теорема 1.2 (Корректность произведения разбиений)</strong>:
+Семейство $\mathcal{P} = \mathcal{P}_1 \cdot \mathcal{P}_2$ является корректным разбиением множества $A$.</p>
+
 
 <details class="proof-box" open>
 <summary><span class="proof-icon">📜</span> <strong>Полное строгое доказательство:</strong> <span class="proof-badge">кликните, чтобы скрыть</span></summary>
@@ -254,10 +245,7 @@ $$\mathcal{P}_1 \cdot \mathcal{P}_2 = {A_i \cap B_j \mid A_i \in \mathcal{P}_1, 
 4. <strong>Линейный (полный) порядок</strong>: Частичный порядок, в котором <strong>любые</strong> два элемента сравнимы:
    $$\forall a, b \in P: (a \le b \lor b \le a)$$</p>
 <h4 id="discrete-2-диаграммы-хассе">2. Диаграммы Хассе</h4>
-<div class="callout callout-intuition"><div class="callout-title">💡 Интуиция / Ментальная модель</div><div class="callout-body"><p><strong>Отношение непосредственного покрытия</strong>:
-Говорят, что элемент $y$ непосредственно покрывает элемент $x$ (пишут $x \lessdot y$), если:
-$$x &lt; y \quad \text{и} \quad \nexists z \in P: (x &lt; z &lt; y)$$
-То есть между $x$ и $y$ нет промежуточных элементов.</p></div></div>
+
 
 <p><strong>Диаграмма Хассе</strong> — это графическое представление частичного порядка:
 - Элементы множества $P$ изображаются точками (вершинами) на плоскости.
@@ -280,22 +268,15 @@ $$x &lt; y \quad \text{и} \quad \nexists z \in P: (x &lt; z &lt; y)$$
 <hr />
 <h1 id="discrete-глава-2-частично-упорядоченные-множества-расписания-и-теорема-дилуорса">Глава 2. Частично упорядоченные множества, расписания и теорема Дилуорса</h1>
 
-<h3 id="discrete-🧭-ликбез-и-инструментарий-темы">🧭 Ликбез и инструментарий темы</h3>
-<div class="callout callout-def"><div class="callout-title">📐 Определение / Важный принцип</div><div class="callout-body"><p><strong>Кванторы экстремальных элементов</strong>:
-- <strong>Минимум (наименьший элемент)</strong>: $\exists m \in P \ \forall x \in P: m \le x$. (Сравним со всеми и меньше всех; если существует, то единственен!).
-- <strong>Минимальный элемент</strong>: $a \in P$ минимален, если $\nexists x \in P: x &lt; a$. (Никто не меньше него, но он не обязан быть сравним со всеми! В poset может быть сколько угодно минимальных элементов).
-- <strong>Цепь (Chain)</strong>: Подмножество $C \subseteq P$, в котором любые два элемента сравнимы ($\forall x, y \in C: x \le y \lor y \le x$). Это линейно упорядоченная подструктура. Длина цепи — число элементов в ней $|C|$.
-- <strong>Антицепь (Antichain)</strong>: Подмножество $A \subseteq P$, в котором любые два различных элемента <strong>несравнимы</strong>:
-  $$\forall x, y \in A: (x \neq y \implies x \not\le y \land y \not\le x)$$</p></div></div>
-
 <hr />
 <h2 id="discrete-билет-3-минимальные-и-максимальные-элементы-dag-топологическая-сортировка">[Билет 3] Минимальные и максимальные элементы, DAG, топологическая сортировка</h2>
 
 <h4 id="discrete-1-ориентированные-ациклические-графы-dag">1. Ориентированные ациклические графы (DAG)</h4>
 <p>Любой конечный строгий частичный порядок $(P, &lt;)$ можно рассматривать как ориентированный граф $G = (V, E)$, где $V = P$, а $(u, v) \in E \iff u &lt; v$.
 Так как порядок антирефлексивен и транзитивен, граф $G$ не содержит ориентированных циклов (является DAG — Directed Acyclic Graph).</p>
-<div class="callout callout-thm"><div class="callout-title">⚡ Теорема / Утверждение</div><div class="callout-body"><p><strong>Лемма 2.1 (О существовании минимального элемента)</strong>:
-Всякое непустое конечное частично упорядоченное множество $(P, &lt;)$ содержит хотя бы один минимальный элемент.</p></div></div>
+<p><strong>Лемма 2.1 (О существовании минимального элемента)</strong>:
+Всякое непустое конечное частично упорядоченное множество $(P, &lt;)$ содержит хотя бы один минимальный элемент.</p>
+
 
 <details class="proof-box" open>
 <summary><span class="proof-icon">📜</span> <strong>Полное строгое доказательство:</strong> <span class="proof-badge">кликните, чтобы скрыть</span></summary>
@@ -313,13 +294,15 @@ $$x &lt; y \quad \text{и} \quad \nexists z \in P: (x &lt; z &lt; y)$$
 
 <hr />
 <h4 id="discrete-2-топологическая-сортировка">2. Топологическая сортировка</h4>
-<div class="callout callout-def"><div class="callout-title">📐 Определение / Важный принцип</div><div class="callout-body"><p><strong>Определение</strong>:
+<p><strong>Определение</strong>:
 <strong>Топологической сортировкой</strong> конечного частично упорядоченного множества $(P, \le)$ мощности $n$ называется биекция (нумерация) $\pi: P \to {1, 2, \dots, n}$, сохраняющая порядок:
 $$\forall x, y \in P: (x &lt; y \implies \pi(x) &lt; \pi(y))$$
-Иными словами, это продолжение (погружение) частичного порядка до полного линейного порядка.</p></div></div>
+Иными словами, это продолжение (погружение) частичного порядка до полного линейного порядка.</p>
 
-<div class="callout callout-thm"><div class="callout-title">⚡ Теорема / Утверждение</div><div class="callout-body"><p><strong>Теорема 2.2 (О существовании топологической сортировки)</strong>:
-Всякое конечное частично упорядоченное множество допускает хотя бы одну топологическую сортировку.</p></div></div>
+
+<p><strong>Теорема 2.2 (О существовании топологической сортировки)</strong>:
+Всякое конечное частично упорядоченное множество допускает хотя бы одну топологическую сортировку.</p>
+
 
 <details class="proof-box" open>
 <summary><span class="proof-icon">📜</span> <strong>Полное строгое доказательство (Конструктивная математическая индукция):</strong> <span class="proof-badge">кликните, чтобы скрыть</span></summary>
@@ -359,9 +342,10 @@ $$\forall x, y \in P: (x &lt; y \implies \pi(x) &lt; \pi(y))$$
 $$L(x) = \max {k \mid \exists x_1 \prec x_2 \prec \dots \prec x_k = x}$$
 Разобьём задачи на слои:
 $$S_j = {x \in P \mid L(x) = j}, \quad j = 1, 2, \dots, h$$</p>
-<div class="callout callout-thm"><div class="callout-title">⚡ Теорема / Утверждение</div><div class="callout-body"><p><strong>Теорема 2.3 (О кратчайшем расписании)</strong>:
+<p><strong>Теорема 2.3 (О кратчайшем расписании)</strong>:
 1. Все задачи внутри каждого слоя $S_j$ могут выполняться параллельно в такт времени $j$.
-2. Общее время выполнения такого расписания составляет ровно $h$ тактов, что является абсолютным математическим оптимумом.</p></div></div>
+2. Общее время выполнения такого расписания составляет ровно $h$ тактов, что является абсолютным математическим оптимумом.</p>
+
 
 <details class="proof-box" open>
 <summary><span class="proof-icon">📜</span> <strong>Полное строгое доказательство:</strong> <span class="proof-badge">кликните, чтобы скрыть</span></summary>
@@ -382,11 +366,12 @@ $$S_j = {x \in P \mid L(x) = j}, \quad j = 1, 2, \dots, h$$</p>
 <hr />
 <h2 id="discrete-билет-5-антицепи-поуровневое-разбиение-на-антицепи-и-теорема-о-высоте">[Билет 5] Антицепи, поуровневое разбиение на антицепи и теорема о высоте</h2>
 
-<div class="callout callout-thm"><div class="callout-title">⚡ Теорема / Утверждение</div><div class="callout-body"><p><strong>Теорема 2.4 (О разбиении poset на антицепи / Двойственная теорема Дилуорса)</strong>:
+<p><strong>Теорема 2.4 (О разбиении poset на антицепи / Двойственная теорема Дилуорса)</strong>:
 Пусть наибольшая длина цепи в конечном частично упорядоченном множестве $(P, \le)$ равна $h$.
 Тогда множество $P$ можно разбить на $h$ антицепей:
 $$P = A_1 \sqcup A_2 \sqcup \dots \sqcup A_h$$
-При этом разбить $P$ на меньшее число антицепей невозможно.</p></div></div>
+При этом разбить $P$ на меньшее число антицепей невозможно.</p>
+
 
 <details class="proof-box" open>
 <summary><span class="proof-icon">📜</span> <strong>Полное строгое доказательство:</strong> <span class="proof-badge">кликните, чтобы скрыть</span></summary>
@@ -449,9 +434,10 @@ $$i \prec j \iff (i &lt; j) \land (a_i &lt; a_j)$$
 <hr />
 <h2 id="discrete-билет-7-теорема-дилуорса-dilworths-theorem">[Билет 7] Теорема Дилуорса (первое доказательство)</h2>
 
-<div class="callout callout-thm"><div class="callout-title">⚡ Теорема / Утверждение</div><div class="callout-body"><p><strong>Теорема 2.5 (Дилуорс, 1950)</strong>:
+<p><strong>Теорема 2.5 (Дилуорс, 1950)</strong>:
 В любом конечном частично упорядоченном множестве $(P, \le)$ минимальное количество непересекающихся цепей, объединение которых покрывает всё множество $P$, в точности равно максимальной мощности антицепи в $P$:
-$$\min |\text{покрытие цепями}| = \max |\text{антицепь}|$$</p></div></div>
+$$\min |\text{покрытие цепями}| = \max |\text{антицепь}|$$</p>
+
 
 <details class="proof-box" open>
 <summary><span class="proof-icon">📜</span> <strong>Полное строгое доказательство (Комбинаторная индукция):</strong> <span class="proof-badge">кликните, чтобы скрыть</span></summary>
@@ -507,15 +493,6 @@ $$\min |\text{покрытие цепями}| = \max |\text{антицепь}|$$
 <hr />
 <h1 id="discrete-глава-3-комбинаторика-кодирование-перестановок-и-формула-включений-исключений">Глава 3. Комбинаторика, кодирование перестановок и формула включений-исключений</h1>
 
-<h3 id="discrete-🧭-ликбез-и-инструментарий-темы-2">🧭 Ликбез и инструментарий темы</h3>
-<div class="callout callout-def"><div class="callout-title">📐 Определение / Важный принцип</div><div class="callout-body"><p><strong>Комбинаторные понятия и кванторы</strong>:
-- <strong>Симметрическая группа $S_n$</strong>: Множество всех биекций ${1, \dots, n} \to {1, \dots, n}$. Мощность $|S_n| = n!$.
-- <strong>Инверсия в перестановке</strong>: Пара индексов $(i, j)$ такая, что:
-  $$i &lt; j \quad \text{и} \quad \pi(i) &gt; \pi(j)$$
-  Число инверсий перестановки обозначается $\operatorname{inv}(\pi)$.
-- <strong>Беспорядок (Derangement)</strong>: Перестановка $\pi \in S_n$ без неподвижных точек:
-  $$\forall i \in {1, \dots, n}: \pi(i) \neq i$$</p></div></div>
-
 <hr />
 <h2 id="discrete-билет-8-перестановки-размещения-сочетания-факториальная-система-счисления-и-код-лемера">[Билет 8] Комбинаторное доказательство. Перестановки, размещения и сочетания. Факториальная система счисления</h2>
 
@@ -530,10 +507,11 @@ $$\min |\text{покрытие цепями}| = \max |\text{антицепь}|$$
 </ol>
 <hr />
 <h4 id="discrete-2-факториальная-система-счисления">2. Факториальная система счисления</h4>
-<div class="callout callout-thm"><div class="callout-title">⚡ Теорема / Утверждение</div><div class="callout-body"><p><strong>Теорема 3.1 (О факториальной системе счисления)</strong>:
+<p><strong>Теорема 3.1 (О факториальной системе счисления)</strong>:
 Всякое целое неотрицательное число $X \in {0, 1, \dots, n! - 1}$ однозначно представляется в виде:
 $$X = c_{n-1} \cdot (n-1)! + c_{n-2} \cdot (n-2)! + \dots + c_1 \cdot 1! + c_0 \cdot 0!$$
-где коэффициенты удовлетворяют строгим ограничениям: $0 \le c_k \le k$ для всех $k \in {0, 1, \dots, n-1}$.</p></div></div>
+где коэффициенты удовлетворяют строгим ограничениям: $0 \le c_k \le k$ для всех $k \in {0, 1, \dots, n-1}$.</p>
+
 
 <details class="proof-box" open>
 <summary><span class="proof-icon">📜</span> <strong>Полное строгое доказательство:</strong> <span class="proof-badge">кликните, чтобы скрыть</span></summary>
@@ -560,25 +538,18 @@ $$X = c_{n-1} \cdot (n-1)! + c_{n-2} \cdot (n-2)! + \dots + c_1 \cdot 1! + c_0 \
 <p>Пусть $\pi = (\pi_1, \pi_2, \dots, \pi_n) \in S_n$ — перестановка.
 <strong>Кодом Лемера</strong> перестановки $\pi$ называется последовательность $L(\pi) = (l_1, l_2, \dots, l_n)$, где $l_i$ — количество элементов, стоящих правее $\pi_i$, но меньших его по значению:
 $$l_i = |{j &gt; i \mid \pi_j &lt; \pi_i}|$$</p>
-<div class="callout callout-intuition"><div class="callout-title">💡 Интуиция / Ментальная модель</div><div class="callout-body"><p><strong>Свойства кода Лемера</strong>:
-1. Для каждого $i$ число оставшихся элементов справа равно $n - i$. Следовательно:
-   $$0 \le l_i \le n - i$$
-2. Сумма элементов кода Лемера равна общему числу инверсий перестановки:
-   $$\sum_{i=1}^n l_i = \operatorname{inv}(\pi)$$
-3. Отображение $\pi \mapsto L(\pi)$ является <strong>биекцией</strong> между $S_n$ и декартовым произведением:
-   $$S_n \longleftrightarrow {0, \dots, n-1} \times {0, \dots, n-2} \times \dots \times {0}$$
-4. Код Лемера задаёт номер перестановки в факториальной системе счисления:
-   $$\operatorname{Index}(\pi) = \sum_{i=1}^n l_i \cdot (n-i)!$$</p></div></div>
+
 
 <hr />
 <h2 id="discrete-билет-9-способы-нумерации-перестановок-биномиальные-и-мультиномиальные-коэффициенты">[Билет 9] Способы нумерации перестановок и перечисления. Биномиальные и мультиномиальные коэффициенты и их свойства</h2>
 
 <h4 id="discrete-1-бином-ньютона-и-мультиномиальная-теорема">1. Бином Ньютона и мультиномиальная теорема</h4>
-<div class="callout callout-thm"><div class="callout-title">⚡ Теорема / Утверждение</div><div class="callout-body"><p><strong>Теорема 3.2 (Мультиномиальная теорема)</strong>:
+<p><strong>Теорема 3.2 (Мультиномиальная теорема)</strong>:
 Для любых $m$ переменных $x_1, x_2, \dots, x_m$ и натурального $n$:
 $$(x_1 + x_2 + \dots + x_m)^n = \sum_{\substack{k_1 + k_2 + \dots + k_m = n \ k_i \ge 0}} \binom{n}{k_1, k_2, \dots, k_m} x_1^{k_1} x_2^{k_2} \dots x_m^{k_m}$$
 где мультиномиальный коэффициент равен:
-$$\binom{n}{k_1, k_2, \dots, k_m} = \frac{n!}{k_1! \, k_2! \dots k_m!}$$</p></div></div>
+$$\binom{n}{k_1, k_2, \dots, k_m} = \frac{n!}{k_1! \, k_2! \dots k_m!}$$</p>
+
 
 <details class="proof-box" open>
 <summary><span class="proof-icon">📜</span> <strong>Полное строгое комбинаторное доказательство:</strong> <span class="proof-badge">кликните, чтобы скрыть</span></summary>
@@ -600,9 +571,10 @@ $$\binom{n}{k_1, k_2, \dots, k_m} = \frac{n!}{k_1! \, k_2! \dots k_m!}$$</p></di
 <hr />
 <h2 id="discrete-билет-10-формула-включений-исключений-pie-и-задача-о-беспорядках">[Билет 10] Формула включений-исключений (PIE) и задача о беспорядках</h2>
 
-<div class="callout callout-thm"><div class="callout-title">⚡ Теорема / Утверждение</div><div class="callout-body"><p><strong>Теорема 3.3 (Принцип включений-исключений, PIE)</strong>:
+<p><strong>Теорема 3.3 (Принцип включений-исключений, PIE)</strong>:
 Пусть $A_1, A_2, \dots, A_n$ — конечные множества. Тогда мощность их объединения равна:
-$$\left| \bigcup_{i=1}^n A_i \right| = \sum_{k=1}^n (-1)^{k-1} \sum_{1 \le i_1 &lt; i_2 &lt; \dots &lt; i_k \le n} \left| A_{i_1} \cap A_{i_2} \cap \dots \cap A_{i_k} \right|$$</p></div></div>
+$$\left| \bigcup_{i=1}^n A_i \right| = \sum_{k=1}^n (-1)^{k-1} \sum_{1 \le i_1 &lt; i_2 &lt; \dots &lt; i_k \le n} \left| A_{i_1} \cap A_{i_2} \cap \dots \cap A_{i_k} \right|$$</p>
+
 
 <details class="proof-box" open>
 <summary><span class="proof-icon">📜</span> <strong>Полное строгое доказательство (Метод индикаторных функций):</strong> <span class="proof-badge">кликните, чтобы скрыть</span></summary>
@@ -621,8 +593,9 @@ $$\left| \bigcup_{i=1}^n A_i \right| = \sum_{k=1}^n (-1)^{k-1} \sum_{1 \le i_1 &
 <hr />
 <h4 id="discrete-4-задача-о-беспорядках-subfactorials-derangements">4. Задача о беспорядках (Subfactorials / Derangements)</h4>
 <p>Найдем число перестановок $D_n$ множества ${1, \dots, n}$, не оставляющих на месте ни один элемент ($\forall i: \pi(i) \neq i$).</p>
-<div class="callout callout-thm"><div class="callout-title">⚡ Теорема / Утверждение</div><div class="callout-body"><p><strong>Теорема 3.4</strong>:
-$$D_n = n! \sum_{k=0}^n \frac{(-1)^k}{k!} = n! \left( 1 - \frac{1}{1!} + \frac{1}{2!} - \frac{1}{3!} + \dots + \frac{(-1)^n}{n!} \right)$$</p></div></div>
+<p><strong>Теорема 3.4</strong>:
+$$D_n = n! \sum_{k=0}^n \frac{(-1)^k}{k!} = n! \left( 1 - \frac{1}{1!} + \frac{1}{2!} - \frac{1}{3!} + \dots + \frac{(-1)^n}{n!} \right)$$</p>
+
 
 <details class="proof-box" open>
 <summary><span class="proof-icon">📜</span> <strong>Полное строгое доказательство:</strong> <span class="proof-badge">кликните, чтобы скрыть</span></summary>
@@ -653,13 +626,15 @@ $$D_n = n! \sum_{k=0}^n \frac{(-1)^k}{k!} = n! \left( 1 - \frac{1}{1!} + \frac{1
 <h2 id="discrete-билет-11-числа-стирлинга-ii-рода-числа-стирлинга-i-рода-числа-белла">[Билет 11] Числа Стирлинга II рода, числа Стирлинга I рода, числа Белла</h2>
 
 <h4 id="discrete-1-числа-стирлинга-ii-рода-left-beginmatrix-n-k-endmatrix-right-или-sn-k">1. Числа Стирлинга II рода $\left\{ \begin{matrix} n \\ k \end{matrix} \right\}$ или $S(n, k)$</h4>
-<div class="callout callout-def"><div class="callout-title">📐 Определение / Важный принцип</div><div class="callout-body"><p><strong>Определение</strong>:
+<p><strong>Определение</strong>:
 Число Стирлинга II рода $S(n, k)$ — это количество способов разбить $n$-элементное множество на $k$ непустых попарно непересекающихся неразличимых блоков.
-При этом $S(n, 0) = 0$ при $n &gt; 0$, $S(0, 0) = 1$, $S(n, 1) = 1$, $S(n, n) = 1$.</p></div></div>
+При этом $S(n, 0) = 0$ при $n &gt; 0$, $S(0, 0) = 1$, $S(n, 1) = 1$, $S(n, n) = 1$.</p>
 
-<div class="callout callout-thm"><div class="callout-title">⚡ Теорема / Утверждение</div><div class="callout-body"><p><strong>Теорема 4.1 (Рекуррентность чисел Стирлинга II рода)</strong>:
+
+<p><strong>Теорема 4.1 (Рекуррентность чисел Стирлинга II рода)</strong>:
 Для всех $1 \le k \le n$:
-$$S(n, k) = S(n-1, k-1) + k \cdot S(n-1, k)$$</p></div></div>
+$$S(n, k) = S(n-1, k-1) + k \cdot S(n-1, k)$$</p>
+
 
 <details class="proof-box" open>
 <summary><span class="proof-icon">📜</span> <strong>Полное строгое комбинаторное доказательство:</strong> <span class="proof-badge">кликните, чтобы скрыть</span></summary>
@@ -678,12 +653,14 @@ $$S(n, k) = S(n-1, k-1) + k \cdot S(n-1, k)$$</p></div></div>
 
 <hr />
 <h4 id="discrete-2-числа-стирлинга-i-рода-left-beginmatrix-n-k-endmatrix-right-или-sn-k">2. Числа Стирлинга I рода $\left[ \begin{matrix} n \\ k \end{matrix} \right]$ или $s(n, k)$</h4>
-<div class="callout callout-def"><div class="callout-title">📐 Определение / Важный принцип</div><div class="callout-body"><p><strong>Определение</strong>:
-Безнаковое число Стирлинга I рода $\left[ \begin{matrix} n \ k \end{matrix} \right]$ — это число перестановок из $S_n$, распадающихся ровно на $k$ независимых непустых непересекающихся циклов.</p></div></div>
+<p><strong>Определение</strong>:
+Безнаковое число Стирлинга I рода $\left[ \begin{matrix} n \ k \end{matrix} \right]$ — это число перестановок из $S_n$, распадающихся ровно на $k$ независимых непустых непересекающихся циклов.</p>
 
-<div class="callout callout-thm"><div class="callout-title">⚡ Теорема / Утверждение</div><div class="callout-body"><p><strong>Теорема 4.2 (Рекуррентность чисел Стирлинга I рода)</strong>:
+
+<p><strong>Теорема 4.2 (Рекуррентность чисел Стирлинга I рода)</strong>:
 Для всех $1 \le k \le n$:
-$$\left[ \begin{matrix} n \ k \end{matrix} \right] = \left[ \begin{matrix} n-1 \ k-1 \end{matrix} \right] + (n-1) \cdot \left[ \begin{matrix} n-1 \ k \end{matrix} \right]$$</p></div></div>
+$$\left[ \begin{matrix} n \ k \end{matrix} \right] = \left[ \begin{matrix} n-1 \ k-1 \end{matrix} \right] + (n-1) \cdot \left[ \begin{matrix} n-1 \ k \end{matrix} \right]$$</p>
+
 
 <details class="proof-box" open>
 <summary><span class="proof-icon">📜</span> <strong>Доказательство:</strong> <span class="proof-badge">кликните, чтобы скрыть</span></summary>
@@ -693,12 +670,14 @@ $$\left[ \begin{matrix} n \ k \end{matrix} \right] = \left[ \begin{matrix} n-1 \
 
 <hr />
 <h4 id="discrete-3-числа-белла-b_n">3. Числа Белла $B_n$</h4>
-<div class="callout callout-def"><div class="callout-title">📐 Определение / Важный принцип</div><div class="callout-body"><p><strong>Определение</strong>:
+<p><strong>Определение</strong>:
 Число Белла $B_n$ — это общее количество <strong>всех возможных разбиений</strong> $n$-элементного множества на произвольное число блоков:
-$$B_n = \sum_{k=0}^n S(n, k)$$</p></div></div>
+$$B_n = \sum_{k=0}^n S(n, k)$$</p>
 
-<div class="callout callout-thm"><div class="callout-title">⚡ Теорема / Утверждение</div><div class="callout-body"><p><strong>Теорема 4.3 (Рекуррентная формула Белла)</strong>:
-$$B_{n+1} = \sum_{k=0}^n \binom{n}{k} B_k$$</p></div></div>
+
+<p><strong>Теорема 4.3 (Рекуррентная формула Белла)</strong>:
+$$B_{n+1} = \sum_{k=0}^n \binom{n}{k} B_k$$</p>
+
 
 <details class="proof-box" open>
 <summary><span class="proof-icon">📜</span> <strong>Доказательство:</strong> <span class="proof-badge">кликните, чтобы скрыть</span></summary>
@@ -722,8 +701,9 @@ $$G(x) = \sum_{n=0}^\infty a_n x^n = a_0 + a_1 x + a_2 x^2 + \dots$$</p>
 <h4 id="discrete-2-вывод-формулы-бине-для-чисел-фибоначчи">2. Вывод формулы Бине для чисел Фибоначчи</h4>
 <p>Зададим последовательность Фибоначчи:
 $$F_0 = 0, \quad F_1 = 1, \quad F_{n} = F_{n-1} + F_{n-2} \quad (n \ge 2)$$</p>
-<div class="callout callout-thm"><div class="callout-title">⚡ Теорема / Утверждение</div><div class="callout-body"><p><strong>Теорема 4.4 (Формула Бине)</strong>:
-$$F_n = \frac{1}{\sqrt{5}} \left( \left(\frac{1+\sqrt{5}}{2}\right)^n - \left(\frac{1-\sqrt{5}}{2}\right)^n \right)$$</p></div></div>
+<p><strong>Теорема 4.4 (Формула Бине)</strong>:
+$$F_n = \frac{1}{\sqrt{5}} \left( \left(\frac{1+\sqrt{5}}{2}\right)^n - \left(\frac{1-\sqrt{5}}{2}\right)^n \right)$$</p>
+
 
 <details class="proof-box" open>
 <summary><span class="proof-icon">📜</span> <strong>Полный вывод методом производящих функций:</strong> <span class="proof-badge">кликните, чтобы скрыть</span></summary>
@@ -799,11 +779,12 @@ $$F_n = \frac{1}{\sqrt{5}} \left( \left(\frac{1+\sqrt{5}}{2}\right)^n - \left(\f
 <hr />
 <h2 id="discrete-билет-14-формула-полной-вероятности-и-формула-байеса">[Билет 14] Полная вероятность, Байес и дискретные случайные величины</h2>
 
-<div class="callout callout-thm"><div class="callout-title">⚡ Теорема / Утверждение</div><div class="callout-body"><p><strong>Теорема 5.1 (Формула полной вероятности и Байеса)</strong>:
+<p><strong>Теорема 5.1 (Формула полной вероятности и Байеса)</strong>:
 Пусть ${H_1, H_2, \dots, H_n}$ — полная группа событий ($\bigcup H_i = \Omega, H_i \cap H_j = \emptyset$ при $i \neq j$, $\mathbb{P}(H_i) &gt; 0$).
 Тогда для любого события $A$ ($\mathbb{P}(A) &gt; 0$):
 1. $\mathbb{P}(A) = \sum_{i=1}^n \mathbb{P}(H_i) \mathbb{P}(A \mid H_i)$
-2. $\mathbb{P}(H_k \mid A) = \frac{\mathbb{P}(H_k) \mathbb{P}(A \mid H_k)}{\sum_{i=1}^n \mathbb{P}(H_i) \mathbb{P}(A \mid H_i)}$</p></div></div>
+2. $\mathbb{P}(H_k \mid A) = \frac{\mathbb{P}(H_k) \mathbb{P}(A \mid H_k)}{\sum_{i=1}^n \mathbb{P}(H_i) \mathbb{P}(A \mid H_i)}$</p>
+
 
 <details class="proof-box" open>
 <summary><span class="proof-icon">📜</span> <strong>Доказательство:</strong> <span class="proof-badge">кликните, чтобы скрыть</span></summary>
@@ -854,9 +835,10 @@ $$\mathbb{P}(X = k) = \binom{n}{k} p^k (1-p)^{n-k}, \quad k \in {0, 1, \dots, n}
 <hr />
 <h2 id="discrete-билет-17-alias-метод-вокера-walkers-alias-method-за-o1">[Билет 17] Alias-метод Вокера (Walker's Alias Method) за $O(1)$</h2>
 
-<div class="callout callout-thm"><div class="callout-title">⚡ Теорема / Утверждение</div><div class="callout-body"><p><strong>Теорема 6.1 (А. Дж. Вокер, 1974 / 1977)</strong>:
+<p><strong>Теорема 6.1 (А. Дж. Вокер, 1974 / 1977)</strong>:
 Любое дискретное распределение на $n$ исходах может быть представлено в виде смеси $n$ равномерных блоков (корзин), каждая из которых содержит <strong>не более двух</strong> исходных событий: основного исхода $i$ (с вероятностью $Prob[i] \in [0, 1]$) и запасного исхода $Alias[i]$.
-Это позволяет генерировать случайную величину ровно за <strong>2 арифметические операции и одно сравнение ($O(1)$ времени)</strong>!</p></div></div>
+Это позволяет генерировать случайную величину ровно за <strong>2 арифметические операции и одно сравнение ($O(1)$ времени)</strong>!</p>
+
 
 <h4 id="discrete-1-алгоритм-генерации-за-o1">1. Алгоритм генерации за $O(1)$</h4>
 <p>Имея предварительно построенные массивы $Prob[1 \dots n]$ и $Alias[1 \dots n]$:

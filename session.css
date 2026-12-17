@@ -275,6 +275,20 @@ html[data-theme="light"] {
   margin: 0 0 0.75rem;
   color: var(--ss-acc);
 }
+.ticket-skeleton {
+  margin: 0 0 1rem;
+  padding: 0.75rem 0.85rem;
+  border: 1px dashed color-mix(in srgb, var(--ss-acc) 40%, var(--ss-border));
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--ss-acc) 8%, var(--ss-panel));
+}
+.ticket-skeleton > :first-child { margin-top: 0; }
+.ticket-skeleton > :last-child { margin-bottom: 0; }
+.ticket-skeleton ul,
+.ticket-skeleton ol {
+  margin: 0.35rem 0 0.55rem;
+  padding-left: 1.2rem;
+}
 .ss-ticket-body p { margin: 0.55rem 0; }
 .ss-ticket-body .katex-display { margin: 0.75rem 0; overflow-x: auto; overflow-y: hidden; }
 

@@ -20,6 +20,8 @@
   let plan = null;
   /** @type {Map<string, any>} */
   let catalog = new Map();
+  /** @type {Map<string, {sut?: string, forms?: string[], algo?: string[]}>} */
+  let skeletons = new Map();
   /** @type {Map<string, string[]>} ticketId → fact-card ids */
   let cardsByTicket = new Map();
   /** @type {string} */
@@ -634,7 +636,6 @@
   }
 
   function debtItems(state, iso) {
-    const maxCarry = (plan && plan.maxCarry) || 6;
     const pending = [];
     for (const it of allPlannedBefore(iso)) {
       const st = ticketState(state, it.id);
@@ -643,10 +644,29 @@
       pending.push(it);
     }
     return {
-      show: pending.slice(0, maxCarry),
-      more: Math.max(0, pending.length - maxCarry),
+      show: pending,
+      more: 0,
       total: pending.length,
     };
+  }
+
+  /** One first-pass queue: overdue debt + today's new (deduped). */
+  function firstPassQueue(state, iso) {
+    const debt = debtItems(state, iso);
+    const day = dayByDate(iso) || { new: [] };
+    const seen = new Set(debt.show.map((it) => it.id));
+    const items = debt.show.map((it) => ({
+      ...it,
+      debt: true,
+      planned: it.planned,
+    }));
+    for (const it of day.new || []) {
+      if (!it || !it.id || seen.has(it.id)) continue;
+      if (ticketState(state, it.id).firstDone) continue;
+      seen.add(it.id);
+      items.push({ ...it, debt: false, planned: iso });
+    }
+    return { items, debtTotal: debt.total };
   }
 
   function chipClass(subject) {
@@ -955,13 +975,43 @@
     return box.innerHTML;
   }
 
+  function skeletonHtml(ticketId) {
+    const sk = skeletons.get(ticketId);
+    if (!sk) return "";
+    const forms = (sk.forms || []).map((x) => `<li>${x}</li>`).join("");
+    const algo = (sk.algo || []).map((x) => `<li>${x}</li>`).join("");
+    return (
+      `<div class="ticket-skeleton">` +
+      `<p><strong>Скелет.</strong></p>` +
+      `<p><strong>Суть:</strong> ${sk.sut || ""}</p>` +
+      (forms
+        ? `<p><strong>Формулировки:</strong></p><ul>${forms}</ul>`
+        : "") +
+      (algo
+        ? `<p><strong>Алгоритм доказательства:</strong></p><ol>${algo}</ol>`
+        : "") +
+      `</div>`
+    );
+  }
+
   async function loadTicketBody(ticketId, meta) {
     if (ticketHtmlCache.has(ticketId)) return ticketHtmlCache.get(ticketId);
     const href = ticketHref(meta);
     const { path, hash } = splitHref(href);
     const doc = await fetchExamDoc(path);
-    const html = extractTicketHtml(doc, hash, path);
+    let html = extractTicketHtml(doc, hash, path);
     if (!html) throw new Error("билет не найден: #" + hash);
+    // Prefer JSON skeleton at top; drop duplicate inlined skeleton from notebook
+    html = html.replace(
+      /<div class="ticket-skeleton">[\s\S]*?<\/div>/i,
+      ""
+    );
+    html = html.replace(
+      /<p[^>]*>\s*<strong>\s*Скелет\.?\s*<\/strong>[\s\S]*?(?=<h2|<h3|<p[^>]*>\s*<strong>\s*(Определение|Теорема|Лемма|Предложение|Утверждение))/i,
+      ""
+    );
+    const sk = skeletonHtml(ticketId);
+    if (sk) html = sk + html;
     ticketHtmlCache.set(ticketId, html);
     return html;
   }
@@ -1145,14 +1195,11 @@
     </div>`;
   }
 
-  function renderRecall(list, opts) {
+  function renderRecall(list) {
     if (!list.length) {
-      return `<p class="ss-empty">На сегодня нет due-повторов.${
-        opts && opts.newLocked ? "" : " Можно брать новое."
-      }</p>`;
+      return `<p class="ss-empty">На сегодня нет due-повторов.</p>`;
     }
     return list
-      .slice(0, 16)
       .map(({ id, meta, st, accent }) => {
         const title = meta.title || id;
         const open = openTicketId === id ? " is-open" : "";
@@ -1385,7 +1432,6 @@
       new: [],
     };
     const stats = progressStats(state);
-    const debt = debtItems(state, viewDate);
     const focus = dayFocus(day);
     const due = dueTickets(state, viewDate, focus);
     const accent = accentTickets(
@@ -1395,9 +1441,7 @@
       due.map((x) => x.id)
     );
     const recallList = uniqueByTicketId(due.concat(accent));
-    const newItems = (day.new || []).filter(
-      (it) => it && it.id && !ticketState(state, it.id).firstDone
-    );
+    const fp = firstPassQueue(state, viewDate);
     const isToday = viewDate === todayStr();
     const principles = (plan.principles || [])
       .map((p) => `<li>${esc(p)}</li>`)
@@ -1405,22 +1449,30 @@
     const focusNote = focus.length
       ? `Акцент: ${focus.map((s) => SUBJECT_TITLE[s] || s).join(", ")}.`
       : "";
+    const lagDays =
+      fp.debtTotal > 0 ? Math.ceil(fp.debtTotal / 1) : 0; /* ~1 билет/день */
+    const lagNote =
+      fp.debtTotal > 0
+        ? `Отставание: ${fp.debtTotal} билет${
+            fp.debtTotal === 1 ? "" : fp.debtTotal < 5 ? "а" : "ов"
+          } · ≈${lagDays} дн. при 1/день.`
+        : "Отставания по плану нет.";
 
-    // No new tickets until backlog is cleared.
-    const newLocked = debt.total > 0;
-    const newHtml = newLocked
-      ? ""
-      : newItems.length
-        ? newItems.map((it) => renderLearnItem(it, state, viewDate, {})).join("")
-        : `<p class="ss-empty">${
-            day.mode === "review_only"
-              ? day.focusKind === "exam_day"
-                ? "День экзамена — лёгкий повтор по предмету, без нового."
-                : "Первый проход закрыт по плану — только повтор."
-              : (day.new || []).length
-                ? "Все билеты этого дня уже в повторении (первый проход сделан)."
-                : "На этот день новых билетов нет."
-          }</p>`;
+    const firstPassHtml = fp.items.length
+      ? fp.items
+          .map((it) =>
+            renderLearnItem(it, state, viewDate, {
+              debt: !!it.debt,
+            })
+          )
+          .join("")
+      : `<p class="ss-empty">${
+          day.mode === "review_only"
+            ? day.focusKind === "exam_day"
+              ? "День экзамена — лёгкий повтор по предмету, без нового."
+              : "Первый проход закрыт по плану — только повтор."
+            : "На этот день очередь первого прохода пуста."
+        }</p>`;
 
     root.innerHTML = `
       <div class="ss-hero">
@@ -1429,6 +1481,7 @@
         <div class="ss-progress">
           <div class="ss-progress-bar" aria-hidden="true"><div class="ss-progress-fill" style="width:${stats.pct}%"></div></div>
           <p class="ss-progress-label">Первый проход: ${stats.done} / ${stats.total} (${stats.pct}%)</p>
+          <p class="ss-meta">${esc(lagNote)}</p>
         </div>
       </div>
 
@@ -1438,31 +1491,18 @@
         <button type="button" class="ss-btn" data-nav="1">Завтра →</button>
       </div>
 
-      ${
-        debt.total
-          ? `<div class="ss-debt"><section class="ss-section">
-        <h2>Долг · не закрыто раньше</h2>
-        ${debt.show.map((it) => renderLearnItem(it, state, viewDate, { debt: true })).join("")}
-      </section></div>`
-          : ""
-      }
-
       <section class="ss-section">
         <h2>Вспомни · due${focus.length ? " + акцент" : ""}</h2>
-        <p class="ss-section-lead">Не читай сразу. Сначала retrieval, потом оценка.${
+        <p class="ss-section-lead">Сначала скелет / retrieval, потом оценка.${
           focusNote ? " " + esc(focusNote) : ""
         }</p>
-        ${renderRecall(recallList, { newLocked })}
+        ${renderRecall(recallList)}
       </section>
 
-      <section class="ss-section${newLocked ? " is-locked" : ""}">
-        <h2>Новое · первый проход${newLocked ? " · закрыто" : ""}</h2>
-        ${
-          newLocked
-            ? ""
-            : `<p class="ss-section-lead">Отметь «пройден», когда можешь назвать условия и идею доказательства вслух.</p>`
-        }
-        ${newHtml}
+      <section class="ss-section${fp.debtTotal ? " ss-section-debtish" : ""}">
+        <h2>Первый проход</h2>
+        <p class="ss-section-lead">${esc(lagNote)} Отметь «пройден», когда можешь назвать условия и идею доказательства вслух.</p>
+        ${firstPassHtml}
       </section>
 
       <section class="ss-section">
@@ -1565,13 +1605,20 @@
     if (todayRoot) todayRoot.innerHTML = `<p class="ss-empty">Загрузка плана сессии…</p>`;
     if (calendarRoot) calendarRoot.innerHTML = `<p class="ss-empty">Загрузка календаря…</p>`;
     try {
-      const [p, c] = await Promise.all([
+      const [p, c, sk] = await Promise.all([
         fetchJson("./session/plan.json"),
         fetchJson("./session/catalog.json"),
+        fetchJson("./session/skeletons.json").catch(() => ({})),
       ]);
       plan = p;
       catalog = new Map();
       for (const t of c.tickets || []) catalog.set(t.id, t);
+      skeletons = new Map();
+      if (sk && typeof sk === "object") {
+        for (const [id, val] of Object.entries(sk)) {
+          if (val && typeof val === "object") skeletons.set(id, val);
+        }
+      }
       try {
         const bank = await fetchJson("./review/cards-exam.json");
         indexFactCards(bank.cards || []);
