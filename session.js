@@ -24,6 +24,14 @@
   let skeletons = new Map();
   /** @type {Map<string, string[]>} ticketId → fact-card ids */
   let cardsByTicket = new Map();
+  /** @type {Map<string, any>} card id → card */
+  let examCardsById = new Map();
+  /** Due-fact player state (main screen) */
+  let dueFactQueue = [];
+  let dueFactIdx = 0;
+  let dueFactFlipped = false;
+  let dueFactKey = "";
+  const CARD_LEVEL_DAYS = [0, 2, 7, 30];
   /** @type {string} */
   let viewDate = "";
   /** @type {HTMLElement | null} */
@@ -1523,9 +1531,11 @@
 
       <section class="ss-section">
         <h2>Вспомни · due${focus.length ? " + акцент" : ""}</h2>
-        <p class="ss-section-lead">Сначала скелет / retrieval, потом оценка.${
+        <p class="ss-section-lead">Сначала карточки по сегодняшним билетам, потом билет целиком (скелет).${
           focusNote ? " " + esc(focusNote) : ""
         }</p>
+        ${renderDueFactsBlock(recallList)}
+        <h3 class="ss-subhead">Билеты</h3>
         ${renderRecall(recallList)}
       </section>
 
@@ -1543,6 +1553,7 @@
     `;
 
     highlightKeywords(root);
+    wireDueFacts(root);
 
     root.querySelectorAll("[data-nav]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -1550,6 +1561,7 @@
         if (v === "today") viewDate = todayStr();
         else viewDate = addDays(viewDate, Number(v));
         openTicketId = "";
+        dueFactKey = "";
         refreshAll();
       });
     });
@@ -1609,14 +1621,203 @@
 
   function indexFactCards(cards) {
     cardsByTicket = new Map();
+    examCardsById = new Map();
     if (!Array.isArray(cards)) return;
     for (const card of cards) {
       if (!card || !card.id || !card.subject) continue;
+      examCardsById.set(card.id, card);
       const m = String(card.anchor || "").match(/Билет\s+(\d+)/i);
       if (!m) continue;
       const tid = card.subject + ":" + m[1];
       if (!cardsByTicket.has(tid)) cardsByTicket.set(tid, []);
       cardsByTicket.get(tid).push(card.id);
+    }
+  }
+
+  function loadReviewCardState() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(REVIEW_STATE_KEY) || "{}");
+      return raw && typeof raw === "object" ? raw : {};
+    } catch (_) {
+      return {};
+    }
+  }
+
+  function saveReviewCardState(state) {
+    try {
+      localStorage.setItem(REVIEW_STATE_KEY, JSON.stringify(state));
+    } catch (_) {}
+  }
+
+  function reviewCardState(state, id) {
+    const s = state[id];
+    if (!s || typeof s !== "object") return { level: 0, due: todayStr() };
+    return {
+      level: Number.isFinite(+s.level) ? Math.max(0, Math.min(3, +s.level)) : 0,
+      due: typeof s.due === "string" ? s.due : todayStr(),
+    };
+  }
+
+  function shuffleInPlace(arr) {
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const t = arr[i];
+      arr[i] = arr[j];
+      arr[j] = t;
+    }
+    return arr;
+  }
+
+  /** Cards for today's due(+accent) tickets; prefer card-due, else all for those tickets. */
+  function buildDueFactQueue(recallList) {
+    const ticketIds = recallList.map((x) => x.id);
+    const today = todayStr();
+    const rstate = loadReviewCardState();
+    const pool = [];
+    const seen = new Set();
+    for (const tid of ticketIds) {
+      for (const cid of cardsByTicket.get(tid) || []) {
+        if (seen.has(cid)) continue;
+        const card = examCardsById.get(cid);
+        if (!card) continue;
+        seen.add(cid);
+        pool.push(card);
+      }
+    }
+    if (!pool.length) return [];
+    const dueOnly = pool.filter((c) => {
+      if (!rstate[c.id]) return true;
+      return reviewCardState(rstate, c.id).due <= today;
+    });
+    return shuffleInPlace(dueOnly.length ? dueOnly.slice() : pool.slice());
+  }
+
+  function ensureDueFactQueue(recallList) {
+    const key =
+      viewDate +
+      "|" +
+      recallList
+        .map((x) => x.id)
+        .sort()
+        .join(",");
+    if (key !== dueFactKey) {
+      dueFactKey = key;
+      dueFactQueue = buildDueFactQueue(recallList);
+      dueFactIdx = 0;
+      dueFactFlipped = false;
+    }
+  }
+
+  function currentDueFact() {
+    return dueFactQueue[dueFactIdx] || null;
+  }
+
+  function renderDueFactsBlock(recallList) {
+    ensureDueFactQueue(recallList);
+    if (!dueFactQueue.length) {
+      return `<p class="ss-empty">По сегодняшним due-билетам карточек пока нет. Полный банк — в «Карточки».</p>`;
+    }
+    if (dueFactIdx >= dueFactQueue.length) {
+      return `<p class="ss-empty">Карточки по сегодняшним due пройдены. Ниже — билеты целиком (скелет).</p>`;
+    }
+    const card = currentDueFact();
+    const nMatch = String(card.anchor || "").match(/(\d+)/);
+    const n = nMatch ? nMatch[1] : "?";
+    const subj = SUBJECT_TITLE[card.subject] || card.subject;
+    return `
+      <div class="ss-facts" data-ss-facts="1">
+        <p class="ss-facts-meta">${dueFactIdx + 1} / ${dueFactQueue.length} · ${esc(subj)} · билет ${esc(n)}</p>
+        <button type="button" class="ss-fact-card" data-act="fact-flip" aria-label="Перевернуть карточку">
+          <span class="ss-fact-label">${dueFactFlipped ? "Ответ" : "Вопрос"}</span>
+          <div class="ss-fact-body">${dueFactFlipped ? card.back || "" : card.front || ""}</div>
+          <span class="ss-fact-hint">${
+            dueFactFlipped ? "нажми, чтобы вернуть вопрос" : "нажми, чтобы перевернуть"
+          }</span>
+        </button>
+        <div class="ss-fact-grade${dueFactFlipped ? "" : " is-hidden"}">
+          <button type="button" class="ss-btn ss-fact-again" data-act="fact-grade" data-grade="again">Не знаю</button>
+          <button type="button" class="ss-btn ss-fact-hard" data-act="fact-grade" data-grade="hard">Шатко</button>
+          <button type="button" class="ss-btn ss-fact-good" data-act="fact-grade" data-grade="good">Знаю</button>
+        </div>
+        <p class="ss-meta" style="margin-top:.55rem">Сначала карточки по due-билетам, ниже — сам билет. Полный банк: «Карточки».</p>
+      </div>`;
+  }
+
+  function paintDueFactInPlace(root) {
+    const box = root.querySelector("[data-ss-facts]");
+    if (!box) return;
+    const card = currentDueFact();
+    if (!card) {
+      box.outerHTML = `<p class="ss-empty">Карточки по сегодняшним due пройдены. Ниже — билеты целиком (скелет).</p>`;
+      return;
+    }
+    const nMatch = String(card.anchor || "").match(/(\d+)/);
+    const n = nMatch ? nMatch[1] : "?";
+    const subj = SUBJECT_TITLE[card.subject] || card.subject;
+    const metaEl = box.querySelector(".ss-facts-meta");
+    const body = box.querySelector(".ss-fact-body");
+    const label = box.querySelector(".ss-fact-label");
+    const hint = box.querySelector(".ss-fact-hint");
+    const grade = box.querySelector(".ss-fact-grade");
+    if (metaEl)
+      metaEl.textContent = `${dueFactIdx + 1} / ${dueFactQueue.length} · ${subj} · билет ${n}`;
+    if (label) label.textContent = dueFactFlipped ? "Ответ" : "Вопрос";
+    if (body) body.innerHTML = dueFactFlipped ? card.back || "" : card.front || "";
+    if (hint)
+      hint.textContent = dueFactFlipped
+        ? "нажми, чтобы вернуть вопрос"
+        : "нажми, чтобы перевернуть";
+    if (grade) grade.classList.toggle("is-hidden", !dueFactFlipped);
+    renderKatexIn(body);
+  }
+
+  function gradeDueFact(kind) {
+    const card = currentDueFact();
+    if (!card || !dueFactFlipped) return;
+    const state = loadReviewCardState();
+    const today = todayStr();
+    const cur = reviewCardState(state, card.id);
+    let level = cur.level;
+    let due = today;
+    if (kind === "again") {
+      level = 0;
+      due = today;
+      dueFactQueue.push(card);
+    } else if (kind === "hard") {
+      level = 1;
+      due = addDays(today, 2);
+    } else {
+      if (level < 1) level = 1;
+      else if (level === 1) level = 2;
+      else level = 3;
+      const days = CARD_LEVEL_DAYS[level] || 30;
+      due = addDays(today, days < 2 ? 2 : days);
+    }
+    state[card.id] = { level, due };
+    saveReviewCardState(state);
+    dueFactIdx += 1;
+    dueFactFlipped = false;
+    if (todayRoot) paintDueFactInPlace(todayRoot);
+  }
+
+  function wireDueFacts(root) {
+    const box = root.querySelector("[data-ss-facts]");
+    if (!box) return;
+    box.querySelector("[data-act=fact-flip]")?.addEventListener("click", (e) => {
+      e.preventDefault();
+      dueFactFlipped = !dueFactFlipped;
+      paintDueFactInPlace(root);
+    });
+    box.querySelectorAll("[data-act=fact-grade]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        gradeDueFact(btn.getAttribute("data-grade"));
+      });
+    });
+    const body = box.querySelector(".ss-fact-body");
+    if (body) {
+      ensureKatex().then(() => renderKatexIn(body)).catch(() => {});
     }
   }
 
@@ -1654,6 +1855,7 @@
         indexFactCards(bank.cards || []);
       } catch (_) {
         cardsByTicket = new Map();
+        examCardsById = new Map();
       }
       viewDate = todayStr();
       if (viewDate < plan.start) viewDate = plan.start;

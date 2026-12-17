@@ -275,6 +275,94 @@ html[data-theme="light"] {
   margin: 0 0 0.75rem;
   color: var(--ss-acc);
 }
+.ss-subhead {
+  margin: 1.1rem 0 0.45rem;
+  font-size: 0.78rem;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ss-muted);
+}
+.ss-facts {
+  margin: 0 0 0.85rem;
+}
+.ss-facts-meta {
+  margin: 0 0 0.45rem;
+  font-size: 0.82rem;
+  color: var(--ss-muted);
+}
+.ss-fact-card {
+  appearance: none;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 11rem;
+  margin: 0;
+  padding: 1.15rem 1rem 1.35rem;
+  border: 1px solid var(--ss-border);
+  border-radius: 14px;
+  background:
+    linear-gradient(
+      160deg,
+      color-mix(in srgb, var(--ss-acc) 10%, var(--ss-panel)),
+      var(--ss-panel) 45%
+    );
+  color: inherit;
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  -webkit-tap-highlight-color: transparent;
+}
+.ss-fact-card:hover {
+  border-color: color-mix(in srgb, var(--ss-acc) 40%, var(--ss-border));
+}
+.ss-fact-label {
+  position: absolute;
+  top: 0.7rem;
+  left: 0;
+  right: 0;
+  font-size: 0.7rem;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ss-muted);
+}
+.ss-fact-body {
+  width: 100%;
+  margin-top: 0.85rem;
+  font-size: 1.02rem;
+  line-height: 1.45;
+}
+.ss-fact-body .katex-display { margin: 0.55rem 0; }
+.ss-fact-hint {
+  margin-top: 0.35rem;
+  font-size: 0.75rem;
+  color: var(--ss-muted);
+}
+.ss-fact-grade {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.65rem;
+}
+.ss-fact-grade.is-hidden { display: none; }
+.ss-fact-again {
+  border-color: color-mix(in srgb, #f85149 45%, var(--ss-border));
+  color: #ff7b72;
+}
+.ss-fact-hard {
+  border-color: color-mix(in srgb, var(--ss-warn) 45%, var(--ss-border));
+  color: var(--ss-warn);
+}
+.ss-fact-good {
+  border-color: color-mix(in srgb, var(--ss-success) 45%, var(--ss-border));
+  color: var(--ss-success);
+}
 .ticket-skeleton {
   margin: 0 0 1rem;
   padding: 0.75rem 0.85rem;
