@@ -31,7 +31,13 @@
   let dueFactIdx = 0;
   let dueFactFlipped = false;
   let dueFactKey = "";
+  /** Manual «билет целиком» for current card; dismiss suppresses auto once */
+  let dueFactPeekManual = false;
+  let dueFactPeekDismissId = "";
+  let dueFactAnimating = false;
   const CARD_LEVEL_DAYS = [0, 2, 7, 30];
+  /** ~share of flips that auto-open full ticket (boosted if card is weak) */
+  const PEEK_BASE_PCT = 28;
   /** @type {string} */
   let viewDate = "";
   /** @type {HTMLElement | null} */
@@ -1531,12 +1537,11 @@
 
       <section class="ss-section">
         <h2>Вспомни · due${focus.length ? " + акцент" : ""}</h2>
-        <p class="ss-section-lead">Сначала карточки по сегодняшним билетам, потом билет целиком (скелет).${
+        <p class="ss-section-lead">Повтор — карточки по сегодняшним due-билетам. Иногда после переворота откроется билет целиком.${
           focusNote ? " " + esc(focusNote) : ""
         }</p>
         ${renderDueFactsBlock(recallList)}
-        <h3 class="ss-subhead">Билеты</h3>
-        ${renderRecall(recallList)}
+        ${renderDueTicketFallback(recallList)}
       </section>
 
       <section class="ss-section${fp.debtTotal ? " ss-section-debtish" : ""}">
@@ -1562,6 +1567,8 @@
         else viewDate = addDays(viewDate, Number(v));
         openTicketId = "";
         dueFactKey = "";
+        dueFactPeekManual = false;
+        dueFactPeekDismissId = "";
         refreshAll();
       });
     });
@@ -1705,6 +1712,8 @@
       dueFactQueue = buildDueFactQueue(recallList);
       dueFactIdx = 0;
       dueFactFlipped = false;
+      dueFactPeekManual = false;
+      dueFactPeekDismissId = "";
     }
   }
 
@@ -1727,20 +1736,93 @@
     return subj || ticket || "";
   }
 
+  function ticketIdForCard(card) {
+    if (!card || !card.subject) return "";
+    const m = String(card.anchor || "").match(/Билет\s+(\d+)/i);
+    return m ? card.subject + ":" + m[1] : "";
+  }
+
+  function hashStr(s) {
+    let h = 2166136261;
+    for (let i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return h >>> 0;
+  }
+
+  /** Stable ~28% (more if card is weak): after flip, show full ticket with the answer. */
+  function shouldAutoPeekTicket(card) {
+    if (!card) return false;
+    const st = reviewCardState(loadReviewCardState(), card.id);
+    const roll = hashStr(String(card.id) + "|" + viewDate + "|peek") % 100;
+    let thr = PEEK_BASE_PCT;
+    if (st.level <= 0) thr = 48;
+    else if (st.level === 1) thr = 36;
+    return roll < thr;
+  }
+
+  function peekWanted(card) {
+    if (!dueFactFlipped || !card) return false;
+    if (dueFactPeekManual) return true;
+    if (dueFactPeekDismissId === card.id) return false;
+    return shouldAutoPeekTicket(card);
+  }
+
+  function gradeButtonsHtml(hidden) {
+    return `
+      <div class="ss-fact-grade${hidden ? " is-hidden" : ""}" role="group" aria-label="Оценка">
+        <button type="button" class="ss-fact-grade-btn ss-fact-again" data-act="fact-grade" data-grade="again">
+          <span class="ss-fact-grade-ico" aria-hidden="true">✕</span>
+          <span class="ss-fact-grade-text">
+            <span class="ss-fact-grade-lab">Не знаю</span>
+            <span class="ss-fact-grade-sub">ещё раз сегодня</span>
+          </span>
+        </button>
+        <button type="button" class="ss-fact-grade-btn ss-fact-hard" data-act="fact-grade" data-grade="hard">
+          <span class="ss-fact-grade-ico" aria-hidden="true">~</span>
+          <span class="ss-fact-grade-text">
+            <span class="ss-fact-grade-lab">Шатко</span>
+            <span class="ss-fact-grade-sub">через 2 дня</span>
+          </span>
+        </button>
+        <button type="button" class="ss-fact-grade-btn ss-fact-good" data-act="fact-grade" data-grade="good">
+          <span class="ss-fact-grade-ico" aria-hidden="true">✓</span>
+          <span class="ss-fact-grade-text">
+            <span class="ss-fact-grade-lab">Знаю</span>
+            <span class="ss-fact-grade-sub">интервал ↑</span>
+          </span>
+        </button>
+      </div>`;
+  }
+
+  function renderDueTicketFallback(recallList) {
+    const orphans = (recallList || []).filter(
+      (x) => !(cardsByTicket.get(x.id) || []).length
+    );
+    if (!orphans.length) return "";
+    return `
+      <h3 class="ss-subhead">Билеты без карточек</h3>
+      <p class="ss-meta" style="margin:0 0 .55rem">Для этих due пока нет фактов в банке — оцени целиком.</p>
+      ${renderRecall(orphans)}`;
+  }
+
   function renderDueFactsBlock(recallList) {
     ensureDueFactQueue(recallList);
     if (!dueFactQueue.length) {
       return `<p class="ss-empty">По сегодняшним due-билетам карточек пока нет. Полный банк — в «Карточки».</p>`;
     }
     if (dueFactIdx >= dueFactQueue.length) {
-      return `<p class="ss-empty">Карточки по сегодняшним due пройдены. Ниже — билеты целиком (скелет).</p>`;
+      return `<p class="ss-empty">Карточки по сегодняшним due пройдены. Новый — в «Первый проход»; полный банк — «Карточки».</p>`;
     }
     const card = currentDueFact();
     const origin = factOriginLine(card);
+    const peekOn = peekWanted(card);
+    const autoPeek = shouldAutoPeekTicket(card);
     return `
       <div class="ss-facts" data-ss-facts="1">
         <p class="ss-facts-meta">${dueFactIdx + 1} / ${dueFactQueue.length}</p>
-        <button type="button" class="ss-fact-card" data-act="fact-flip" aria-label="Перевернуть карточку">
+        <button type="button" class="ss-fact-card is-enter" data-act="fact-flip" aria-label="Перевернуть карточку">
           <span class="ss-fact-label">${dueFactFlipped ? "Ответ" : "Вопрос"}</span>
           <span class="ss-fact-ticket">${esc(origin)}</span>
           <div class="ss-fact-body">${dueFactFlipped ? card.back || "" : card.front || ""}</div>
@@ -1748,29 +1830,77 @@
             dueFactFlipped ? "нажми, чтобы вернуть вопрос" : "нажми, чтобы перевернуть"
           }</span>
         </button>
-        <div class="ss-fact-grade${dueFactFlipped ? "" : " is-hidden"}">
-          <button type="button" class="ss-btn ss-fact-again" data-act="fact-grade" data-grade="again">Не знаю</button>
-          <button type="button" class="ss-btn ss-fact-hard" data-act="fact-grade" data-grade="hard">Шатко</button>
-          <button type="button" class="ss-btn ss-fact-good" data-act="fact-grade" data-grade="good">Знаю</button>
+        ${gradeButtonsHtml(!dueFactFlipped)}
+        <div class="ss-fact-peek-bar${dueFactFlipped ? "" : " is-hidden"}">
+          <button type="button" class="ss-fact-peek-btn${peekOn ? " is-on" : ""}" data-act="fact-peek">
+            ${peekOn ? "Скрыть билет" : "Билет целиком"}
+          </button>
         </div>
-        <p class="ss-meta" style="margin-top:.55rem">Сначала карточки по due-билетам, ниже — сам билет. Полный банк: «Карточки».</p>
+        <div class="ss-fact-peek${peekOn ? "" : " is-hidden"}" data-ss-fact-peek="1">
+          <p class="ss-fact-peek-title">${
+            peekOn && autoPeek && !dueFactPeekManual
+              ? "Билет целиком · авто"
+              : "Билет целиком"
+          }</p>
+          <div class="ss-fact-peek-body"><p class="ss-empty">Загрузка…</p></div>
+        </div>
+        <p class="ss-meta" style="margin-top:.55rem">Полный банк: «Карточки». Иногда после ответа сам откроется билет — глянь структуру.</p>
       </div>`;
   }
 
-  function paintDueFactInPlace(root) {
+  async function fillDueFactPeek(box, card) {
+    const peek = box && box.querySelector("[data-ss-fact-peek]");
+    const body = peek && peek.querySelector(".ss-fact-peek-body");
+    if (!body || !card) return;
+    const tid = ticketIdForCard(card);
+    const meta = catalog.get(tid) || {
+      subject: card.subject,
+      n: (String(card.anchor || "").match(/(\d+)/) || [])[1],
+      title: factTicketLabel(card),
+    };
+    const sk = tid ? skeletonHtml(tid) : "";
+    body.innerHTML =
+      sk || `<p class="ss-empty">Скелета нет — гружу текст билета…</p>`;
+    renderKatexIn(body);
+    if (!tid) return;
+    try {
+      await ensureKatex();
+      const html = await loadTicketBody(tid, meta);
+      if (currentDueFact() && ticketIdForCard(currentDueFact()) === tid) {
+        body.innerHTML = html;
+        highlightKeywords(body);
+        renderKatexIn(body);
+      }
+    } catch (_) {
+      if (!sk) {
+        body.innerHTML = `<p class="ss-empty">Не удалось открыть билет.</p>`;
+      }
+    }
+  }
+
+  function paintDueFactInPlace(root, opts) {
     const box = root.querySelector("[data-ss-facts]");
     if (!box) return;
     const card = currentDueFact();
     if (!card) {
-      box.outerHTML = `<p class="ss-empty">Карточки по сегодняшним due пройдены. Ниже — билеты целиком (скелет).</p>`;
+      box.outerHTML = `<p class="ss-empty">Карточки по сегодняшним due пройдены. Новый — в «Первый проход»; полный банк — «Карточки».</p>`;
       return;
     }
+    const animate = opts && opts.animate;
     const metaEl = box.querySelector(".ss-facts-meta");
     const ticketEl = box.querySelector(".ss-fact-ticket");
     const body = box.querySelector(".ss-fact-body");
     const label = box.querySelector(".ss-fact-label");
     const hint = box.querySelector(".ss-fact-hint");
     const grade = box.querySelector(".ss-fact-grade");
+    const cardEl = box.querySelector(".ss-fact-card");
+    const peekBar = box.querySelector(".ss-fact-peek-bar");
+    const peekBtn = box.querySelector("[data-act=fact-peek]");
+    const peek = box.querySelector("[data-ss-fact-peek]");
+    const peekOn = peekWanted(card);
+    const autoPeek = shouldAutoPeekTicket(card);
+    const peekTitle = box.querySelector(".ss-fact-peek-title");
+
     if (metaEl) metaEl.textContent = `${dueFactIdx + 1} / ${dueFactQueue.length}`;
     if (ticketEl) ticketEl.textContent = factOriginLine(card);
     if (label) label.textContent = dueFactFlipped ? "Ответ" : "Вопрос";
@@ -1779,13 +1909,65 @@
       hint.textContent = dueFactFlipped
         ? "нажми, чтобы вернуть вопрос"
         : "нажми, чтобы перевернуть";
-    if (grade) grade.classList.toggle("is-hidden", !dueFactFlipped);
+    if (grade) {
+      grade.classList.toggle("is-hidden", !dueFactFlipped);
+      if (dueFactFlipped) {
+        grade.classList.remove("is-pop");
+        void grade.offsetWidth;
+        grade.classList.add("is-pop");
+      }
+    }
+    if (peekBar) peekBar.classList.toggle("is-hidden", !dueFactFlipped);
+    if (peekBtn) {
+      peekBtn.classList.toggle("is-on", peekOn);
+      peekBtn.textContent = peekOn ? "Скрыть билет" : "Билет целиком";
+    }
+    if (peekTitle) {
+      peekTitle.textContent =
+        peekOn && autoPeek && !dueFactPeekManual
+          ? "Билет целиком · авто"
+          : "Билет целиком";
+    }
+    if (peek) {
+      const wasHidden = peek.classList.contains("is-hidden");
+      peek.classList.toggle("is-hidden", !peekOn);
+      if (
+        peekOn &&
+        (wasHidden ||
+          !peek.getAttribute("data-loaded-for") ||
+          peek.getAttribute("data-loaded-for") !== card.id)
+      ) {
+        peek.setAttribute("data-loaded-for", card.id);
+        fillDueFactPeek(box, card);
+      }
+    }
+    if (cardEl && animate === "flip") {
+      cardEl.classList.remove("is-enter", "is-exit");
+      cardEl.classList.add("is-flip");
+      window.setTimeout(() => cardEl.classList.remove("is-flip"), 220);
+    } else if (cardEl && animate === "enter") {
+      cardEl.classList.remove("is-exit", "is-flip");
+      cardEl.classList.remove("is-enter");
+      void cardEl.offsetWidth;
+      cardEl.classList.add("is-enter");
+    }
+    if (cardEl) cardEl.classList.toggle("is-flipped", !!dueFactFlipped);
     renderKatexIn(body);
+  }
+
+  function remainingCardsForTicket(tid, fromIdx) {
+    if (!tid) return 0;
+    let n = 0;
+    for (let i = fromIdx; i < dueFactQueue.length; i++) {
+      if (ticketIdForCard(dueFactQueue[i]) === tid) n += 1;
+    }
+    return n;
   }
 
   function gradeDueFact(kind) {
     const card = currentDueFact();
-    if (!card || !dueFactFlipped) return;
+    if (!card || !dueFactFlipped || dueFactAnimating) return;
+    const tid = ticketIdForCard(card);
     const state = loadReviewCardState();
     const today = todayStr();
     const cur = reviewCardState(state, card.id);
@@ -1807,9 +1989,34 @@
     }
     state[card.id] = { level, due };
     saveReviewCardState(state);
-    dueFactIdx += 1;
-    dueFactFlipped = false;
-    if (todayRoot) paintDueFactInPlace(todayRoot);
+
+    const box = todayRoot && todayRoot.querySelector("[data-ss-facts]");
+    const cardEl = box && box.querySelector(".ss-fact-card");
+    dueFactAnimating = true;
+    if (cardEl) {
+      cardEl.classList.remove("is-enter", "is-flip");
+      cardEl.classList.add("is-exit");
+    }
+
+    window.setTimeout(() => {
+      dueFactIdx += 1;
+      dueFactFlipped = false;
+      dueFactPeekManual = false;
+      dueFactPeekDismissId = "";
+      // Last card of this ticket in remaining queue → move ticket SRS too
+      if (kind !== "again" && tid && remainingCardsForTicket(tid, dueFactIdx) === 0) {
+        gradeTicket(tid, kind);
+      }
+      dueFactAnimating = false;
+      if (todayRoot) {
+        const facts = todayRoot.querySelector("[data-ss-facts]");
+        if (!facts || !currentDueFact()) {
+          refreshAll();
+          return;
+        }
+        paintDueFactInPlace(todayRoot, { animate: "enter" });
+      }
+    }, 180);
   }
 
   function wireDueFacts(root) {
@@ -1817,8 +2024,10 @@
     if (!box) return;
     box.querySelector("[data-act=fact-flip]")?.addEventListener("click", (e) => {
       e.preventDefault();
+      if (dueFactAnimating) return;
       dueFactFlipped = !dueFactFlipped;
-      paintDueFactInPlace(root);
+      if (!dueFactFlipped) dueFactPeekManual = false;
+      paintDueFactInPlace(root, { animate: "flip" });
     });
     box.querySelectorAll("[data-act=fact-grade]").forEach((btn) => {
       btn.addEventListener("click", (e) => {
@@ -1827,10 +2036,26 @@
         gradeDueFact(btn.getAttribute("data-grade"));
       });
     });
+    box.querySelector("[data-act=fact-peek]")?.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const card = currentDueFact();
+      if (!card || !dueFactFlipped) return;
+      if (peekWanted(card)) {
+        dueFactPeekManual = false;
+        dueFactPeekDismissId = card.id;
+      } else {
+        dueFactPeekManual = true;
+        dueFactPeekDismissId = "";
+      }
+      paintDueFactInPlace(root);
+    });
     const body = box.querySelector(".ss-fact-body");
     if (body) {
       ensureKatex().then(() => renderKatexIn(body)).catch(() => {});
     }
+    const card = currentDueFact();
+    if (card && peekWanted(card)) fillDueFactPeek(box, card);
   }
 
   async function init(rootOrOpts) {
