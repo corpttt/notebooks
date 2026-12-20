@@ -1,5 +1,5 @@
 {
-  "version": 6,
+  "version": 7,
   "start": "2026-12-01",
   "firstPassEnd": "2027-01-22",
   "holidayStart": "2026-12-30",
@@ -35,6 +35,7 @@
     "Сначала вспомни, потом открывай текст",
     "Почти забудь — и вернись через интервал",
     "Сначала матанализ: его экзамен первый",
+    "Матанализ до 29 декабря, затем дискрет, затем алгебра",
     "Объясняй вслух так, будто другому",
     "Связывай куски нитями (зависимости билетов)",
     "Перед экзаменом чаще повторяй именно этот предмет"
@@ -453,18 +454,7 @@
           "id": "matan:29",
           "subject": "matan",
           "n": 29
-        }
-      ],
-      "focus": [],
-      "focusKind": "general",
-      "holiday": false
-    },
-    {
-      "date": "2026-12-22",
-      "minutes": 120,
-      "mode": "first_pass",
-      "label": "Матанализ",
-      "new": [
+        },
         {
           "id": "matan:30",
           "subject": "matan",
@@ -479,11 +469,6 @@
           "id": "matan:32",
           "subject": "matan",
           "n": 32
-        },
-        {
-          "id": "matan:33",
-          "subject": "matan",
-          "n": 33
         }
       ],
       "focus": [],
@@ -491,11 +476,16 @@
       "holiday": false
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-22",
       "minutes": 120,
       "mode": "first_pass",
       "label": "Матанализ",
       "new": [
+        {
+          "id": "matan:33",
+          "subject": "matan",
+          "n": 33
+        },
         {
           "id": "matan:34",
           "subject": "matan",
@@ -515,18 +505,7 @@
           "id": "matan:37",
           "subject": "matan",
           "n": 37
-        }
-      ],
-      "focus": [],
-      "focusKind": "general",
-      "holiday": false
-    },
-    {
-      "date": "2026-12-24",
-      "minutes": 120,
-      "mode": "first_pass",
-      "label": "Матанализ",
-      "new": [
+        },
         {
           "id": "matan:38",
           "subject": "matan",
@@ -536,7 +515,18 @@
           "id": "matan:39",
           "subject": "matan",
           "n": 39
-        },
+        }
+      ],
+      "focus": [],
+      "focusKind": "general",
+      "holiday": false
+    },
+    {
+      "date": "2026-12-23",
+      "minutes": 120,
+      "mode": "first_pass",
+      "label": "Матанализ",
+      "new": [
         {
           "id": "matan:40",
           "subject": "matan",
@@ -546,18 +536,7 @@
           "id": "matan:41",
           "subject": "matan",
           "n": 41
-        }
-      ],
-      "focus": [],
-      "focusKind": "general",
-      "holiday": false
-    },
-    {
-      "date": "2026-12-25",
-      "minutes": 120,
-      "mode": "first_pass",
-      "label": "Матанализ",
-      "new": [
+        },
         {
           "id": "matan:42",
           "subject": "matan",
@@ -577,6 +556,11 @@
           "id": "matan:45",
           "subject": "matan",
           "n": 45
+        },
+        {
+          "id": "matan:46",
+          "subject": "matan",
+          "n": 46
         }
       ],
       "focus": [],
@@ -584,16 +568,11 @@
       "holiday": false
     },
     {
-      "date": "2026-12-26",
+      "date": "2026-12-24",
       "minutes": 120,
       "mode": "first_pass",
       "label": "Матанализ",
       "new": [
-        {
-          "id": "matan:46",
-          "subject": "matan",
-          "n": 46
-        },
         {
           "id": "matan:47",
           "subject": "matan",
@@ -608,18 +587,7 @@
           "id": "matan:49",
           "subject": "matan",
           "n": 49
-        }
-      ],
-      "focus": [],
-      "focusKind": "general",
-      "holiday": false
-    },
-    {
-      "date": "2026-12-27",
-      "minutes": 120,
-      "mode": "first_pass",
-      "label": "Матанализ",
-      "new": [
+        },
         {
           "id": "matan:50",
           "subject": "matan",
@@ -646,7 +614,7 @@
       "holiday": false
     },
     {
-      "date": "2026-12-28",
+      "date": "2026-12-25",
       "minutes": 120,
       "mode": "first_pass",
       "label": "Матанализ",
@@ -670,18 +638,7 @@
           "id": "matan:57",
           "subject": "matan",
           "n": 57
-        }
-      ],
-      "focus": [],
-      "focusKind": "general",
-      "holiday": false
-    },
-    {
-      "date": "2026-12-29",
-      "minutes": 120,
-      "mode": "first_pass",
-      "label": "Матанализ",
-      "new": [
+        },
         {
           "id": "matan:58",
           "subject": "matan",
@@ -691,7 +648,18 @@
           "id": "matan:59",
           "subject": "matan",
           "n": 59
-        },
+        }
+      ],
+      "focus": [],
+      "focusKind": "general",
+      "holiday": false
+    },
+    {
+      "date": "2026-12-26",
+      "minutes": 120,
+      "mode": "first_pass",
+      "label": "Матанализ",
+      "new": [
         {
           "id": "matan:60",
           "subject": "matan",
@@ -701,18 +669,7 @@
           "id": "matan:61",
           "subject": "matan",
           "n": 61
-        }
-      ],
-      "focus": [],
-      "focusKind": "general",
-      "holiday": false
-    },
-    {
-      "date": "2026-12-30",
-      "minutes": 50,
-      "mode": "first_pass",
-      "label": "Каникулы · лёгкий проход",
-      "new": [
+        },
         {
           "id": "matan:62",
           "subject": "matan",
@@ -722,18 +679,7 @@
           "id": "matan:63",
           "subject": "matan",
           "n": 63
-        }
-      ],
-      "focus": [],
-      "focusKind": "general",
-      "holiday": true
-    },
-    {
-      "date": "2026-12-31",
-      "minutes": 50,
-      "mode": "first_pass",
-      "label": "Каникулы · лёгкий проход",
-      "new": [
+        },
         {
           "id": "matan:64",
           "subject": "matan",
@@ -747,13 +693,13 @@
       ],
       "focus": [],
       "focusKind": "general",
-      "holiday": true
+      "holiday": false
     },
     {
-      "date": "2027-01-01",
-      "minutes": 50,
+      "date": "2026-12-27",
+      "minutes": 120,
       "mode": "first_pass",
-      "label": "Каникулы · мало нового + акцент Матанализ",
+      "label": "Матанализ",
       "new": [
         {
           "id": "matan:66",
@@ -764,20 +710,7 @@
           "id": "matan:67",
           "subject": "matan",
           "n": 67
-        }
-      ],
-      "focus": [
-        "matan"
-      ],
-      "focusKind": "soft",
-      "holiday": true
-    },
-    {
-      "date": "2027-01-02",
-      "minutes": 50,
-      "mode": "first_pass",
-      "label": "Каникулы · мало нового + акцент Матанализ",
-      "new": [
+        },
         {
           "id": "matan:68",
           "subject": "matan",
@@ -787,128 +720,48 @@
           "id": "matan:69",
           "subject": "matan",
           "n": 69
-        }
-      ],
-      "focus": [
-        "matan"
-      ],
-      "focusKind": "soft",
-      "holiday": true
-    },
-    {
-      "date": "2027-01-03",
-      "minutes": 50,
-      "mode": "first_pass",
-      "label": "Каникулы · мало нового + акцент Матанализ",
-      "new": [
+        },
         {
           "id": "matan:70",
           "subject": "matan",
           "n": 70
-        }
-      ],
-      "focus": [
-        "matan"
-      ],
-      "focusKind": "soft",
-      "holiday": true
-    },
-    {
-      "date": "2027-01-04",
-      "minutes": 50,
-      "mode": "first_pass",
-      "label": "Каникулы · мало нового + акцент Матанализ",
-      "new": [
+        },
         {
           "id": "matan:71",
           "subject": "matan",
           "n": 71
         }
       ],
-      "focus": [
-        "matan"
-      ],
-      "focusKind": "soft",
-      "holiday": true
+      "focus": [],
+      "focusKind": "general",
+      "holiday": false
     },
     {
-      "date": "2027-01-05",
-      "minutes": 50,
+      "date": "2026-12-28",
+      "minutes": 120,
       "mode": "first_pass",
-      "label": "Каникулы · мало нового + акцент Матанализ",
+      "label": "Матанализ",
       "new": [
         {
           "id": "matan:72",
           "subject": "matan",
           "n": 72
-        }
-      ],
-      "focus": [
-        "matan"
-      ],
-      "focusKind": "soft",
-      "holiday": true
-    },
-    {
-      "date": "2027-01-06",
-      "minutes": 50,
-      "mode": "first_pass",
-      "label": "Каникулы · мало нового + акцент Матанализ",
-      "new": [
+        },
         {
           "id": "matan:73",
           "subject": "matan",
           "n": 73
-        }
-      ],
-      "focus": [
-        "matan"
-      ],
-      "focusKind": "soft",
-      "holiday": true
-    },
-    {
-      "date": "2027-01-07",
-      "minutes": 50,
-      "mode": "first_pass",
-      "label": "Акцент · Матанализ (перед экзаменом)",
-      "new": [
+        },
         {
           "id": "matan:74",
           "subject": "matan",
           "n": 74
-        }
-      ],
-      "focus": [
-        "matan"
-      ],
-      "focusKind": "pre_exam",
-      "holiday": true
-    },
-    {
-      "date": "2027-01-08",
-      "minutes": 50,
-      "mode": "first_pass",
-      "label": "Акцент · Матанализ (перед экзаменом)",
-      "new": [
+        },
         {
           "id": "matan:75",
           "subject": "matan",
           "n": 75
-        }
-      ],
-      "focus": [
-        "matan"
-      ],
-      "focusKind": "pre_exam",
-      "holiday": true
-    },
-    {
-      "date": "2027-01-09",
-      "minutes": 120,
-      "mode": "first_pass",
-      "label": "Акцент · Матанализ (перед экзаменом)",
-      "new": [
+        },
         {
           "id": "matan:76",
           "subject": "matan",
@@ -918,7 +771,18 @@
           "id": "matan:77",
           "subject": "matan",
           "n": 77
-        },
+        }
+      ],
+      "focus": [],
+      "focusKind": "general",
+      "holiday": false
+    },
+    {
+      "date": "2026-12-29",
+      "minutes": 120,
+      "mode": "first_pass",
+      "label": "Матанализ",
+      "new": [
         {
           "id": "matan:78",
           "subject": "matan",
@@ -928,20 +792,7 @@
           "id": "matan:79",
           "subject": "matan",
           "n": 79
-        }
-      ],
-      "focus": [
-        "matan"
-      ],
-      "focusKind": "pre_exam",
-      "holiday": false
-    },
-    {
-      "date": "2027-01-10",
-      "minutes": 120,
-      "mode": "first_pass",
-      "label": "Акцент · Матанализ (перед экзаменом)",
-      "new": [
+        },
         {
           "id": "matan:80",
           "subject": "matan",
@@ -963,6 +814,271 @@
           "n": 83
         }
       ],
+      "focus": [],
+      "focusKind": "general",
+      "holiday": false
+    },
+    {
+      "date": "2026-12-30",
+      "minutes": 50,
+      "mode": "first_pass",
+      "label": "Каникулы · лёгкий проход",
+      "new": [
+        {
+          "id": "discrete:4",
+          "subject": "discrete",
+          "n": 4
+        },
+        {
+          "id": "discrete:5",
+          "subject": "discrete",
+          "n": 5
+        }
+      ],
+      "focus": [],
+      "focusKind": "general",
+      "holiday": true
+    },
+    {
+      "date": "2026-12-31",
+      "minutes": 50,
+      "mode": "first_pass",
+      "label": "Каникулы · лёгкий проход",
+      "new": [
+        {
+          "id": "discrete:6",
+          "subject": "discrete",
+          "n": 6
+        },
+        {
+          "id": "discrete:7",
+          "subject": "discrete",
+          "n": 7
+        }
+      ],
+      "focus": [],
+      "focusKind": "general",
+      "holiday": true
+    },
+    {
+      "date": "2027-01-01",
+      "minutes": 50,
+      "mode": "first_pass",
+      "label": "Каникулы · мало нового + акцент Матанализ",
+      "new": [
+        {
+          "id": "discrete:8",
+          "subject": "discrete",
+          "n": 8
+        },
+        {
+          "id": "discrete:9",
+          "subject": "discrete",
+          "n": 9
+        }
+      ],
+      "focus": [
+        "matan"
+      ],
+      "focusKind": "soft",
+      "holiday": true
+    },
+    {
+      "date": "2027-01-02",
+      "minutes": 50,
+      "mode": "first_pass",
+      "label": "Каникулы · мало нового + акцент Матанализ",
+      "new": [
+        {
+          "id": "discrete:10",
+          "subject": "discrete",
+          "n": 10
+        },
+        {
+          "id": "discrete:11",
+          "subject": "discrete",
+          "n": 11
+        }
+      ],
+      "focus": [
+        "matan"
+      ],
+      "focusKind": "soft",
+      "holiday": true
+    },
+    {
+      "date": "2027-01-03",
+      "minutes": 50,
+      "mode": "first_pass",
+      "label": "Каникулы · мало нового + акцент Матанализ",
+      "new": [
+        {
+          "id": "discrete:12",
+          "subject": "discrete",
+          "n": 12
+        },
+        {
+          "id": "discrete:13",
+          "subject": "discrete",
+          "n": 13
+        }
+      ],
+      "focus": [
+        "matan"
+      ],
+      "focusKind": "soft",
+      "holiday": true
+    },
+    {
+      "date": "2027-01-04",
+      "minutes": 50,
+      "mode": "first_pass",
+      "label": "Каникулы · мало нового + акцент Матанализ",
+      "new": [
+        {
+          "id": "discrete:14",
+          "subject": "discrete",
+          "n": 14
+        },
+        {
+          "id": "discrete:15",
+          "subject": "discrete",
+          "n": 15
+        }
+      ],
+      "focus": [
+        "matan"
+      ],
+      "focusKind": "soft",
+      "holiday": true
+    },
+    {
+      "date": "2027-01-05",
+      "minutes": 50,
+      "mode": "first_pass",
+      "label": "Каникулы · мало нового + акцент Матанализ",
+      "new": [
+        {
+          "id": "discrete:16",
+          "subject": "discrete",
+          "n": 16
+        }
+      ],
+      "focus": [
+        "matan"
+      ],
+      "focusKind": "soft",
+      "holiday": true
+    },
+    {
+      "date": "2027-01-06",
+      "minutes": 50,
+      "mode": "first_pass",
+      "label": "Каникулы · мало нового + акцент Матанализ",
+      "new": [
+        {
+          "id": "discrete:17",
+          "subject": "discrete",
+          "n": 17
+        }
+      ],
+      "focus": [
+        "matan"
+      ],
+      "focusKind": "soft",
+      "holiday": true
+    },
+    {
+      "date": "2027-01-07",
+      "minutes": 50,
+      "mode": "first_pass",
+      "label": "Акцент · Матанализ (перед экзаменом)",
+      "new": [
+        {
+          "id": "discrete:18",
+          "subject": "discrete",
+          "n": 18
+        }
+      ],
+      "focus": [
+        "matan"
+      ],
+      "focusKind": "pre_exam",
+      "holiday": true
+    },
+    {
+      "date": "2027-01-08",
+      "minutes": 50,
+      "mode": "first_pass",
+      "label": "Акцент · Матанализ (перед экзаменом)",
+      "new": [
+        {
+          "id": "algebra:8",
+          "subject": "algebra",
+          "n": 8
+        }
+      ],
+      "focus": [
+        "matan"
+      ],
+      "focusKind": "pre_exam",
+      "holiday": true
+    },
+    {
+      "date": "2027-01-09",
+      "minutes": 120,
+      "mode": "first_pass",
+      "label": "Акцент · Матанализ (перед экзаменом)",
+      "new": [
+        {
+          "id": "algebra:9",
+          "subject": "algebra",
+          "n": 9
+        },
+        {
+          "id": "algebra:10",
+          "subject": "algebra",
+          "n": 10
+        },
+        {
+          "id": "algebra:11",
+          "subject": "algebra",
+          "n": 11
+        },
+        {
+          "id": "algebra:12",
+          "subject": "algebra",
+          "n": 12
+        }
+      ],
+      "focus": [
+        "matan"
+      ],
+      "focusKind": "pre_exam",
+      "holiday": false
+    },
+    {
+      "date": "2027-01-10",
+      "minutes": 120,
+      "mode": "first_pass",
+      "label": "Акцент · Матанализ (перед экзаменом)",
+      "new": [
+        {
+          "id": "algebra:13",
+          "subject": "algebra",
+          "n": 13
+        },
+        {
+          "id": "algebra:14",
+          "subject": "algebra",
+          "n": 14
+        },
+        {
+          "id": "algebra:15",
+          "subject": "algebra",
+          "n": 15
+        }
+      ],
       "focus": [
         "matan"
       ],
@@ -976,34 +1092,19 @@
       "label": "Акцент · Матанализ (перед экзаменом)",
       "new": [
         {
-          "id": "discrete:4",
-          "subject": "discrete",
-          "n": 4
+          "id": "algebra:16",
+          "subject": "algebra",
+          "n": 16
         },
         {
-          "id": "discrete:5",
-          "subject": "discrete",
-          "n": 5
+          "id": "algebra:17",
+          "subject": "algebra",
+          "n": 17
         },
         {
-          "id": "discrete:6",
-          "subject": "discrete",
-          "n": 6
-        },
-        {
-          "id": "discrete:7",
-          "subject": "discrete",
-          "n": 7
-        },
-        {
-          "id": "discrete:8",
-          "subject": "discrete",
-          "n": 8
-        },
-        {
-          "id": "discrete:9",
-          "subject": "discrete",
-          "n": 9
+          "id": "algebra:18",
+          "subject": "algebra",
+          "n": 18
         }
       ],
       "focus": [
@@ -1019,34 +1120,19 @@
       "label": "Акцент · Матанализ (перед экзаменом)",
       "new": [
         {
-          "id": "discrete:10",
-          "subject": "discrete",
-          "n": 10
+          "id": "algebra:19",
+          "subject": "algebra",
+          "n": 19
         },
         {
-          "id": "discrete:11",
-          "subject": "discrete",
-          "n": 11
+          "id": "algebra:20",
+          "subject": "algebra",
+          "n": 20
         },
         {
-          "id": "discrete:12",
-          "subject": "discrete",
-          "n": 12
-        },
-        {
-          "id": "discrete:13",
-          "subject": "discrete",
-          "n": 13
-        },
-        {
-          "id": "discrete:14",
-          "subject": "discrete",
-          "n": 14
-        },
-        {
-          "id": "discrete:15",
-          "subject": "discrete",
-          "n": 15
+          "id": "algebra:21",
+          "subject": "algebra",
+          "n": 21
         }
       ],
       "focus": [
@@ -1074,34 +1160,19 @@
       "label": "Акцент · Дискрет (перед экзаменом)",
       "new": [
         {
-          "id": "discrete:16",
-          "subject": "discrete",
-          "n": 16
-        },
-        {
-          "id": "discrete:17",
-          "subject": "discrete",
-          "n": 17
-        },
-        {
-          "id": "discrete:18",
-          "subject": "discrete",
-          "n": 18
-        },
-        {
-          "id": "algebra:8",
+          "id": "algebra:22",
           "subject": "algebra",
-          "n": 8
+          "n": 22
         },
         {
-          "id": "algebra:9",
+          "id": "algebra:23",
           "subject": "algebra",
-          "n": 9
+          "n": 23
         },
         {
-          "id": "algebra:10",
+          "id": "algebra:24",
           "subject": "algebra",
-          "n": 10
+          "n": 24
         }
       ],
       "focus": [
@@ -1117,29 +1188,19 @@
       "label": "Акцент · Дискрет (перед экзаменом)",
       "new": [
         {
-          "id": "algebra:11",
+          "id": "algebra:25",
           "subject": "algebra",
-          "n": 11
+          "n": 25
         },
         {
-          "id": "algebra:12",
+          "id": "algebra:26",
           "subject": "algebra",
-          "n": 12
+          "n": 26
         },
         {
-          "id": "algebra:13",
+          "id": "algebra:27",
           "subject": "algebra",
-          "n": 13
-        },
-        {
-          "id": "algebra:14",
-          "subject": "algebra",
-          "n": 14
-        },
-        {
-          "id": "algebra:15",
-          "subject": "algebra",
-          "n": 15
+          "n": 27
         }
       ],
       "focus": [
@@ -1155,29 +1216,19 @@
       "label": "Акцент · Дискрет (перед экзаменом)",
       "new": [
         {
-          "id": "algebra:16",
+          "id": "algebra:28",
           "subject": "algebra",
-          "n": 16
+          "n": 28
         },
         {
-          "id": "algebra:17",
+          "id": "algebra:29",
           "subject": "algebra",
-          "n": 17
+          "n": 29
         },
         {
-          "id": "algebra:18",
+          "id": "algebra:30",
           "subject": "algebra",
-          "n": 18
-        },
-        {
-          "id": "algebra:19",
-          "subject": "algebra",
-          "n": 19
-        },
-        {
-          "id": "algebra:20",
-          "subject": "algebra",
-          "n": 20
+          "n": 30
         }
       ],
       "focus": [
@@ -1193,29 +1244,19 @@
       "label": "Акцент · Дискрет (перед экзаменом)",
       "new": [
         {
-          "id": "algebra:21",
+          "id": "algebra:31",
           "subject": "algebra",
-          "n": 21
+          "n": 31
         },
         {
-          "id": "algebra:22",
+          "id": "algebra:32",
           "subject": "algebra",
-          "n": 22
+          "n": 32
         },
         {
-          "id": "algebra:23",
+          "id": "algebra:33",
           "subject": "algebra",
-          "n": 23
-        },
-        {
-          "id": "algebra:24",
-          "subject": "algebra",
-          "n": 24
-        },
-        {
-          "id": "algebra:25",
-          "subject": "algebra",
-          "n": 25
+          "n": 33
         }
       ],
       "focus": [
@@ -1231,29 +1272,19 @@
       "label": "Акцент · Дискрет (перед экзаменом)",
       "new": [
         {
-          "id": "algebra:26",
+          "id": "algebra:34",
           "subject": "algebra",
-          "n": 26
+          "n": 34
         },
         {
-          "id": "algebra:27",
+          "id": "algebra:35",
           "subject": "algebra",
-          "n": 27
+          "n": 35
         },
         {
-          "id": "algebra:28",
+          "id": "algebra:36",
           "subject": "algebra",
-          "n": 28
-        },
-        {
-          "id": "algebra:29",
-          "subject": "algebra",
-          "n": 29
-        },
-        {
-          "id": "algebra:30",
-          "subject": "algebra",
-          "n": 30
+          "n": 36
         }
       ],
       "focus": [
@@ -1281,29 +1312,19 @@
       "label": "Акцент · Алгебра (перед экзаменом)",
       "new": [
         {
-          "id": "algebra:31",
+          "id": "algebra:37",
           "subject": "algebra",
-          "n": 31
+          "n": 37
         },
         {
-          "id": "algebra:32",
+          "id": "algebra:38",
           "subject": "algebra",
-          "n": 32
+          "n": 38
         },
         {
-          "id": "algebra:33",
+          "id": "algebra:39",
           "subject": "algebra",
-          "n": 33
-        },
-        {
-          "id": "algebra:34",
-          "subject": "algebra",
-          "n": 34
-        },
-        {
-          "id": "algebra:35",
-          "subject": "algebra",
-          "n": 35
+          "n": 39
         }
       ],
       "focus": [
@@ -1319,29 +1340,19 @@
       "label": "Акцент · Алгебра (перед экзаменом)",
       "new": [
         {
-          "id": "algebra:36",
-          "subject": "algebra",
-          "n": 36
-        },
-        {
-          "id": "algebra:37",
-          "subject": "algebra",
-          "n": 37
-        },
-        {
-          "id": "algebra:38",
-          "subject": "algebra",
-          "n": 38
-        },
-        {
-          "id": "algebra:39",
-          "subject": "algebra",
-          "n": 39
-        },
-        {
           "id": "algebra:40",
           "subject": "algebra",
           "n": 40
+        },
+        {
+          "id": "algebra:41",
+          "subject": "algebra",
+          "n": 41
+        },
+        {
+          "id": "algebra:42",
+          "subject": "algebra",
+          "n": 42
         }
       ],
       "focus": [
@@ -1356,16 +1367,6 @@
       "mode": "first_pass",
       "label": "Акцент · Алгебра (перед экзаменом)",
       "new": [
-        {
-          "id": "algebra:41",
-          "subject": "algebra",
-          "n": 41
-        },
-        {
-          "id": "algebra:42",
-          "subject": "algebra",
-          "n": 42
-        },
         {
           "id": "algebra:43",
           "subject": "algebra",
