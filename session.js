@@ -649,6 +649,15 @@
     return list.slice(0, limit);
   }
 
+  const CATCHUP_ORDER = { matan: 0, discrete: 1, algebra: 2 };
+
+  function cmpCatchup(a, b) {
+    const sa = CATCHUP_ORDER[a.subject] != null ? CATCHUP_ORDER[a.subject] : 9;
+    const sb = CATCHUP_ORDER[b.subject] != null ? CATCHUP_ORDER[b.subject] : 9;
+    if (sa !== sb) return sa - sb;
+    return (a.n || 0) - (b.n || 0);
+  }
+
   function debtItems(state, iso) {
     const pending = [];
     for (const it of allPlannedBefore(iso)) {
@@ -657,6 +666,7 @@
       if (isChecked(state, it.planned, it.id)) continue;
       pending.push(it);
     }
+    pending.sort(cmpCatchup);
     return {
       show: pending,
       more: 0,
@@ -680,6 +690,7 @@
       seen.add(it.id);
       items.push({ ...it, debt: false, planned: iso });
     }
+    items.sort(cmpCatchup);
     return { items, debtTotal: debt.total };
   }
 
