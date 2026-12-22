@@ -1,0 +1,662 @@
+{
+  "version": 1,
+  "kind": "ucheba-session-progress",
+  "exportedAt": "2026-12-22T12:16:09.119Z",
+  "session": {
+    "version": 1,
+    "tickets": {
+      "matan:1": {
+        "firstDone": "2026-11-27",
+        "level": 3,
+        "due": "2026-12-25"
+      },
+      "algebra:1": {
+        "firstDone": "2026-12-01",
+        "level": 3,
+        "due": "2026-12-24"
+      },
+      "discrete:1": {
+        "firstDone": "2026-12-02",
+        "level": 3,
+        "due": "2026-12-28"
+      },
+      "matan:2": {
+        "firstDone": "2026-12-02",
+        "level": 3,
+        "due": "2026-12-24"
+      },
+      "matan:3": {
+        "firstDone": "2026-12-02",
+        "level": 3,
+        "due": "2026-12-28"
+      },
+      "algebra:2": {
+        "firstDone": "2026-12-02",
+        "level": 3,
+        "due": "2026-12-24"
+      },
+      "matan:4": {
+        "firstDone": "2026-12-02",
+        "level": 3,
+        "due": "2026-12-28"
+      },
+      "algebra:3": {
+        "firstDone": "2026-12-02",
+        "level": 2,
+        "due": "2026-12-24"
+      },
+      "matan:5": {
+        "firstDone": "2026-12-09",
+        "level": 3,
+        "due": "2026-12-28"
+      },
+      "matan:6": {
+        "firstDone": "2026-12-09",
+        "level": 3,
+        "due": "2026-12-29"
+      },
+      "algebra:4": {
+        "firstDone": "2026-12-09",
+        "level": 3,
+        "due": "2026-12-25"
+      },
+      "discrete:2": {
+        "firstDone": "2026-12-10",
+        "level": 3,
+        "due": "2026-12-25"
+      },
+      "matan:7": {
+        "firstDone": "2026-12-10",
+        "level": 3,
+        "due": "2026-12-29"
+      },
+      "matan:8": {
+        "firstDone": "2026-12-10",
+        "level": 3,
+        "due": "2026-12-29"
+      },
+      "algebra:5": {
+        "firstDone": "2026-12-11",
+        "level": 3,
+        "due": "2026-12-29"
+      },
+      "matan:9": {
+        "firstDone": "2026-12-11",
+        "level": 3,
+        "due": "2026-12-28"
+      },
+      "matan:10": {
+        "firstDone": "2026-12-12",
+        "level": 3,
+        "due": "2026-12-29"
+      },
+      "matan:11": {
+        "firstDone": "2026-12-12",
+        "level": 3,
+        "due": "2026-12-29"
+      },
+      "discrete:3": {
+        "firstDone": "2026-12-12",
+        "level": 3,
+        "due": "2026-12-29"
+      },
+      "algebra:6": {
+        "firstDone": "2026-12-16",
+        "level": 3,
+        "due": "2026-12-29"
+      },
+      "matan:12": {
+        "firstDone": "2026-12-16",
+        "level": 2,
+        "due": "2026-12-23"
+      },
+      "matan:13": {
+        "firstDone": "2026-12-16",
+        "level": 3,
+        "due": "2026-12-28"
+      },
+      "algebra:7": {
+        "firstDone": "2026-12-18",
+        "level": 2,
+        "due": "2026-12-23"
+      },
+      "matan:14": {
+        "firstDone": "2026-12-20",
+        "level": 2,
+        "due": "2026-12-24"
+      },
+      "matan:15": {
+        "firstDone": "2026-12-20",
+        "level": 2,
+        "due": "2026-12-25"
+      },
+      "matan:16": {
+        "firstDone": "2026-12-20",
+        "level": 2,
+        "due": "2026-12-24"
+      },
+      "matan:17": {
+        "firstDone": "2026-12-20",
+        "level": 2,
+        "due": "2026-12-24"
+      },
+      "matan:18": {
+        "firstDone": "2026-12-20",
+        "level": 1,
+        "due": "2026-12-23"
+      },
+      "matan:19": {
+        "firstDone": "2026-12-20",
+        "level": 2,
+        "due": "2026-12-24"
+      },
+      "matan:20": {
+        "firstDone": "2026-12-21",
+        "level": 1,
+        "due": "2026-12-23"
+      },
+      "matan:21": {
+        "firstDone": "2026-12-21",
+        "level": 2,
+        "due": "2026-12-25"
+      },
+      "matan:22": {
+        "firstDone": "2026-12-21",
+        "level": 2,
+        "due": "2026-12-25"
+      },
+      "matan:23": {
+        "firstDone": "2026-12-21",
+        "level": 2,
+        "due": "2026-12-25"
+      },
+      "matan:24": {
+        "firstDone": "2026-12-21",
+        "level": 2,
+        "due": "2026-12-25"
+      },
+      "matan:25": {
+        "firstDone": "2026-12-21",
+        "level": 2,
+        "due": "2026-12-25"
+      },
+      "matan:26": {
+        "firstDone": "2026-12-21",
+        "level": 1,
+        "due": "2026-12-22"
+      },
+      "matan:27": {
+        "firstDone": "2026-12-21",
+        "level": 1,
+        "due": "2026-12-22"
+      }
+    },
+    "checks": {
+      "2026-11-27|matan:1": true,
+      "2026-12-01|algebra:1": true,
+      "2026-12-02|discrete:1": true,
+      "2026-12-02|matan:2": true,
+      "2026-12-02|matan:3": true,
+      "2026-12-02|algebra:2": true,
+      "2026-12-02|matan:4": true,
+      "2026-12-02|algebra:3": true,
+      "2026-12-09|matan:5": true,
+      "2026-12-09|matan:6": true,
+      "2026-12-09|algebra:4": true,
+      "2026-12-10|discrete:2": true,
+      "2026-12-10|matan:7": true,
+      "2026-12-10|matan:8": true,
+      "2026-12-11|algebra:5": true,
+      "2026-12-11|matan:9": true,
+      "2026-12-12|matan:10": true,
+      "2026-12-12|matan:11": true,
+      "2026-12-12|discrete:3": true,
+      "2026-12-16|algebra:6": true,
+      "2026-12-16|matan:12": true,
+      "2026-12-16|matan:13": true,
+      "2026-12-18|algebra:7": true,
+      "2026-12-20|matan:14": true,
+      "2026-12-20|matan:15": true,
+      "2026-12-20|matan:16": true,
+      "2026-12-20|matan:17": true,
+      "2026-12-20|matan:18": true,
+      "2026-12-20|matan:19": true,
+      "2026-12-21|matan:20": true,
+      "2026-12-21|matan:21": true,
+      "2026-12-21|matan:22": true,
+      "2026-12-21|matan:23": true,
+      "2026-12-21|matan:24": true,
+      "2026-12-21|matan:25": true,
+      "2026-12-21|matan:26": true,
+      "2026-12-21|matan:27": true
+    }
+  },
+  "review": {
+    "matan-b1-bounded-above-def": {
+      "level": 3,
+      "due": "2026-12-25"
+    },
+    "matan-b1-sup-uniqueness-proof": {
+      "level": 3,
+      "due": "2026-12-25"
+    },
+    "matan-b1-sup-uniqueness-thm": {
+      "level": 3,
+      "due": "2026-12-25"
+    },
+    "matan-b1-supremum-def": {
+      "level": 3,
+      "due": "2026-12-25"
+    },
+    "algebra-b1-alg-form-thm": {
+      "level": 3,
+      "due": "2026-12-24"
+    },
+    "algebra-b1-algebraic-form-def": {
+      "level": 3,
+      "due": "2026-12-24"
+    },
+    "algebra-b1-axiomatic-def": {
+      "level": 3,
+      "due": "2026-12-24"
+    },
+    "algebra-b1-complex-field-def": {
+      "level": 3,
+      "due": "2026-12-24"
+    },
+    "algebra-b1-complex-inverse-apply": {
+      "level": 3,
+      "due": "2026-12-24"
+    },
+    "algebra-b1-field-proof": {
+      "level": 3,
+      "due": "2026-12-24"
+    },
+    "algebra-b1-pairs-ops-def": {
+      "level": 3,
+      "due": "2026-12-24"
+    },
+    "algebra-b1-uniqueness-thm": {
+      "level": 3,
+      "due": "2026-12-24"
+    },
+    "discrete-b1-boolean-proof": {
+      "level": 3,
+      "due": "2026-12-28"
+    },
+    "discrete-b1-boolean-thm": {
+      "level": 3,
+      "due": "2026-12-28"
+    },
+    "discrete-b1-partition-def": {
+      "level": 3,
+      "due": "2026-12-28"
+    },
+    "discrete-b1-partition-prod-proof": {
+      "level": 3,
+      "due": "2026-12-28"
+    },
+    "matan-b2-inf-existence-proof": {
+      "level": 3,
+      "due": "2026-12-24"
+    },
+    "matan-b2-inf-existence-thm": {
+      "level": 3,
+      "due": "2026-12-24"
+    },
+    "matan-b2-infimum-def": {
+      "level": 3,
+      "due": "2026-12-24"
+    },
+    "matan-b3-boundedness-proof": {
+      "level": 3,
+      "due": "2026-12-28"
+    },
+    "matan-b3-seq-limit-def": {
+      "level": 3,
+      "due": "2026-12-28"
+    },
+    "matan-b3-uniqueness-boundedness-thm": {
+      "level": 3,
+      "due": "2026-12-28"
+    },
+    "matan-b3-uniqueness-proof": {
+      "level": 3,
+      "due": "2026-12-28"
+    },
+    "algebra-b2-arg-formula-apply": {
+      "level": 3,
+      "due": "2026-12-24"
+    },
+    "algebra-b2-conjugate-def": {
+      "level": 3,
+      "due": "2026-12-24"
+    },
+    "algebra-b2-conjugate-mod-def": {
+      "level": 3,
+      "due": "2026-12-24"
+    },
+    "algebra-b2-modulus-arg-def": {
+      "level": 3,
+      "due": "2026-12-24"
+    },
+    "algebra-b2-trig-form-def": {
+      "level": 3,
+      "due": "2026-12-24"
+    },
+    "matan-b4-linear-limits-proof": {
+      "level": 3,
+      "due": "2026-12-28"
+    },
+    "matan-b4-linear-limits-thm": {
+      "level": 3,
+      "due": "2026-12-28"
+    },
+    "algebra-b3-triangle-geom-def": {
+      "level": 2,
+      "due": "2026-12-24"
+    },
+    "algebra-b3-triangle-ineq-proof": {
+      "level": 2,
+      "due": "2026-12-24"
+    },
+    "algebra-b3-triangle-ineq-thm": {
+      "level": 2,
+      "due": "2026-12-24"
+    },
+    "matan-b5-const-factor-lemma": {
+      "level": 3,
+      "due": "2026-12-28"
+    },
+    "matan-b5-product-limit-proof": {
+      "level": 3,
+      "due": "2026-12-28"
+    },
+    "matan-b5-product-limit-thm": {
+      "level": 3,
+      "due": "2026-12-28"
+    },
+    "matan-b6-nonzero-separation-lemma": {
+      "level": 3,
+      "due": "2026-12-29"
+    },
+    "matan-b6-quotient-limit-proof": {
+      "level": 3,
+      "due": "2026-12-29"
+    },
+    "matan-b6-quotient-limit-thm": {
+      "level": 3,
+      "due": "2026-12-29"
+    },
+    "algebra-b4-de-moivre-proof": {
+      "level": 3,
+      "due": "2026-12-25"
+    },
+    "algebra-b4-de-moivre-thm": {
+      "level": 3,
+      "due": "2026-12-25"
+    },
+    "algebra-b4-moivre-proof": {
+      "level": 2,
+      "due": "2026-12-14"
+    },
+    "algebra-b4-moivre-thm": {
+      "level": 3,
+      "due": "2026-12-25"
+    },
+    "algebra-b4-trig-mul-div-thm": {
+      "level": 3,
+      "due": "2026-12-25"
+    },
+    "discrete-b2-hasse-def": {
+      "level": 3,
+      "due": "2026-12-25"
+    },
+    "discrete-b2-poset-def": {
+      "level": 3,
+      "due": "2026-12-25"
+    },
+    "matan-b7-inequalities-proof": {
+      "level": 3,
+      "due": "2026-12-29"
+    },
+    "matan-b7-limit-inequalities-thm": {
+      "level": 3,
+      "due": "2026-12-29"
+    },
+    "matan-b8-monotone-inc-proof": {
+      "level": 3,
+      "due": "2026-12-29"
+    },
+    "matan-b8-monotone-inc-thm": {
+      "level": 3,
+      "due": "2026-12-29"
+    },
+    "algebra-b5-nth-root-proof": {
+      "level": 3,
+      "due": "2026-12-29"
+    },
+    "algebra-b5-nth-root-thm": {
+      "level": 3,
+      "due": "2026-12-29"
+    },
+    "algebra-b5-roots-of-unity-geom": {
+      "level": 3,
+      "due": "2026-12-29"
+    },
+    "matan-b9-monotone-dec-proof": {
+      "level": 3,
+      "due": "2026-12-28"
+    },
+    "matan-b9-monotone-dec-thm": {
+      "level": 3,
+      "due": "2026-12-28"
+    },
+    "matan-b10-cantor-intervals-proof": {
+      "level": 3,
+      "due": "2026-12-29"
+    },
+    "matan-b10-cantor-intervals-thm": {
+      "level": 3,
+      "due": "2026-12-29"
+    },
+    "matan-b10-nested-intervals-def": {
+      "level": 3,
+      "due": "2026-12-29"
+    },
+    "matan-b11-cauchy-necessity-proof": {
+      "level": 3,
+      "due": "2026-12-29"
+    },
+    "matan-b11-cauchy-necessity-thm": {
+      "level": 3,
+      "due": "2026-12-29"
+    },
+    "matan-b11-cauchy-seq-def": {
+      "level": 3,
+      "due": "2026-12-29"
+    },
+    "discrete-b3-min-vs-least-def": {
+      "level": 3,
+      "due": "2026-12-29"
+    },
+    "discrete-b3-toposort-proof": {
+      "level": 3,
+      "due": "2026-12-29"
+    },
+    "discrete-b3-toposort-thm": {
+      "level": 3,
+      "due": "2026-12-29"
+    },
+    "algebra-b6-primitive-root-def": {
+      "level": 3,
+      "due": "2026-12-29"
+    },
+    "algebra-b6-primitive-root-thm": {
+      "level": 3,
+      "due": "2026-12-29"
+    },
+    "algebra-b6-roots-group-proof": {
+      "level": 3,
+      "due": "2026-12-29"
+    },
+    "algebra-b6-roots-group-thm": {
+      "level": 3,
+      "due": "2026-12-29"
+    },
+    "matan-b12-cauchy-bounded-lemma": {
+      "level": 2,
+      "due": "2026-12-23"
+    },
+    "matan-b12-cauchy-sufficiency-proof": {
+      "level": 2,
+      "due": "2026-12-23"
+    },
+    "matan-b12-cauchy-sufficiency-thm": {
+      "level": 2,
+      "due": "2026-12-23"
+    },
+    "matan-b13-inf-large-small-thm": {
+      "level": 3,
+      "due": "2026-12-28"
+    },
+    "matan-b13-inf-limits-def": {
+      "level": 3,
+      "due": "2026-12-28"
+    },
+    "algebra-b7-internal-construction-def": {
+      "level": 2,
+      "due": "2026-12-23"
+    },
+    "algebra-b7-poly-degree-def": {
+      "level": 2,
+      "due": "2026-12-23"
+    },
+    "algebra-b7-poly-not-in-r-thm": {
+      "level": 2,
+      "due": "2026-12-23"
+    },
+    "algebra-b7-poly-ring-const": {
+      "level": 2,
+      "due": "2026-12-23"
+    },
+    "algebra-b7-poly-uniqueness-thm": {
+      "level": 2,
+      "due": "2026-12-23"
+    },
+    "algebra-b7-variable-def": {
+      "level": 2,
+      "due": "2026-12-23"
+    },
+    "matan-b14-bernoulli-lemma": {
+      "level": 2,
+      "due": "2026-12-24"
+    },
+    "matan-b14-yn-convergence-proof": {
+      "level": 2,
+      "due": "2026-12-24"
+    },
+    "matan-b14-yn-convergence-thm": {
+      "level": 2,
+      "due": "2026-12-24"
+    },
+    "matan-b15-xn-convergence-proof": {
+      "level": 2,
+      "due": "2026-12-25"
+    },
+    "matan-b15-xn-convergence-thm": {
+      "level": 2,
+      "due": "2026-12-25"
+    },
+    "matan-b16-neighborhoods-subseq-def": {
+      "level": 2,
+      "due": "2026-12-24"
+    },
+    "matan-b16-subseq-limit-thm": {
+      "level": 2,
+      "due": "2026-12-24"
+    },
+    "matan-b17-bolzano-weierstrass-proof": {
+      "level": 2,
+      "due": "2026-12-24"
+    },
+    "matan-b17-bolzano-weierstrass-thm": {
+      "level": 2,
+      "due": "2026-12-24"
+    },
+    "matan-b18-accumulation-point-def": {
+      "level": 1,
+      "due": "2026-12-23"
+    },
+    "matan-b18-accumulation-seq-proof": {
+      "level": 1,
+      "due": "2026-12-23"
+    },
+    "matan-b18-accumulation-seq-thm": {
+      "level": 1,
+      "due": "2026-12-23"
+    },
+    "matan-b19-func-limit-def": {
+      "level": 2,
+      "due": "2026-12-24"
+    },
+    "matan-b19-local-boundedness-thm": {
+      "level": 2,
+      "due": "2026-12-24"
+    },
+    "matan-b20-cauchy-heine-proof": {
+      "level": 1,
+      "due": "2026-12-23"
+    },
+    "matan-b20-cauchy-heine-thm": {
+      "level": 1,
+      "due": "2026-12-23"
+    },
+    "matan-b20-heine-def": {
+      "level": 1,
+      "due": "2026-12-23"
+    },
+    "matan-b21-func-uniqueness-linear-thm": {
+      "level": 2,
+      "due": "2026-12-25"
+    },
+    "matan-b22-func-prod-quot-thm": {
+      "level": 2,
+      "due": "2026-12-25"
+    },
+    "matan-b23-func-inequalities-thm": {
+      "level": 2,
+      "due": "2026-12-25"
+    },
+    "matan-b24-monotone-func-limit-thm": {
+      "level": 2,
+      "due": "2026-12-25"
+    },
+    "matan-b24-monotone-func-proof": {
+      "level": 2,
+      "due": "2026-12-25"
+    },
+    "matan-b25-cauchy-func-necessity-thm": {
+      "level": 2,
+      "due": "2026-12-25"
+    },
+    "matan-b26-cauchy-func-sufficiency-proof": {
+      "level": 1,
+      "due": "2026-12-22"
+    },
+    "matan-b26-cauchy-func-sufficiency-thm": {
+      "level": 1,
+      "due": "2026-12-22"
+    },
+    "matan-b27-asymptotics-def": {
+      "level": 1,
+      "due": "2026-12-22"
+    }
+  },
+  "reviewUntil": {
+    "matan": 83,
+    "algebra": 45,
+    "discrete": 18
+  },
+  "installedAt": "2026-12-22T12:18:03Z"
+}

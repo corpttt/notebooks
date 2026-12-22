@@ -87,6 +87,7 @@
   "./review.html",
   "./review.js",
   "./session/catalog.json",
+  "./session/my-progress.json",
   "./session/plan.json",
   "./session/skeletons.json",
   "./session.css",
@@ -126,7 +127,7 @@
   "./общее/icons/sun.png",
   "./общее/тетрадь.css",
   "./общее/тетрадь.js",
-  "./site.css?v=47",
-  "./site.js?v=47",
-  "./theme.js?v=47"
+  "./site.css?v=48",
+  "./site.js?v=48",
+  "./theme.js?v=48"
 ]
