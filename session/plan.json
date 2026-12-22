@@ -1,5 +1,5 @@
 {
-  "version": 7,
+  "version": 8,
   "start": "2026-12-01",
   "firstPassEnd": "2027-01-22",
   "holidayStart": "2026-12-30",
@@ -8,7 +8,6 @@
   "minutes": 120,
   "holidayMinutes": 50,
   "maxCarry": 6,
-  "firstDueStaggerBatch": 6,
   "pausedSubjects": [
     "geometry"
   ],

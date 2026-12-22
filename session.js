@@ -381,31 +381,10 @@
     return arr.length ? arr : DEFAULT_SRS;
   }
 
-  /** How many tickets already marked firstDone on this calendar day. */
-  function countFirstDoneOn(state, day) {
-    let n = 0;
-    const tickets = (state && state.tickets) || {};
-    for (const id of Object.keys(tickets)) {
-      const t = tickets[id];
-      if (t && t.firstDone === day) n += 1;
-    }
-    return n;
-  }
-
-  /**
-   * First due after «пройден»: stagger by batches so a catch-up day
-   * does not dump everything onto tomorrow.
-   * Batch 0 → +base days, batch 1 → +base+1, …
-   */
-  function staggeredFirstDue(state, day) {
+  /** First due after «пройден»: the same next SRS step for every ticket that day. */
+  function firstDueAfterPass(day) {
     const base = srsDays()[1] || 1;
-    const batch =
-      (plan && Number(plan.firstDueStaggerBatch)) > 0
-        ? Number(plan.firstDueStaggerBatch)
-        : 6;
-    const already = countFirstDoneOn(state, day);
-    const extra = Math.floor(already / batch);
-    return addDays(day, Math.max(1, base + extra));
+    return addDays(day, Math.max(1, base));
   }
 
   function syncFactCards(ticketId, level, due) {
@@ -431,7 +410,7 @@
     const cur = ticketState(state, id);
     const day = when || todayStr();
     let level = 1;
-    let due = staggeredFirstDue(state, day);
+    let due = firstDueAfterPass(day);
     if (!cur.firstDone) {
       state.tickets[id] = { firstDone: day, level, due };
     } else {
@@ -467,8 +446,8 @@
     }
     if (!cur.firstDone) {
       if (kind !== "again") {
-        // First touch via grade: same stagger as «пройден»
-        due = staggeredFirstDue(state, today);
+        // First touch via grade: same first due as «пройден»
+        due = firstDueAfterPass(today);
       }
       state.tickets[id] = { firstDone: today, level, due };
     } else {
@@ -496,7 +475,7 @@
       const cur = ticketState(state, id);
       if (!cur.firstDone) {
         const level = 1;
-        const due = staggeredFirstDue(state, dateIso);
+        const due = firstDueAfterPass(dateIso);
         state.tickets[id] = { firstDone: dateIso, level, due };
         synced = { level, due };
       }
