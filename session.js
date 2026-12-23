@@ -20,8 +20,6 @@
   let plan = null;
   /** @type {Map<string, any>} */
   let catalog = new Map();
-  /** @type {Map<string, {sut?: string, forms?: string[], algo?: string[]}>} */
-  let skeletons = new Map();
   /** @type {Map<string, string[]>} ticketId → fact-card ids */
   let cardsByTicket = new Map();
   /** @type {Map<string, any>} card id → card */
@@ -979,25 +977,6 @@
     return box.innerHTML;
   }
 
-  function skeletonHtml(ticketId) {
-    const sk = skeletons.get(ticketId);
-    if (!sk) return "";
-    const forms = (sk.forms || []).map((x) => `<li>${x}</li>`).join("");
-    const algo = (sk.algo || []).map((x) => `<li>${x}</li>`).join("");
-    return (
-      `<div class="ticket-skeleton">` +
-      `<p><strong>Скелет.</strong></p>` +
-      `<p><strong>Суть:</strong> ${sk.sut || ""}</p>` +
-      (forms
-        ? `<p><strong>Формулировки:</strong></p><ul>${forms}</ul>`
-        : "") +
-      (algo
-        ? `<p><strong>Алгоритм доказательства:</strong></p><ol>${algo}</ol>`
-        : "") +
-      `</div>`
-    );
-  }
-
   async function loadTicketBody(ticketId, meta) {
     if (ticketHtmlCache.has(ticketId)) return ticketHtmlCache.get(ticketId);
     const href = ticketHref(meta);
@@ -1005,17 +984,14 @@
     const doc = await fetchExamDoc(path);
     let html = extractTicketHtml(doc, hash, path);
     if (!html) throw new Error("билет не найден: #" + hash);
-    // Prefer JSON skeleton at top; drop duplicate inlined skeleton from notebook
     html = html.replace(
       /<div class="ticket-skeleton">[\s\S]*?<\/div>/i,
       ""
     );
     html = html.replace(
-      /<p[^>]*>\s*<strong>\s*Скелет\.?\s*<\/strong>[\s\S]*?(?=<h2|<h3|<p[^>]*>\s*<strong>\s*(Определение|Теорема|Лемма|Предложение|Утверждение))/i,
+      /<p[^>]*>\s*<strong>\s*Скелет\.?\s*<\/strong>[\s\S]*?<\/p>/i,
       ""
     );
-    const sk = skeletonHtml(ticketId);
-    if (sk) html = sk + html;
     ticketHtmlCache.set(ticketId, html);
     return html;
   }
@@ -1484,7 +1460,7 @@
       if (daysLeft > 0 && leftToPass > 0) {
         const pace = Math.max(1, Math.ceil(leftToPass / daysLeft));
         parts.push(
-          `до ${fmtShort(anchorIso)} ≈${daysLeft} ${dayWord(daysLeft)} → ориентир ~${pace} ${ticketWord(pace)}/день (скелет)`
+          `до ${fmtShort(anchorIso)} ≈${daysLeft} ${dayWord(daysLeft)} → ориентир ~${pace} ${ticketWord(pace)}/день`
         );
       } else if (daysLeft <= 0 && leftToPass > 0) {
         parts.push("дата первого прохода уже прошла — бери столько, сколько тянешь");
@@ -1848,10 +1824,7 @@
       n: (String(card.anchor || "").match(/(\d+)/) || [])[1],
       title: factTicketLabel(card),
     };
-    const sk = tid ? skeletonHtml(tid) : "";
-    body.innerHTML =
-      sk || `<p class="ss-empty">Скелета нет — гружу текст билета…</p>`;
-    renderKatexIn(body);
+    body.innerHTML = `<p class="ss-empty">Загрузка…</p>`;
     if (!tid) return;
     try {
       await ensureKatex();
@@ -1862,9 +1835,7 @@
         renderKatexIn(body);
       }
     } catch (_) {
-      if (!sk) {
-        body.innerHTML = `<p class="ss-empty">Не удалось открыть билет.</p>`;
-      }
+      body.innerHTML = `<p class="ss-empty">Не удалось открыть билет.</p>`;
     }
   }
 
@@ -2063,20 +2034,13 @@
     if (todayRoot) todayRoot.innerHTML = `<p class="ss-empty">Загрузка плана сессии…</p>`;
     if (calendarRoot) calendarRoot.innerHTML = `<p class="ss-empty">Загрузка календаря…</p>`;
     try {
-      const [p, c, sk] = await Promise.all([
+      const [p, c] = await Promise.all([
         fetchJson("./session/plan.json"),
         fetchJson("./session/catalog.json"),
-        fetchJson("./session/skeletons.json").catch(() => ({})),
       ]);
       plan = p;
       catalog = new Map();
       for (const t of c.tickets || []) catalog.set(t.id, t);
-      skeletons = new Map();
-      if (sk && typeof sk === "object") {
-        for (const [id, val] of Object.entries(sk)) {
-          if (val && typeof val === "object") skeletons.set(id, val);
-        }
-      }
       try {
         const bank = await fetchJson("./review/cards-exam.json");
         indexFactCards(bank.cards || []);
