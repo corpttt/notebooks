@@ -81,6 +81,7 @@
   "./matan-kr3.html",
   "./matan-practice.html",
   "./matan-theory.html",
+  "./matan-tricks.json",
   "./review/cards-exam.json",
   "./review/ticket-sources.json",
   "./review.css",
@@ -96,6 +97,8 @@
   "./site.js",
   "./styles.css",
   "./theme.js",
+  "./tricks-drawer.css",
+  "./tricks-drawer.js",
   "./vendor/katex/contrib/auto-render.min.js",
   "./vendor/katex/fonts/KaTeX_AMS-Regular.woff2",
   "./vendor/katex/fonts/KaTeX_Caligraphic-Bold.woff2",
@@ -127,7 +130,9 @@
   "./общее/icons/sun.png",
   "./общее/тетрадь.css",
   "./общее/тетрадь.js",
-  "./site.css?v=49",
-  "./site.js?v=49",
-  "./theme.js?v=49"
+  "./site.css?v=50",
+  "./site.js?v=50",
+  "./theme.js?v=50",
+  "./tricks-drawer.css?v=50",
+  "./tricks-drawer.js?v=50"
 ]

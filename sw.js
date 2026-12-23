@@ -1,20 +1,20 @@
 /* Notebooks PWA — offline-first shell + notebooks + local/CDN KaTeX. */
-const CACHE = "notebooks-shell-v49";
+const CACHE = "notebooks-shell-v50";
 const NETWORK_MS = 3000;
 
 const SHELL = [
   "./",
   "./index.html",
   "./site.css",
-  "./site.css?v=49",
+  "./site.css?v=50",
   "./site.js",
-  "./site.js?v=49",
+  "./site.js?v=50",
   "./theme.js",
-  "./theme.js?v=49",
+  "./theme.js?v=50",
   "./session.css",
-  "./session.css?v=49",
+  "./session.css?v=50",
   "./session.js",
-  "./session.js?v=49",
+  "./session.js?v=50",
   "./session/plan.json",
   "./session/catalog.json",
   "./session/my-progress.json",
@@ -113,6 +113,7 @@ const PRECACHE = [
   "./matan-kr3.html",
   "./matan-practice.html",
   "./matan-theory.html",
+  "./matan-tricks.json",
   "./review/cards-exam.json",
   "./review/ticket-sources.json",
   "./review.css",
@@ -128,6 +129,8 @@ const PRECACHE = [
   "./site.js",
   "./styles.css",
   "./theme.js",
+  "./tricks-drawer.css",
+  "./tricks-drawer.js",
   "./vendor/katex/contrib/auto-render.min.js",
   "./vendor/katex/fonts/KaTeX_AMS-Regular.woff2",
   "./vendor/katex/fonts/KaTeX_Caligraphic-Bold.woff2",
@@ -159,9 +162,11 @@ const PRECACHE = [
   "./общее/icons/sun.png",
   "./общее/тетрадь.css",
   "./общее/тетрадь.js",
-  "./site.css?v=49",
-  "./site.js?v=49",
-  "./theme.js?v=49"
+  "./site.css?v=50",
+  "./site.js?v=50",
+  "./theme.js?v=50",
+  "./tricks-drawer.css?v=50",
+  "./tricks-drawer.js?v=50"
 ];
 
 const KATEX = "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist";

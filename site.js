@@ -1,5 +1,5 @@
 (function () {
-  const CACHE_NAME = "notebooks-shell-v49";
+  const CACHE_NAME = "notebooks-shell-v50";
   const PROTECTED_KEYS = [
     "ucheba-session-progress",
     "ucheba-review-state",
@@ -66,6 +66,9 @@
       "./session/catalog.json",
       "./manifest.json",
       "./precache.json",
+      "./tricks-drawer.css",
+      "./tricks-drawer.js",
+      "./matan-tricks.json",
     ];
     const urls = [...new Set([...shell, ...list])];
     let done = 0;
@@ -122,7 +125,7 @@
   function registerSW() {
     if (!("serviceWorker" in navigator)) return;
     navigator.serviceWorker
-      .register("./sw.js?v=49")
+      .register("./sw.js?v=50")
       .then((reg) => {
         reg.update().catch(() => {});
         if (reg.waiting) {
@@ -185,5 +188,11 @@
     });
     wireFolders();
     registerSW();
+    if (!document.querySelector('script[src*="tricks-drawer.js"]')) {
+      const s = document.createElement("script");
+      s.src = "./tricks-drawer.js?v=50";
+      s.defer = true;
+      document.body.appendChild(s);
+    }
   });
 })();
