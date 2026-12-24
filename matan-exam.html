@@ -85,14 +85,15 @@ pre {
 .figs { display: grid; gap: 0.65rem; margin: 0.85rem 0; }
 @media (min-width: 640px) { .figs.two { grid-template-columns: 1fr 1fr; } }
 .prose svg { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+.prose img { display: block; max-width: 100%; height: auto; margin: 0.85rem auto; }
 html[data-theme="dark"] {
   --bg: #0d1117; --card: #0d1117; --ink: #e6edf3; --muted: #8b949e; --line: #30363d;
 }
 html[data-theme="dark"] .fig { background: #12171e; }
 .katex-display { margin: 0.85rem 0; overflow-x: auto; overflow-y: hidden; }
 </style>
-<link rel="stylesheet" href="./общее/тетрадь.css?v=92e18c4c">
-<script src="./общее/тетрадь.js?v=92e18c4c" defer></script>
+<link rel="stylesheet" href="./общее/тетрадь.css?v=0b48444d">
+<script src="./общее/тетрадь.js?v=0b48444d" defer></script>
 
 <link rel="stylesheet" href="./vendor/katex/katex.min.css">
 <script defer src="./vendor/katex/katex.min.js"></script>
@@ -107,7 +108,7 @@ html[data-theme="dark"] .fig { background: #12171e; }
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
   <link rel="apple-touch-icon" href="./icons/icon-192.png">
-  <link rel="stylesheet" href="./site.css?v=50">
+  <link rel="stylesheet" href="./site.css?v=51">
 </head>
 <body>
 <header>
@@ -1281,11 +1282,11 @@ $$</p>
 $$</p>
 <p>Обозначим $z :=\dfrac{\ln(1+x)}{x}-1$. Из неравенства (28.2) для $|x| \le \tfrac{1}{10}$:</p>
 <p>$$
-1-2|x|&lt;z^{-1}&lt;1+2|x|\iff -1+2|x|&lt;z&lt;1-2|x|
+\dfrac{1}{1+2|x|}-1&lt;z&lt;\dfrac{1}{1-2|x|}-1\iff -\dfrac{2|x|}{1+2|x|}&lt;z&lt;\dfrac{2|x|}{1-2|x|}.
 $$</p>
 <p>При $|x| \le \tfrac{1}{10}$ выполнено $|z|\le\dfrac{2/10}{1-2/10}=\dfrac{1}{4}$. Применяя к $e^{z}$ неравенство (29.1):</p>
 <p>$$
-e^z&gt;1+\dfrac{2z}{1+z}&gt;1-2|x|,\quad e^z&lt;\dfrac{1}{1-2z}&lt;\dfrac{1-4|x|}{1-6|x|}.
+e^z&gt;\dfrac{1+2z}{1+z}&gt;1-2|x|,\quad e^z&lt;\dfrac{1-z}{1-2z}&lt;\dfrac{1-4|x|}{1-6|x|}.
 $$</p>
 <p>Умножая полученную цепочку неравенств на положительное число $e$, приходим к соотношению (30.1).</p>
 <h2 id="билет-31">Билет 31. Замечательный предел логарифма</h2>
@@ -1362,7 +1363,7 @@ $$</p>
 \lim_{x\to 0}\dfrac{\sin x}{x} = 1. (35.1)
 $$</p>
 <p><em>Доказательство.</em> Рассмотрим тригонометрическую окружность радиуса $R = 1$ с центром в начале координат $O(0, 0)$ и центральный угол $x \in \bigl(0,\tfrac{\pi}{2}\bigr)$. Обозначим точки $A(1, 0)$, $B(\mathrm{cos} x, \mathrm{sin} x)$ на окружности и точку $C(1, \mathrm{tg} x)$ пересечения луча $OB$ с касательной к окружности в точке $A$.</p>
-<p><img alt="рисунок" src="материалы/билеты/fig/p38-fig1.png"></p>
+<p><img alt="рисунок" src="fig/matan/p38-fig1.png"></p>
 <p>Сравним площади треугольника $△OAB$, кругового сектора $OAB$ и прямоугольного треугольника $△OAC$:</p>
 <p>$$
 S_{△OAB} =\dfrac{1}{2}\cdot 1\cdot \mathrm{sin} x =\dfrac{1}{2}\mathrm{sin} x,\quad S_{\text{сект }OAB}=\dfrac{1}{2}\cdot 1^2 \cdot x =\dfrac{1}{2}x,\quad S_{△OAC}=\dfrac{1}{2}\cdot 1\cdot \mathrm{tg} x =\dfrac{1}{2}\mathrm{tg} x.
@@ -2846,6 +2847,6 @@ $$</p>
     </div>
   </div>
 </main>
-  <script src="./site.js?v=50"></script>
+  <script src="./site.js?v=51"></script>
 </body>
 </html>

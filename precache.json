@@ -51,6 +51,10 @@
   "./english-media/img-035.jpg",
   "./english.html",
   "./favicon.ico",
+  "./fig/algebra/p06-complex-plane.png",
+  "./fig/algebra/p12-roots-unity.png",
+  "./fig/algebra/p56-det3.png",
+  "./fig/matan/p38-fig1.png",
   "./geometry-cheat.html",
   "./geometry-exam.html",
   "./geometry-kr1.html",
@@ -130,9 +134,9 @@
   "./общее/icons/sun.png",
   "./общее/тетрадь.css",
   "./общее/тетрадь.js",
-  "./site.css?v=50",
-  "./site.js?v=50",
-  "./theme.js?v=50",
-  "./tricks-drawer.css?v=50",
-  "./tricks-drawer.js?v=50"
+  "./site.css?v=51",
+  "./site.js?v=51",
+  "./theme.js?v=51",
+  "./tricks-drawer.css?v=51",
+  "./tricks-drawer.js?v=51"
 ]

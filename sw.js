@@ -1,20 +1,20 @@
 /* Notebooks PWA — offline-first shell + notebooks + local/CDN KaTeX. */
-const CACHE = "notebooks-shell-v50";
+const CACHE = "notebooks-shell-v51";
 const NETWORK_MS = 3000;
 
 const SHELL = [
   "./",
   "./index.html",
   "./site.css",
-  "./site.css?v=50",
+  "./site.css?v=51",
   "./site.js",
-  "./site.js?v=50",
+  "./site.js?v=51",
   "./theme.js",
-  "./theme.js?v=50",
+  "./theme.js?v=51",
   "./session.css",
-  "./session.css?v=50",
+  "./session.css?v=51",
   "./session.js",
-  "./session.js?v=50",
+  "./session.js?v=51",
   "./session/plan.json",
   "./session/catalog.json",
   "./session/my-progress.json",
@@ -83,6 +83,10 @@ const PRECACHE = [
   "./english-media/img-035.jpg",
   "./english.html",
   "./favicon.ico",
+  "./fig/algebra/p06-complex-plane.png",
+  "./fig/algebra/p12-roots-unity.png",
+  "./fig/algebra/p56-det3.png",
+  "./fig/matan/p38-fig1.png",
   "./geometry-cheat.html",
   "./geometry-exam.html",
   "./geometry-kr1.html",
@@ -162,11 +166,11 @@ const PRECACHE = [
   "./общее/icons/sun.png",
   "./общее/тетрадь.css",
   "./общее/тетрадь.js",
-  "./site.css?v=50",
-  "./site.js?v=50",
-  "./theme.js?v=50",
-  "./tricks-drawer.css?v=50",
-  "./tricks-drawer.js?v=50"
+  "./site.css?v=51",
+  "./site.js?v=51",
+  "./theme.js?v=51",
+  "./tricks-drawer.css?v=51",
+  "./tricks-drawer.js?v=51"
 ];
 
 const KATEX = "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist";

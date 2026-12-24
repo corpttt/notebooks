@@ -1,5 +1,5 @@
 (function () {
-  const CACHE_NAME = "notebooks-shell-v50";
+  const CACHE_NAME = "notebooks-shell-v51";
   const PROTECTED_KEYS = [
     "ucheba-session-progress",
     "ucheba-review-state",
@@ -125,7 +125,7 @@
   function registerSW() {
     if (!("serviceWorker" in navigator)) return;
     navigator.serviceWorker
-      .register("./sw.js?v=50")
+      .register("./sw.js?v=51")
       .then((reg) => {
         reg.update().catch(() => {});
         if (reg.waiting) {
@@ -190,7 +190,7 @@
     registerSW();
     if (!document.querySelector('script[src*="tricks-drawer.js"]')) {
       const s = document.createElement("script");
-      s.src = "./tricks-drawer.js?v=50";
+      s.src = "./tricks-drawer.js?v=51";
       s.defer = true;
       document.body.appendChild(s);
     }

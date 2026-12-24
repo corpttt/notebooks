@@ -399,6 +399,12 @@ html[data-theme="light"] .rv-card {
   margin: 0.7rem 0;
   overflow-x: auto;
 }
+.rv-card-body img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0.7rem auto;
+}
 .rv-card-hint {
   position: absolute;
   bottom: 1rem;

@@ -797,6 +797,14 @@
       .replace(/"/g, "&quot;");
   }
 
+  function rewriteFigSrc(html) {
+    const base = isLocalHub() ? "./notebooks/" : "./";
+    return String(html || "").replace(
+      /(<img\b[^>]*?\bsrc=["'])fig\//gi,
+      "$1" + base + "fig/"
+    );
+  }
+
   function isLocalHub() {
     const path = (global.location && global.location.pathname) || "";
     // Only the timetable app shell (…/notebooks.html). Published Pages is
@@ -1791,7 +1799,7 @@
         <button type="button" class="ss-fact-card is-enter" data-act="fact-flip" aria-label="Перевернуть карточку">
           <span class="ss-fact-label">${dueFactFlipped ? "Ответ" : "Вопрос"}</span>
           <span class="ss-fact-ticket">${esc(origin)}</span>
-          <div class="ss-fact-body">${dueFactFlipped ? card.back || "" : card.front || ""}</div>
+          <div class="ss-fact-body">${dueFactFlipped ? rewriteFigSrc(card.back || "") : card.front || ""}</div>
           <span class="ss-fact-hint">${
             dueFactFlipped ? "нажми, чтобы вернуть вопрос" : "нажми, чтобы перевернуть"
           }</span>
@@ -1865,7 +1873,7 @@
     if (metaEl) metaEl.textContent = `${dueFactIdx + 1} / ${dueFactQueue.length}`;
     if (ticketEl) ticketEl.textContent = factOriginLine(card);
     if (label) label.textContent = dueFactFlipped ? "Ответ" : "Вопрос";
-    if (body) body.innerHTML = dueFactFlipped ? card.back || "" : card.front || "";
+    if (body) body.innerHTML = dueFactFlipped ? rewriteFigSrc(card.back || "") : card.front || "";
     if (hint)
       hint.textContent = dueFactFlipped
         ? "нажми, чтобы вернуть вопрос"

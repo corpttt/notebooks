@@ -400,6 +400,14 @@ html[data-theme="light"] {
   text-align: left;
 }
 .ss-fact-body .katex-display { margin: 0.55rem 0; }
+.ss-ticket-body img,
+.ss-fact-body img,
+.ss-fact-peek-body img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0.65rem auto;
+}
 .ss-fact-hint {
   margin-top: 0.35rem;
   font-size: 0.75rem;

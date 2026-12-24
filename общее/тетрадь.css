@@ -203,11 +203,15 @@ th { background: var(--soft); }
   cursor: zoom-in;
 }
 .fig svg, .fig img, .fig canvas,
-figure svg, figure img {
+figure svg, figure img,
+.prose img {
   display: block;
   max-width: 100%;
   height: auto;
   margin: 0 auto;
+}
+.prose img {
+  margin: 0.85rem auto;
 }
 .fig.nb-wide-scheme,
 .nb-wide-scheme { min-width: 0; }

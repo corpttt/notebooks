@@ -154,6 +154,14 @@
     return /\/notebooks\//.test(location.pathname) ? "./" : "./notebooks/";
   }
 
+  function rewriteFigSrc(html) {
+    const base = notebooksBase();
+    return String(html || "").replace(
+      /(<img\b[^>]*?\bsrc=["'])fig\//gi,
+      "$1" + base + "fig/"
+    );
+  }
+
   function sourceHref(card) {
     if (!card) return "";
     const n = primaryTicket(card);
@@ -387,7 +395,7 @@
       els.cardTicket.textContent = origin;
       els.cardTicket.classList.toggle("rv-hidden", !origin);
     }
-    els.cardBody.innerHTML = flipped ? card.back || "" : card.front || "";
+    els.cardBody.innerHTML = rewriteFigSrc(flipped ? card.back || "" : card.front || "");
     paintMedia(card);
     els.cardHint.classList.remove("rv-hidden");
     els.cardHint.textContent = flipped

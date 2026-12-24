@@ -85,14 +85,15 @@ pre {
 .figs { display: grid; gap: 0.65rem; margin: 0.85rem 0; }
 @media (min-width: 640px) { .figs.two { grid-template-columns: 1fr 1fr; } }
 .prose svg { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+.prose img { display: block; max-width: 100%; height: auto; margin: 0.85rem auto; }
 html[data-theme="dark"] {
   --bg: #0d1117; --card: #0d1117; --ink: #e6edf3; --muted: #8b949e; --line: #30363d;
 }
 html[data-theme="dark"] .fig { background: #12171e; }
 .katex-display { margin: 0.85rem 0; overflow-x: auto; overflow-y: hidden; }
 </style>
-<link rel="stylesheet" href="./общее/тетрадь.css?v=92e18c4c">
-<script src="./общее/тетрадь.js?v=92e18c4c" defer></script>
+<link rel="stylesheet" href="./общее/тетрадь.css?v=0b48444d">
+<script src="./общее/тетрадь.js?v=0b48444d" defer></script>
 
 <link rel="stylesheet" href="./vendor/katex/katex.min.css">
 <script defer src="./vendor/katex/katex.min.js"></script>
@@ -107,7 +108,7 @@ html[data-theme="dark"] .fig { background: #12171e; }
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
   <link rel="apple-touch-icon" href="./icons/icon-192.png">
-  <link rel="stylesheet" href="./site.css?v=50">
+  <link rel="stylesheet" href="./site.css?v=51">
 </head>
 <body>
 <header>
@@ -239,6 +240,17 @@ $$</p>
 <p><em>Доказательство.</em> Равенство $a + bi = a' + b'i$ в поле пар означает $(a, b) = (a', b')$. По определению равенства упорядоченных пар это равносильно совпадению компонент: $a = a'$</p>
 <p>и $b = b'$.</p>
 <h2 id="2-геометрическое-изображение-комплексных-чисел-тригонометрич">§2. Геометрическое изображение комплексных чисел. Тригонометрическая форма записи</h2>
+<p>Алгебраическая форма комплексного числа \(z = a + bi\) (\(a, b \in \mathbb{R}\)) устанавливает взаимно однозначное соответствие между множеством \(\mathbb{C}\) и вещественной плоскостью \(\mathbb{R}^{2}\):</p>
+<p>\[
+z = a + bi \leftrightarrow (a, b) \in \mathbb{R}^{2}.
+\]</p>
+<p>Задав на плоскости декартову прямоугольную систему координат, каждой точке плоскости сопоставляют пару вещественных чисел \((a, b)\) — её координаты. Плоскость, точки которой отождествлены с комплексными числами, называется <em>комплексной плоскостью</em>, причём ось абсцисс называют <em>вещественной осью</em> (на ней лежат числа \(a + 0i = a \in \mathbb{R}\)), а ось ординат — <em>мнимой осью</em> (на ней лежат чисто мнимые числа \(0 + bi = bi\)).</p>
+<p>Каждой точке с координатами \((a, b)\) взаимно однозначно отвечает её радиус-вектор \(\vec{z} = (a, b)\), выходящий из начала координат:</p>
+<p>\[
+z = a + bi \leftrightarrow \vec{z} = (a, b).
+\]</p>
+<p>Операция сложения комплексных чисел \((a + bi) + (c + di) = (a + c) + (b + d)i\) согласуется с правилом сложения векторов по правилу параллелограмма, а умножение на вещественное число \(\lambda \in \mathbb{R}\) — с умножением вектора на скаляр: \(\lambda(a + bi) = \lambda a + \lambda bi\).</p>
+<p><img alt="рисунок" src="fig/algebra/p06-complex-plane.png"></p>
 <p><strong>Определение 2.1.</strong> Число $\bar{z} := a -bi$ называется <em>комплексно сопряжённым</em> к числу $z = a + bi$. Геометрически переход к сопряжённому числу соответствует осевой симметрии относительно вещественной оси.</p>
 <p><strong>Определение 2.2.</strong> Пусть $z = a + bi \in \mathbb{C}$— комплексное число.</p>
 <p>1) <em>Модулем</em> числа $z$ называется неотрицательное вещественное число</p>
@@ -430,6 +442,7 @@ $$</p>
 \varepsilon_{k}= \mathrm{cos} \dfrac{2\pi k}{n}+ i \mathrm{sin} \dfrac{2\pi k}{n},k= 0, 1, \ldots , n -1.
 $$</p>
 <p>По формуле Муавра все они являются степенями корня $\varepsilon_{1} = \mathrm{cos}\dfrac{2\pi}{n}+ i \mathrm{sin}\dfrac{2\pi}{n}$, то есть $\varepsilon_{k}= \varepsilon_{1}^{k}$. Все корни из единицы имеют единичный модуль $|\varepsilon_{k}| = 1$, то есть лежат на единичной окружности $|z| = 1$ с центром в начале координат и делят её на $n$ равных частей. Поскольку все корни степени $n$ из $1$ являются решениями уравнения $z^{n}-1 = 0$, это уравнение называют <em>уравнением деления круга</em>, а при $n \ge 3$ точки $\varepsilon_{0}, \ldots , \varepsilon_{n-1}$ образуют вершины правильного $n$-угольника, вписанного в единичную окружность.</p>
+<p><img alt="рисунок" src="fig/algebra/p12-roots-unity.png"></p>
 <h2 id="6-корни-из-единицы-свойства-группа-корней-из-единицы">§6. Корни из единицы. Свойства. Группа корней из единицы</h2>
 <p>Поскольку $|1| = 1$ и $\mathrm{arg} 1 = 0$, все $n$ корней $n$-й степени из единицы определяются формулой</p>
 <p>$$
@@ -1739,6 +1752,7 @@ a_{31} &amp; a_{32} &amp; a_{33}
 - a_{13}a_{22}a_{31} - a_{11}a_{23}a_{32} - a_{12}a_{21}a_{33}.
 $$</p>
 <p>Для вычисления определителя порядка $3$ слагаемые со знаком «$+$» и со знаком «$-$» легко находятся геометрически:</p>
+<p><img alt="рисунок" src="fig/algebra/p56-det3.png"></p>
 <p><strong>Слагаемые со знаком «</strong> $+$»</p>
 <p>$$
 a_{11}a_{22}a_{33} + a_{12}a_{23}a_{31} + a_{13}a_{21}a_{32}
@@ -3149,6 +3163,6 @@ $$</p>
     </div>
   </div>
 </main>
-  <script src="./site.js?v=50"></script>
+  <script src="./site.js?v=51"></script>
 </body>
 </html>
